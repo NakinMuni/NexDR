@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V9.1 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V9.2 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -166,7 +166,7 @@
         <div class="grid grid-cols-1 gap-2 sm:grid-cols-4">
           <label class="text-xs text-slate-400">ชื่อ DR<input id="pfSym" list="pfOpts" class="inp mt-1" placeholder="เช่น AAPL80" autocapitalize="characters" autocomplete="off" /></label>
           <label class="text-xs text-slate-400">จำนวน (หน่วย)<input id="pfUnits" type="number" step="1" inputmode="numeric" class="inp mt-1" /></label>
-          <label class="text-xs text-slate-400">ต้นทุนเฉลี่ย (บาท/หน่วย)<input id="pfCost" type="number" step="0.01" inputmode="decimal" class="inp mt-1" /></label>
+          <label class="text-xs text-slate-400">ต้นทุนเฉลี่ย (บาท/หน่วย)<input id="pfCost" type="number" step="any" inputmode="decimal" class="inp mt-1" /></label>
           <button onclick="pfAdd()" class="rounded-xl bg-emerald-500 px-4 py-2.5 font-bold text-slate-950 sm:mt-5">💾 บันทึก</button>
         </div>
         <datalist id="pfOpts"></datalist>
@@ -199,7 +199,7 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.1 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.2 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
@@ -418,6 +418,8 @@ function closeWelcome(){localStorage.setItem(WEL_KEY,'1');$('welcome').classList
 
 // ---------- เครื่องมือการเงิน ----------
 const nf=(v,d=0)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+// ต้นทุนต่อหน่วยแสดงสูงสุด 4 ตำแหน่งให้ตรงกับแอปโบรกเกอร์ (เช่น 3.1461) การคำนวณใช้ค่าเต็มอยู่แล้ว
+const nf4=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4});
 const row=(l,v,c='')=>`<div class="flex justify-between gap-3 border-b border-slate-800/70 py-2 last:border-0"><span class="text-slate-400">${l}</span><b class="num text-right ${c}">${v}</b></div>`;
 const lines=t=>String(t).split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a.length>=2&&a[0]);
 const tbl=(h,r)=>`<div class="mt-2 overflow-x-auto rounded-lg border border-slate-800"><table class="w-full whitespace-nowrap text-xs num"><thead class="bg-slate-950 text-slate-400"><tr>${h.map((x,i)=>`<th class="px-2 py-1.5 ${i?'text-right':'text-left'}">${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr class="border-t border-slate-800/70">${c.map((x,i)=>`<td class="px-2 py-1.5 ${i?'text-right':'text-left'}">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -472,11 +474,11 @@ const TOOLS={
   f:[['rows','รอบซื้อ (จำนวน,ราคา)','100,20\n100,18\n50,25','area'],['fee','ค่าคอมฯ+VAT โดยประมาณ (%)',0.157],['cur','ราคาปัจจุบัน (บาท)',0],['nq','แผนซื้อเพิ่ม: จำนวน (หน่วย)',0],['np','แผนซื้อเพิ่ม: ราคา (บาท)',0]],
   run:v=>{const L=lines(v.rows).map(a=>[+a[0]||0,+a[1]||0]).filter(a=>a[0]>0),f=1+v.fee/100;
    if(!L.length)return '<p class="text-slate-400">ใส่รอบซื้ออย่างน้อย 1 บรรทัด</p>';
-   let u=0,c=0;const R=L.map((a,i)=>{u+=a[0];c+=a[0]*a[1]*f;return [i+1,nf(a[0]),nf(a[1],2),nf(u),nf(c/u,3)]});
-   let o=row('จำนวนรวม',nf(u)+' หน่วย')+row('ต้นทุนรวม',nf(c,2)+' ฿')+row('ต้นทุนเฉลี่ย/หน่วย',nf(c/u,3)+' ฿','text-emerald-400 text-base')+row('ราคาขายที่เริ่มเท่าทุน (ประมาณ)',nf(c/u/(1-v.fee/100),3)+' ฿');
+   let u=0,c=0;const R=L.map((a,i)=>{u+=a[0];c+=a[0]*a[1]*f;return [i+1,nf(a[0]),nf(a[1],2),nf(u),nf4(c/u)]});
+   let o=row('จำนวนรวม',nf(u)+' หน่วย')+row('ต้นทุนรวม',nf(c,2)+' ฿')+row('ต้นทุนเฉลี่ย/หน่วย',nf4(c/u)+' ฿','text-emerald-400 text-base')+row('ราคาขายที่เริ่มเท่าทุน (ประมาณ)',nf(c/u/(1-v.fee/100),3)+' ฿');
    if(v.cur>0){const pl=u*v.cur-c;o+=row('มูลค่าตอนนี้',nf(u*v.cur,2)+' ฿')+row('กำไร/ขาดทุน',(pl>=0?'+':'')+nf(pl,2)+' ฿ ('+nf(pl/c*100,2)+'%)',pl>=0?'text-emerald-400':'text-rose-400')}
    o+=fold('🧾 ต้นทุนเฉลี่ยหลังแต่ละรอบ',tbl(['รอบ','จำนวน','ราคา','สะสม','เฉลี่ยหลังรอบ'],R));
-   if(v.nq>0&&v.np>0){const c2=c+v.nq*v.np*f,u2=u+v.nq,a2=c2/u2;o+=box('🛒 ถ้าซื้อเพิ่ม '+nf(v.nq)+' หน่วยที่ '+nf(v.np,2)+' ฿','<ol class="list-decimal space-y-1 pl-5"><li>ใช้เงินเพิ่ม <b>'+nf(v.nq*v.np*f)+' ฿</b></li><li>ต้นทุนเฉลี่ยใหม่ <b>'+nf(a2,3)+' ฿</b> ('+(a2<=c/u?'ลดลง ':'เพิ่มขึ้น ')+nf(Math.abs(a2-c/u),3)+' ฿)</li><li>ถือรวม <b>'+nf(u2)+' หน่วย</b></li></ol><p class="mt-2 text-xs text-slate-400">ซื้อเฉลี่ยลงช่วยลดต้นทุน แต่ไม่ได้ทำให้หุ้นดีขึ้น ควรเช็คว่าเหตุผลที่ซื้อยังอยู่</p>','border-emerald-500/30')}
+   if(v.nq>0&&v.np>0){const c2=c+v.nq*v.np*f,u2=u+v.nq,a2=c2/u2;o+=box('🛒 ถ้าซื้อเพิ่ม '+nf(v.nq)+' หน่วยที่ '+nf(v.np,2)+' ฿','<ol class="list-decimal space-y-1 pl-5"><li>ใช้เงินเพิ่ม <b>'+nf(v.nq*v.np*f)+' ฿</b></li><li>ต้นทุนเฉลี่ยใหม่ <b>'+nf4(a2)+' ฿</b> ('+(a2<=c/u?'ลดลง ':'เพิ่มขึ้น ')+nf4(Math.abs(a2-c/u))+' ฿)</li><li>ถือรวม <b>'+nf(u2)+' หน่วย</b></li></ol><p class="mt-2 text-xs text-slate-400">ซื้อเฉลี่ยลงช่วยลดต้นทุน แต่ไม่ได้ทำให้หุ้นดีขึ้น ควรเช็คว่าเหตุผลที่ซื้อยังอยู่</p>','border-emerald-500/30')}
    return o}},
  loan:{g:'💳 หนี้สิน',n:'🏦 ตารางผ่อน / ปิดหนี้เร็วขึ้น',d:'สินเชื่อผ่อนเท่ากันทุกเดือน ดูว่าโปะเพิ่มแล้วประหยัดได้เท่าไร',
   h:'ใส่ยอดกู้ ดอกเบี้ยต่อปี และจำนวนเดือน ผลคือยอดผ่อนต่อเดือน กราฟเส้นแสดงหนี้คงเหลือ และตารางเทียบว่าโปะเพิ่มเดือนละเท่าไรจะปิดเร็วขึ้นกี่เดือน (ดอกเบี้ยจริงของสถาบันการเงินอาจคิดต่างจากสูตรนี้เล็กน้อย)',
@@ -786,12 +788,12 @@ function renderPf(){
   const rows=Object.entries(pf.h).map(([s,x])=>{const it=by[s],p=it?+it.setPrice||0:0;return {s,h:x,it,p,cost:x.u*x.c,val:p>0?x.u*p:null}});
   if(!rows.length){['pfSum','pfBreak','pfNotes'].forEach(id=>$(id).innerHTML='');$('pfRows').innerHTML='<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">ยังไม่มีรายการในพอร์ตจำลอง เพิ่ม DR ตัวแรกจากแบบฟอร์มด้านบน</div>';return}
   const priced=rows.filter(r=>r.val!=null),tv=priced.reduce((a,r)=>a+r.val,0),tcP=priced.reduce((a,r)=>a+r.cost,0),tc=rows.reduce((a,r)=>a+r.cost,0),pl=tv-tcP;
-  const col=v=>v>=0?'text-emerald-400':'text-rose-400',sg=v=>(v>=0?'+':'')+nf(v,0),sp=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
+  const col=v=>v>=0?'text-emerald-400':'text-rose-400',sg=v=>(v>=0?'+':'')+nf(v,2),sp=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
   const kp=(l,v,c)=>`<div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3"><p class="text-[11px] text-slate-400">${l}</p><p class="num text-base font-bold ${c||''}">${v}</p></div>`;
-  $('pfSum').innerHTML=`<div class="grid grid-cols-3 gap-2.5 text-center">${kp('ต้นทุนรวม (฿)',nf(tc))}${kp('มูลค่าตอนนี้ (฿)',priced.length?nf(tv):'-')}${kp('กำไร/ขาดทุน (฿)',priced.length?sg(pl)+(tcP>0?' ('+sp(pl/tcP*100)+')':''):'-',priced.length?col(pl):'')}</div>${priced.length<rows.length?'<p class="text-[11px] text-amber-300">บางรายการยังไม่มีราคา SET จึงไม่ถูกนับในมูลค่าและกำไร/ขาดทุน</p>':''}<p class="text-[11px] text-slate-500">ตามราคา SET ที่ดึงล่าสุด (ดูเวลาในแต่ละรายการ) ไม่รวมค่าธรรมเนียม เป็นการจำลองเพื่อการเรียนรู้</p>`;
+  $('pfSum').innerHTML=`<div class="grid grid-cols-3 gap-2.5 text-center">${kp('ต้นทุนรวม (฿)',nf(tc,2))}${kp('มูลค่าตอนนี้ (฿)',priced.length?nf(tv,2):'-')}${kp('กำไร/ขาดทุน (฿)',priced.length?sg(pl)+(tcP>0?' ('+sp(pl/tcP*100)+')':''):'-',priced.length?col(pl):'')}</div>${priced.length<rows.length?'<p class="text-[11px] text-amber-300">บางรายการยังไม่มีราคา SET จึงไม่ถูกนับในมูลค่าและกำไร/ขาดทุน</p>':''}<p class="text-[11px] text-slate-500">ตามราคา SET ที่ดึงล่าสุด (ดูเวลาในแต่ละรายการ) ไม่รวมค่าธรรมเนียม เป็นการจำลองเพื่อการเรียนรู้</p>`;
   rows.sort((a,b)=>(b.val||0)-(a.val||0));
   $('pfRows').innerHTML=`<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">${rows.map(r=>{const w=r.val!=null&&tv>0?r.val/tv*100:null,g=r.val!=null?r.val-r.cost:null;
-   return `<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><div class="flex items-start justify-between gap-2"><div><b>${esc(r.s)}</b><p class="text-[11px] text-slate-400">${nf(r.h.u)} หน่วย × ต้นทุน ${nf(r.h.c,2)}</p></div><div class="flex gap-1"><button onclick="pfEdit('${esc(r.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="แก้ไข">✏️</button><button onclick="pfDel('${esc(r.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="ลบ">🗑️</button></div></div><div class="mt-2 grid grid-cols-3 gap-1 text-center text-xs num"><div><p class="text-[10px] text-slate-400">ราคา SET</p><b>${r.p>0?nf(r.p,2):'รอราคา'}</b></div><div><p class="text-[10px] text-slate-400">มูลค่า</p><b>${r.val!=null?nf(r.val):'-'}</b></div><div><p class="text-[10px] text-slate-400">กำไร/ขาดทุน</p><b class="${g==null?'':col(g)}">${g==null?'-':sg(g)+' ('+sp(g/r.cost*100)+')'}</b></div></div>${w!=null?`<div class="mt-2"><div class="flex justify-between text-[10px] text-slate-400"><span>สัดส่วนในพอร์ต</span><span class="num">${w.toFixed(1)}%</span></div><div class="h-1.5 overflow-hidden rounded bg-slate-800"><i class="block h-1.5 bg-sky-400" style="width:${Math.min(100,w)}%"></i></div></div>`:''}${r.it?chips(r.it)+tline(r.it):''}</div>`}).join('')}</div>`;
+   return `<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><div class="flex items-start justify-between gap-2"><div><b>${esc(r.s)}</b><p class="text-[11px] text-slate-400">${nf(r.h.u)} หน่วย × ต้นทุน ${nf4(r.h.c)}</p></div><div class="flex gap-1"><button onclick="pfEdit('${esc(r.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="แก้ไข">✏️</button><button onclick="pfDel('${esc(r.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="ลบ">🗑️</button></div></div><div class="mt-2 grid grid-cols-3 gap-1 text-center text-xs num"><div><p class="text-[10px] text-slate-400">ราคา SET</p><b>${r.p>0?nf(r.p,2):'รอราคา'}</b></div><div><p class="text-[10px] text-slate-400">มูลค่า</p><b>${r.val!=null?nf(r.val,2):'-'}</b></div><div><p class="text-[10px] text-slate-400">กำไร/ขาดทุน</p><b class="${g==null?'':col(g)}">${g==null?'-':sg(g)+' ('+sp(g/r.cost*100)+')'}</b></div></div>${w!=null?`<div class="mt-2"><div class="flex justify-between text-[10px] text-slate-400"><span>สัดส่วนในพอร์ต</span><span class="num">${w.toFixed(1)}%</span></div><div class="h-1.5 overflow-hidden rounded bg-slate-800"><i class="block h-1.5 bg-sky-400" style="width:${Math.min(100,w)}%"></i></div></div>`:''}${r.it?chips(r.it)+tline(r.it):''}</div>`}).join('')}</div>`;
   const agg=k=>{const m={};priced.forEach(r=>{const key=(r.it&&r.it[k])||'-';m[key]=(m[key]||0)+r.val});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   const bars=(t,a)=>`<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><b class="text-sm">${t}</b>${a.map(([n,v])=>`<div class="mt-1.5"><div class="flex justify-between text-xs"><span>${esc(n)}</span><span class="num">${(v/tv*100).toFixed(1)}%</span></div><div class="h-1.5 overflow-hidden rounded bg-slate-800"><i class="block h-1.5 bg-emerald-400" style="width:${(v/tv*100).toFixed(1)}%"></i></div></div>`).join('')}</div>`;
   $('pfBreak').innerHTML=tv>0?`<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">${bars('🌐 ตามตลาดของหุ้นแม่',agg('market'))}${bars('💱 ตามสกุลเงินของหุ้นแม่',agg('currency'))}</div>`:'';
