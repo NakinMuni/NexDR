@@ -19,7 +19,7 @@ DR (Depositary Receipt) คือใบรับฝากที่ซื้อ�
 |---|---|
 | 🏠 **หน้าแรก** | สรุปสถานะวันนี้ DR ที่ถูกกว่าหุ้นแม่มากสุด และพาดหัวข่าวตลาดหุ้นไทย/ตลาดโลก |
 | 📊 **กระดาน** | รายการ DR ทั้งหมด ค้นหา กรองตามโซนราคา หมวดธุรกิจ ค่ายผู้ออก และตลาดอ้างอิง |
-| ⭐ **เริ่มวิเคราะห์** | เฉพาะ DR ที่ติดดาว ดึงราคาสดได้ พร้อมแจ้งเมื่อถึงราคาเป้าหมายส่วนตัว |
+| 🗂️ **โต๊ะวิเคราะห์** | หน้ารวมการ์ด: **DR ที่ติดตาม** (ราคาสด ป้ายสถานะข้อมูล ราคาเป้าหมายส่วนตัว) และ **พอร์ตจำลอง** (ถือกี่หน่วย ต้นทุนเท่าไร กำไร/ขาดทุน สัดส่วนความเสี่ยง) |
 | 🧰 **เครื่องมือ** | DCA / ดอกเบี้ยทบต้น, เงินปันผล, ต้นทุนเฉลี่ย, ตารางผ่อนและโปะหนี้, Snowball vs Avalanche, DTI |
 | 📖 **คู่มือ** | คู่มือการใช้งาน NexDR และคู่มือการลงทุนสำหรับมือใหม่ (พร้อมคำศัพท์) |
 
@@ -93,6 +93,7 @@ NexDR ไม่ต้องมีเซิร์ฟเวอร์ของต�
 ```
 index.html   หน้าเว็บทั้งหมด (HTML + Tailwind CDN + JavaScript)
 backend/Code.gs   สำเนาโค้ดฝั่ง Google Apps Script (ดึงราคา แคช ข่าว อีเมลเตือน) เก็บไว้สำรอง รันบน GitHub ไม่ได้ ต้องวางใน Apps Script
+manifest.json, sw.js, icons/   ทำให้ติดตั้งเว็บเป็นแอป (PWA) ได้
 content/     เนื้อหาคู่มือ (แยกจากโค้ด แก้ได้โดยไม่ต้องแตะ index.html)
   index.txt      รายการคู่มือที่แสดงเป็นการ์ด
   glossary.txt   คลังศัพท์ (บรรทัดละคำ: ศัพท์ | ความหมาย)
@@ -133,4 +134,3 @@ Designed & Engineered by **NakinMuni**
 It runs without a server of its own: a static `index.html` on GitHub Pages, a Google Apps Script backend (`Code.gs`) that fetches quotes and caches them in a Google Sheet, and a Sheet that lists the DRs. See the Thai setup guide above; the sheet columns are `DR | Ratio | Market | Parent ticker (Yahoo format) | Currency | Sectors`.
 
 Educational use only. Not investment advice. Quotes come from an unofficial Yahoo Finance endpoint and may be delayed or inaccurate.
-
