@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V9.3 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V9.4 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -208,7 +208,7 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.3 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.4 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
@@ -625,7 +625,7 @@ function histHtml(P,cur){
   if(P.length<6)return head+`<p class="mt-1 text-xs text-slate-400">ข้อมูลยังสะสมไม่พอ (มี ${P.length} จุด) ระบบบันทึกให้วันละ 2 ครั้ง ต้องใช้เวลาสักพักก่อนกราฟจะมีความหมาย</p>`;
   const v=P.map(p=>p[1]),avg=v.reduce((s,x)=>s+x,0)/v.length,mn=Math.min(0,...v,cur==null?0:cur),mx=Math.max(0,...v,cur==null?0:cur),rg=(mx-mn)||1;
   const W=320,H=130,L=34,B=16,T=8,R=6,X=i=>L+i/(P.length-1)*(W-L-R),Y=y=>T+(1-(y-mn)/rg)*(H-T-B),tx=(y,t)=>`<text x="${L-4}" y="${Y(y)+3}" font-size="8" fill="#94a3b8" text-anchor="end">${t}</text>`;
-  const svg=`<svg viewBox="0 0 ${W} ${H}" class="mt-2 w-full"><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#64748b" stroke-dasharray="3 3" stroke-width=".7"/>${tx(0,'0%')}${mx>0?tx(mx,mx.toFixed(1)):''}${mn<0?tx(mn,mn.toFixed(1)):''}<polyline fill="none" stroke="#34d399" stroke-width="2" points="${v.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}"/>${cur==null?'':`<circle cx="${W-R}" cy="${Y(cur)}" r="3" fill="#f59e0b"/>`}<text x="${L}" y="${H-3}" font-size="8" fill="#94a3b8">${esc(P[0][0].slice(5,10))}</text><text x="${W-R}" y="${H-3}" font-size="8" fill="#94a3b8" text-anchor="end">${esc(P[P.length-1][0].slice(5,10))}</text></svg>`;
+  const svg=`<svg viewBox="0 0 ${W} ${H}" class="mx-auto mt-2 w-full max-w-xl"><line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#64748b" stroke-dasharray="3 3" stroke-width=".7"/>${tx(0,'0%')}${mx>0?tx(mx,mx.toFixed(1)):''}${mn<0?tx(mn,mn.toFixed(1)):''}<polyline fill="none" stroke="#34d399" stroke-width="2" points="${v.map((y,i)=>X(i).toFixed(1)+','+Y(y).toFixed(1)).join(' ')}"/>${cur==null?'':`<circle cx="${W-R}" cy="${Y(cur)}" r="3" fill="#f59e0b"/>`}<text x="${L}" y="${H-3}" font-size="8" fill="#94a3b8">${esc(P[0][0].slice(5,10))}</text><text x="${W-R}" y="${H-3}" font-size="8" fill="#94a3b8" text-anchor="end">${esc(P[P.length-1][0].slice(5,10))}</text></svg>`;
   const cheaper=cur==null?null:Math.round(v.filter(x=>x>cur).length/v.length*100);
   return head+svg+`<p class="mt-1 text-xs text-slate-300">เฉลี่ย <b class="num">${avg.toFixed(2)}%</b> • ต่ำสุด <b class="num">${Math.min(...v).toFixed(2)}%</b> • สูงสุด <b class="num">${Math.max(...v).toFixed(2)}%</b> (${P.length} จุด)</p>`+(cur==null?'':`<p class="mt-1 text-xs text-slate-300">ตอนนี้ <b class="num ${cur<0?'text-emerald-400':'text-rose-400'}">${cur.toFixed(2)}%</b> — ถูกกว่าหุ้นแม่มากกว่า <b>${cheaper}%</b> ของครั้งที่บันทึกไว้</p>`)+'<p class="mt-1 text-[11px] text-slate-500">ส่วนต่างในอดีตไม่ได้รับประกันอนาคต ใช้ประกอบการตัดสินใจเท่านั้น</p>';
 }
@@ -868,14 +868,6 @@ function dpCalc(d){
   return {n,last,E,macd:m,sig:s,hist:(m!=null&&s!=null)?m-s:null,rsi,hi,lo,pos:hi>lo?(last-lo)/(hi-lo)*100:null};
 }
 const above=v=>v>=0?'อยู่เหนือ':'อยู่ต่ำกว่า';
-function dpFacts(I){
-  const f=[];
-  [20,50,200].forEach(k=>{const e=I.E[k][I.n-1];f.push(e==null?`ข้อมูลไม่พอคำนวณเส้น EMA${k}`:`ราคาหุ้นแม่ ${above(I.last-e)}เส้น EMA${k} อยู่ ${Math.abs((I.last/e-1)*100).toFixed(1)}%`)});
-  f.push(I.macd!=null&&I.sig!=null?`MACD ${above(I.macd-I.sig)}เส้น Signal และ${above(I.macd)}แกน 0`:'ข้อมูลไม่พอคำนวณ MACD');
-  if(I.rsi!=null)f.push(`RSI(14) = ${I.rsi.toFixed(0)} ${I.rsi>=70?'อยู่ในเขตที่ตำราเรียกว่า "ซื้อมากเกินไป"':I.rsi<=30?'อยู่ในเขตที่ตำราเรียกว่า "ขายมากเกินไป"':'อยู่ในช่วงกลาง (30–70)'}`);
-  if(I.pos!=null)f.push(`ราคาอยู่ที่ ${I.pos.toFixed(0)}% ของช่วง 52 สัปดาห์ (ต่ำสุด ${pz(I.lo)} / สูงสุด ${pz(I.hi)}) ห่างจากจุดสูงสุด ${((1-I.last/I.hi)*100).toFixed(1)}%`);
-  return f;
-}
 function dpQs(it,I){
   const q=['เหตุผลที่สนใจ DR ตัวนี้เขียนไว้แล้วหรือยัง และเงื่อนไขที่จะกลับมาทบทวนคืออะไร','ถ้าซื้อเพิ่ม ตัวนี้จะคิดเป็นกี่ % ของพอร์ต และถ้าราคาลง 30% คุณยังรับไหวไหม'];
   if(it.diffPct!=null&&+it.setPrice>0&&it.diffPct<0)q.unshift('DR ราคาต่ำกว่า Fair Value เพราะอะไร หุ้นแม่ปิดอยู่ หรือ DR ตัวนี้ซื้อขายน้อยหรือเปล่า');
@@ -915,45 +907,76 @@ function priceChart(d,I,E,n){
   const grid=[0,.5,1].map(f=>{const v=mn+rg*f;return `<line x1="${Lp}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#334155" stroke-width=".5"/><text x="${Lp-4}" y="${Y(v)+3}" font-size="8" fill="#94a3b8" text-anchor="end">${pz(v)}</text>`}).join('');
   const lines=S.map(s=>{const p=[];s[2].forEach((v,i)=>{if(v!=null)p.push(X(i).toFixed(1)+','+Y(v).toFixed(1))});return p.length>1?`<polyline fill="none" stroke="${s[1]}" stroke-width="${s[3]}" points="${p.join(' ')}"/>`:''}).join('');
   const dt=t=>new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(t*1000));
-  return `<svg viewBox="0 0 ${W} ${H}" class="mt-2 w-full">${grid}${lines}<text x="${Lp}" y="${H-3}" font-size="8" fill="#94a3b8">${dt(d.t[L])}</text><text x="${W-R}" y="${H-3}" font-size="8" fill="#94a3b8" text-anchor="end">${dt(d.t[d.t.length-1])}</text></svg><div class="flex flex-wrap gap-3 text-[11px] text-slate-300">${S.map(s=>`<span><i class="mr-1 inline-block h-2 w-3 rounded" style="background:${s[1]}"></i>${s[0]}${s[0]!=='ราคา'&&s[2][s[2].length-1]==null?' (ข้อมูลไม่พอ)':''}</span>`).join('')}</div>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="mx-auto mt-2 w-full max-w-xl">${grid}${lines}<text x="${Lp}" y="${H-3}" font-size="8" fill="#94a3b8">${dt(d.t[L])}</text><text x="${W-R}" y="${H-3}" font-size="8" fill="#94a3b8" text-anchor="end">${dt(d.t[d.t.length-1])}</text></svg><div class="flex flex-wrap gap-3 text-[11px] text-slate-300">${S.map(s=>`<span><i class="mr-1 inline-block h-2 w-3 rounded" style="background:${s[1]}"></i>${s[0]}${s[0]!=='ราคา'&&s[2][s[2].length-1]==null?' (ข้อมูลไม่พอ)':''}</span>`).join('')}</div>`;
 }
 function dpSetRange(n){dpRange=n;if(dpData)drawChart()}
 function drawChart(){
   const d=dpData,I=dpCalc(d);
   $('dpChart').innerHTML=`<div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm">📊 กราฟราคาหุ้นแม่ (${esc(d.currency)})</b><div class="flex gap-1.5">${[[63,'3 เดือน'],[126,'6 เดือน'],[252,'1 ปี']].map(([n,t])=>`<button class="chip ${dpRange===n?'on':''}" onclick="dpSetRange(${n})">${t}</button>`).join('')}</div></div>${priceChart(d,I,I.E,dpRange)}`;
 }
+const LAD={
+ trend:{ic:'🧭',t:'แนวโน้มที่ผ่านมา (เส้นราคาเฉลี่ย EMA)',s:'แนวโน้ม',lo:'อ่อนตัว',hi:'แข็งแรง',
+  what:'EMA คือ "เส้นราคาเฉลี่ย" เอาราคาย้อนหลังมาเฉลี่ยโดยให้น้ำหนักวันล่าสุดมากกว่า ได้เป็นเส้นเรียบๆ ไว้ดูภาพรวมว่าช่วงที่ผ่านมาราคาไปทางไหน • "ต่ำกว่าเส้น" แปลว่าราคาตอนนี้น้อยกว่าราคาเฉลี่ยของช่วงนั้น • เส้น 20 วัน ≈ 1 เดือน (ระยะสั้น), 50 วัน ≈ 2.5 เดือน (ระยะกลาง), 200 วัน ≈ 10 เดือน (ระยะยาว) • ข้อควรจำ: มองย้อนหลัง ไม่ได้ทำนายอนาคต',
+  lv:[['ต่ำกว่าทั้ง 3 เส้น (อ่อนตัวชัด)','ราคาตอนนี้ต่ำกว่าราคาเฉลี่ยทั้งระยะสั้น (1 เดือน) ระยะกลาง (2.5 เดือน) และระยะยาว (10 เดือน) แปลว่าช่วงที่ผ่านมาราคาอ่อนตัวลงชัดเจน','นักลงทุนหลายคนใช้จุดนี้ตั้งคำถามว่าเกิดอะไรขึ้นกับตัวธุรกิจ มากกว่าตัดสินใจจากเส้นอย่างเดียว'],
+   ['เหนือแค่ 1 เส้น (เอนไปทางอ่อนตัว)','ราคาอยู่เหนือค่าเฉลี่ยเพียงช่วงเดียว ที่เหลือยังต่ำกว่า ภาพรวมที่ผ่านมาผสมกัน เอนไปทางอ่อนตัว','นักลงทุนหลายคนยังไม่ถือว่าเป็นระดับที่ต้องรีบทำอะไร และรอดูว่าแนวโน้มชัดขึ้นไหม'],
+   ['เหนือ 2 เส้น (เอนไปทางแข็งแรง)','ราคาอยู่เหนือค่าเฉลี่ยส่วนใหญ่ ยังมีบางช่วงที่ต่ำกว่า ภาพรวมที่ผ่านมาเอนไปทางแข็งแรง','นักลงทุนหลายคนยังไม่ถือว่าเป็นระดับที่ต้องรีบทำอะไร'],
+   ['เหนือทั้ง 3 เส้น (แข็งแรงชัด)','ราคาอยู่เหนือค่าเฉลี่ยทั้งระยะสั้น กลาง และยาว ภาพรวมที่ผ่านมาเป็นช่วงที่ราคาแข็งแรง','ไม่ได้แปลว่าราคาจะขึ้นต่อ บางคนใช้จุดนี้ถามตัวเองว่าสนใจเพราะธุรกิจ หรือเพราะราคากำลังขึ้น']]},
+ macd:{ic:'〰️',t:'แรงส่งของราคา (MACD)',s:'แรงส่ง (MACD)',lo:'ลง',hi:'ขึ้น',
+  what:'MACD คือ "ตัววัดแรงส่งของราคา" ดูว่าช่วงนี้ราคากำลังเร่งขึ้น เร่งลง หรือแผ่วลง ไม่ได้บอกว่าราคาจะขึ้นหรือลง • เส้น Signal คือเส้นเฉลี่ยของ MACD อีกชั้น ใช้เทียบว่าแรงส่งกำลังเพิ่มหรือลด • แกน 0 คือจุดที่ค่าเฉลี่ยสั้นเท่ากับค่าเฉลี่ยยาว เหนือ 0 = ค่าเฉลี่ยสั้นอยู่เหนือค่าเฉลี่ยยาว • ข้อควรจำ: มองย้อนหลัง ตามหลังราคาเสมอ',
+  lv:[['แรงส่งขาลงชัด','MACD ต่ำกว่าเส้น Signal และต่ำกว่าแกน 0 แปลว่าช่วงที่ผ่านมาแรงส่งของราคาไปทางลง','นักลงทุนบางคนเลือกรอดูว่าแรงส่งเปลี่ยนทิศหรือไม่'],
+   ['แรงส่งขาลงเริ่มคลาย','MACD เพิ่งขึ้นเหนือเส้น Signal แต่ยังต่ำกว่าแกน 0 ราคายังอ่อนอยู่ แต่แรงฉุดลงเริ่มลดลง','บางคนมองเป็นสัญญาณฟื้นตัวเบื้องต้น ซึ่งอาจหลอกได้'],
+   ['แรงส่งขาขึ้นเริ่มอ่อน','MACD ยังเหนือแกน 0 แต่ต่ำกว่าเส้น Signal แรงส่งขาขึ้นยังมี แต่แผ่วลงเมื่อเทียบกับก่อนหน้า','บางคนใช้เป็นจุดเฝ้าดูว่าราคาจะไปต่อหรือพักตัว'],
+   ['แรงส่งขาขึ้นชัด','MACD เหนือเส้น Signal และเหนือแกน 0 แปลว่าช่วงที่ผ่านมาแรงส่งของราคาไปทางขึ้น','ไม่ได้แปลว่าราคาจะขึ้นต่อ นักลงทุนหลายคนยังไม่ถือว่าเป็นระดับที่ต้องรีบทำอะไร']]},
+ rsi:{ic:'🌡️',t:'ความร้อนแรงของราคา (RSI 14 วัน)',s:'ความร้อนแรง (RSI)',lo:'เย็น',hi:'ร้อน',
+  what:'RSI คือ "ตัววัดความร้อนแรง" มีค่า 0–100 ดูว่า 14 วันที่ผ่านมาราคาขึ้นแรงหรือลงแรงแค่ไหน สูง = ขึ้นแรงมาก ต่ำ = ลงแรงมาก • ตำราใช้เส้น 70 และ 30 เป็นเขต "ซื้อมาก/ขายมากเกินไป" • ข้อควรจำ: มองย้อนหลัง ไม่ได้ทำนายว่าราคาจะกลับตัว',
+  lv:[['❄️ เย็นจัด (ต่ำกว่า 30)','14 วันที่ผ่านมาราคาลงแรงกว่าขึ้นมาก ตำราเรียกเขตนี้ว่า "ขายมากเกินไป"','บางคนใช้เป็นจุดตั้งคำถามว่าลงมากเกินเหตุหรือไม่ แต่ในขาลงแรง RSI ต่ำได้นานโดยราคายังลงต่อ'],
+   ['🌤️ ค่อนข้างเย็น (30–40)','ช่วงที่ผ่านมาราคาลงมากกว่าขึ้น แต่ยังไม่ถึงเขตที่ตำราเรียกว่าขายมากเกินไป','นักลงทุนหลายคนยังไม่ถือว่าเป็นระดับที่ต้องรีบทำอะไร'],
+   ['⚖️ สมดุล (40–60)','แรงขึ้นและแรงลงของช่วง 14 วันใกล้เคียงกัน','ตัวชี้วัดนี้ยังไม่มีสัญญาณสุดโต่ง'],
+   ['🌡️ ค่อนข้างร้อน (60–70)','ช่วงที่ผ่านมาราคาขึ้นมากกว่าลง แต่ยังไม่ถึงเขตที่ตำราเรียกว่าซื้อมากเกินไป','นักลงทุนหลายคนยังไม่ถือว่าเป็นระดับที่ต้องรีบทำอะไร'],
+   ['🔥 ร้อนแรง (มากกว่า 70)','14 วันที่ผ่านมาราคาขึ้นแรงกว่าลงมาก ตำราเรียกเขตนี้ว่า "ซื้อมากเกินไป"','บางคนใช้เป็นจุดถามตัวเองว่าสนใจเพราะธุรกิจหรือเพราะราคากำลังขึ้น แต่ในขาขึ้นแรง RSI สูงได้นานโดยราคายังขึ้นต่อ']]},
+ w52:{ic:'📏',t:'ตำแหน่งราคาในรอบปี (52 สัปดาห์)',s:'ตำแหน่งในรอบปี',lo:'ต่ำสุดของปี',hi:'สูงสุดของปี',
+  what:'ช่วง 52 สัปดาห์ คือการดูว่าราคาตอนนี้อยู่ตรงไหนระหว่างราคาต่ำสุด (0%) กับราคาสูงสุด (100%) ของ 252 วันทำการที่ผ่านมา (ราว 1 ปี) • ข้อควรจำ: บอกตำแหน่งในอดีต ไม่ได้บอกว่าถูกหรือแพง และไม่ได้ทำนายราคา',
+  lv:[['⬇️ ใกล้จุดต่ำสุดของปี (0–10%)','ราคาอยู่ใกล้ราคาต่ำสุดของปีที่ผ่านมา เพราะราคาลงมามาก','บางคนใช้ข้อนี้ตั้งคำถามว่าราคาตกเพราะอะไร มากกว่าสรุปทันทีว่าถูกหรือแพง'],
+   ['🔽 โซนล่างของปี (10–30%)','ราคาอยู่ค่อนไปทางล่างของช่วงปี','ยังไม่ใช่ข้อสรุปว่าถูก เพราะราคาต่ำอาจมีเหตุผลทางธุรกิจ'],
+   ['↔️ กลางช่วง (30–70%)','ราคาอยู่ช่วงกลางระหว่างจุดต่ำสุดกับสูงสุดของปี','นักลงทุนหลายคนยังไม่ถือว่าเป็นระดับที่ต้องรีบทำอะไร'],
+   ['🔼 โซนบนของปี (70–90%)','ราคาอยู่ค่อนไปทางบนของช่วงปี','ยังไม่ใช่ข้อสรุปว่าแพง ราคาสูงอาจสะท้อนผลประกอบการที่ดีขึ้น'],
+   ['⬆️ ใกล้จุดสูงสุดของปี (90–100%)','ราคาอยู่ใกล้ราคาสูงสุดของปีที่ผ่านมา','บางคนใช้เป็นจุดถามตัวเองว่าสนใจเพราะธุรกิจหรือเพราะราคากำลังขึ้น']]}
+};
+function dpLevels(I){
+  const e=k=>I.E[k][I.n-1],ks=[20,50,200],ok=ks.every(k=>e(k)!=null),sg=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1)+'%';
+  return {
+   trend:{i:ok?ks.filter(k=>I.last>e(k)).length:null,real:ks.map(k=>e(k)==null?`EMA${k}: ข้อมูลไม่พอ`:`EMA${k} ${pz(e(k))} (ราคา${I.last>=e(k)?'สูงกว่า':'ต่ำกว่า'} ${sg((I.last/e(k)-1)*100).replace(/^[+−]/,'')})`).join(' • ')},
+   macd:{i:I.macd==null||I.sig==null?null:(I.macd>=0?2:0)+(I.macd>I.sig?1:0),real:I.macd==null?'ข้อมูลไม่พอ':`MACD ${I.macd.toFixed(3)} • Signal ${I.sig.toFixed(3)} • ส่วนต่าง ${I.hist.toFixed(3)}`},
+   rsi:{i:I.rsi==null?null:I.rsi<30?0:I.rsi<40?1:I.rsi<60?2:I.rsi<70?3:4,real:I.rsi==null?'ข้อมูลไม่พอ':`RSI(14) = ${I.rsi.toFixed(0)}`},
+   w52:{i:I.pos==null?null:I.pos<10?0:I.pos<30?1:I.pos<70?2:I.pos<90?3:4,real:I.pos==null?'ข้อมูลไม่พอ':`ต่ำสุด ${pz(I.lo)} • สูงสุด ${pz(I.hi)} • ราคาล่าสุด ${pz(I.last)} (อยู่ที่ ${I.pos.toFixed(0)}% ของช่วง)`}
+  };
+}
+function ladCard(key,x){
+  const L=LAD[key],i=x.i,cu=i==null?null:L.lv[i];
+  return `<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4"><b class="text-sm">${L.ic} ${L.t}</b>${cu?`<p class="mt-2 text-base font-bold text-sky-200">${cu[0]}</p><div class="mt-2 flex gap-0.5">${L.lv.map((_,k)=>`<i class="h-2 flex-1 rounded ${k===i?'bg-sky-400':'bg-slate-700'}"></i>`).join('')}</div><div class="flex justify-between text-[10px] text-slate-500"><span>${L.lo}</span><span>${L.hi}</span></div><p class="mt-2 text-sm text-slate-200">${cu[1]}</p><p class="mt-1 text-xs text-slate-400">${cu[2]}</p>`:'<p class="mt-2 text-sm text-slate-400">ประวัติราคายังไม่พอสำหรับตัวชี้วัดนี้ (ต้องมีข้อมูลย้อนหลังมากกว่านี้)</p>'}<p class="mt-2 text-[11px] text-slate-500">${x.real}</p><details class="mt-2"><summary class="cursor-pointer text-[11px] text-sky-300">ดูบันไดทั้งหมด</summary><div class="mt-1 space-y-1">${L.lv.map((v,k)=>`<div class="rounded-lg px-2 py-1.5 ${k===i?'bg-slate-800 ring-1 ring-sky-400':''}"><b class="text-xs">${v[0]}</b><p class="text-[12px] leading-snug text-slate-400">${v[1]}</p></div>`).join('')}</div></details><details class="mt-1"><summary class="cursor-pointer text-[11px] text-sky-300">คืออะไร (ภาษาง่ายๆ)</summary><p class="mt-1 text-xs leading-relaxed text-slate-400">${L.what}</p></details></div>`;
+}
 function renderDeep(){
   const d=dpData,it=items.find(i=>i.drSymbol===d.symbol);if(!it||!d)return;
-  const I=dpCalc(d),n=I.n,tg=TAG[zoneOf(it)]||TAG.PENDING,t=+it.tickSize||.01,e=k=>I.E[k][n-1];
+  const I=dpCalc(d),n=I.n,tg=TAG[zoneOf(it)]||TAG.PENDING,t=+it.tickSize||.01,LV=dpLevels(I);
   const tile=(l,v,c)=>`<div class="text-center"><p class="text-[11px] ${c||'text-slate-400'}">${l}</p><p class="num font-bold ${c||''}">${v}</p></div>`;
   const dd=it.diffPct!=null&&+it.setPrice>0?`<span class="num font-bold ${it.diffPct<0?'text-emerald-400':'text-rose-400'}">${it.diffPct>0?'+':''}${Number(it.diffPct).toFixed(2)}%</span>`:'-';
-  const card=(t2,body,info)=>`<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4"><b class="text-sm">${t2}</b><div class="mt-2 space-y-1.5 text-sm">${body}</div><details class="mt-2"><summary class="cursor-pointer text-[11px] text-sky-300">คืออะไร / ข้อจำกัด</summary><p class="mt-1 text-xs leading-relaxed text-slate-400">${info}</p></details></div>`;
-  const row=(l,v,c)=>`<div class="flex justify-between gap-3"><span class="text-slate-400">${l}</span><b class="num ${c||''}">${v}</b></div>`;
-  const emaRows=[[20,'#34d399'],[50,'#fbbf24'],[200,'#f472b6']].map(([k,col])=>{const v=e(k);return v==null?row(`<i class="mr-1 inline-block h-2 w-3 rounded" style="background:${col}"></i>EMA${k}`,'ข้อมูลไม่พอ','text-slate-500'):row(`<i class="mr-1 inline-block h-2 w-3 rounded" style="background:${col}"></i>EMA${k} (${pz(v)})`,(I.last>=v?'เหนือเส้น +':'ต่ำกว่าเส้น −')+Math.abs((I.last/v-1)*100).toFixed(1)+'%',I.last>=v?'text-emerald-400':'text-rose-400')}).join('');
-  const bar=(p,marks)=>`<div class="relative mt-1 h-2 rounded bg-slate-800"><i class="absolute top-0 block h-2 rounded bg-sky-400" style="width:${Math.max(2,Math.min(100,p))}%"></i>${marks.map(m=>`<i class="absolute top-0 h-2 w-px bg-white/60" style="left:${m}%"></i>`).join('')}</div>`;
-  const macdBody=I.macd==null?'<p class="text-slate-500">ข้อมูลไม่พอคำนวณ</p>':row('MACD',I.macd.toFixed(3))+row('Signal',I.sig.toFixed(3))+row('Histogram',I.hist.toFixed(3),I.hist>=0?'text-emerald-400':'text-rose-400')+`<p class="text-xs text-slate-300">MACD ${above(I.macd-I.sig)}เส้น Signal • ${above(I.macd)}แกน 0</p>`;
-  const rsiBody=I.rsi==null?'<p class="text-slate-500">ข้อมูลไม่พอคำนวณ</p>':row('RSI(14)',I.rsi.toFixed(1))+bar(I.rsi,[30,70])+`<div class="flex justify-between text-[10px] text-slate-500"><span>0</span><span>30</span><span>70</span><span>100</span></div>`;
-  const wBody=I.pos==null?'<p class="text-slate-500">ข้อมูลไม่พอคำนวณ</p>':row('ต่ำสุด 52 สัปดาห์',pz(I.lo))+row('สูงสุด 52 สัปดาห์',pz(I.hi))+row('ราคาล่าสุด',pz(I.last))+bar(I.pos,[])+`<p class="text-xs text-slate-300">อยู่ที่ ${I.pos.toFixed(0)}% ของช่วง • ห่างจากจุดสูงสุด ${((1-I.last/I.hi)*100).toFixed(1)}%</p>`;
   const h0=pf.h[d.symbol];let pfNote='';
   if(h0){const tv=Object.entries(pf.h).reduce((a,[s,x])=>{const q=items.find(i=>i.drSymbol===s);return a+(q&&+q.setPrice>0?x.u*q.setPrice:0)},0),p=+it.setPrice;
     pfNote=`<div class="rounded-2xl border border-sky-500/25 bg-sky-950/10 p-4 text-sm"><b>💼 ตัวนี้อยู่ในพอร์ตจำลองของคุณ</b><p class="mt-1 text-slate-300">${nf(h0.u)} หน่วย ต้นทุน ${nf4(h0.c)} ฿${p>0?` • ราคา SET ตอนนี้ ${nf(p,2)} ฿ (${(p/h0.c-1)*100>=0?'+':''}${((p/h0.c-1)*100).toFixed(1)}% จากต้นทุน) • คิดเป็น ${tv>0?(h0.u*p/tv*100).toFixed(0):'-'}% ของพอร์ตจำลอง`:''}</p></div>`}
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  const sum=['trend','macd','rsi','w52'].map(k=>`<li>${LAD[k].ic} <b>${LAD[k].s}:</b> ${LV[k].i==null?'ข้อมูลไม่พอ':LAD[k].lv[LV[k].i][0]}</li>`).join('');
   $('dpOut').innerHTML=`
   <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4"><div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="text-xl font-bold">${esc(d.symbol)}</h2><p class="text-xs text-slate-400">หุ้นแม่ ${esc(d.parentTicker)} • ${esc(it.market)} • หน่วย ${esc(d.currency)} • Ratio ${esc(it.ratioText)}</p></div><span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold ${tg[1]}">${tg[0]}</span></div>
    <div class="mt-3 grid grid-cols-4 gap-1 rounded-xl bg-slate-950 p-3">${tile('ต่ำกว่า Fair 1 ช่วง',it.buyTarget>0?'≤ '+fmt(it.buyTarget,t):'-','text-emerald-400')}${tile('Fair Value',fmt(it.fairPrice,t))}${tile('ราคา SET',+it.setPrice>0?fmt(it.setPrice,t):'รอราคา')}${tile('ส่วนต่าง',dd)}</div></div>
   <div class="rounded-2xl border border-slate-800 p-4 text-xs">${freshHtml(it)}</div>
   <div id="dpChart" class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4"></div>
-  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-   ${card('📈 ราคาเทียบเส้น EMA',emaRows,'EMA คือค่าเฉลี่ยเคลื่อนที่แบบให้น้ำหนักราคาล่าสุดมากกว่า ตัวเลขคือจำนวนวันทำการ (20 ≈ 1 เดือน, 50 ≈ 2.5 เดือน, 200 ≈ 10 เดือน) ใช้ดูว่าราคาอยู่เหนือหรือใต้ค่าเฉลี่ยของช่วงนั้น ข้อจำกัด: ตามหลังราคาเสมอ และให้สัญญาณหลอกได้เมื่อราคาแกว่งไปมา')}
-   ${card('〰️ MACD',macdBody,'MACD คือผลต่างของ EMA12 กับ EMA26 เทียบกับเส้น Signal (EMA9 ของ MACD) ใช้ดูโมเมนตัม MACD เหนือแกน 0 หมายถึง EMA12 อยู่เหนือ EMA26 ข้อจำกัด: ตามหลังราคา และตำราตีความต่างกันได้')}
-   ${card('🌡️ RSI (14 วัน)',rsiBody,'RSI วัดความแรงของการขึ้นเทียบกับการลงในช่วง 14 วัน ตำรามักใช้เส้น 70 และ 30 เป็นเขต "ซื้อมาก/ขายมากเกินไป" ข้อจำกัด: ในแนวโน้มที่แรง RSI อยู่ในเขตนั้นได้นานโดยราคายังไปต่อ')}
-   ${card('📏 ช่วง 52 สัปดาห์',wBody,'ตำแหน่งของราคาในช่วงต่ำสุดถึงสูงสุดของ 252 วันทำการล่าสุด ใช้ดูว่าราคาอยู่ใกล้จุดสูงหรือต่ำของปี ข้อจำกัด: บอกเรื่องในอดีต ไม่ได้บอกว่าราคาจะไปทางไหน')}
-  </div>
+  <div class="rounded-2xl border border-sky-500/25 bg-sky-950/10 p-4 text-sm leading-relaxed text-slate-300"><b>📖 อ่านหน้านี้ยังไง</b><p class="mt-1">การ์ดด้านล่างแต่ละใบบอก "ตำแหน่งตอนนี้" บนบันไดระดับ เหมือนบันไดของ VIX ระดับที่ไฮไลต์คือที่ที่ราคาอยู่ตอนนี้ ทุกตัวชี้วัดคำนวณจากราคาที่ผ่านมา ไม่ได้บอกว่าราคาจะไปทางไหน ข้อความเป็นข้อมูลเพื่อการเรียนรู้ ไม่ใช่คำแนะนำลงทุน</p></div>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">${ladCard('trend',LV.trend)}${ladCard('macd',LV.macd)}${ladCard('rsi',LV.rsi)}${ladCard('w52',LV.w52)}</div>
   ${pfNote}
   <div id="dpHist" class="rounded-2xl border border-slate-800 p-4"></div>
-  <div class="rounded-2xl border border-emerald-500/30 bg-slate-950/50 p-4 text-sm"><b>📌 สรุปสถานะ (ข้อเท็จจริงจากราคาในอดีต)</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${li(dpFacts(I))}</ul>
+  <div class="rounded-2xl border border-emerald-500/30 bg-slate-950/50 p-4 text-sm"><b>📌 สรุปภาษาง่ายๆ</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${sum}</ul>
    <b class="mt-4 block">❓ คำถามที่ควรถามตัวเองก่อนตัดสินใจ</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${li(dpQs(it,I))}</ul>
-   <p class="mt-3 text-[11px] leading-relaxed text-amber-200/90">⚠️ คำนวณจากราคาปิดรายวันของหุ้นแม่ (ล่าสุด ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(d.t[n-1]*1000))}) ที่ดึงจากแหล่งไม่เป็นทางการ ตัวชี้วัดเป็นข้อมูลในอดีต ไม่ใช่คำแนะนำหรือการทำนาย ไม่มีการรับประกันผล ดูหลักการเพิ่มเติมที่ <a href="#guide/risk" class="underline">บริหารความเสี่ยง</a></p></div>`;
+   <p class="mt-3 text-[11px] leading-relaxed text-amber-200/90">⚠️ คำนวณจากราคาปิดรายวันของหุ้นแม่ (ล่าสุด ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(d.t[n-1]*1000))}) ที่ดึงจากแหล่งไม่เป็นทางการ เป็นข้อมูลในอดีต ไม่ใช่คำแนะนำหรือการทำนาย ไม่มีการรับประกันผล ดูหลักการเพิ่มเติมที่ <a href="#guide/risk" class="underline">บริหารความเสี่ยง</a></p></div>`;
   drawChart();
   loadHist(d.symbol,+it.setPrice>0&&it.diffPct!=null?Number(it.diffPct):null);
 }
