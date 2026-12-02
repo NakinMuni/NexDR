@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V9.2 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V9.3 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -137,7 +137,7 @@
   <section id="p-analyze" class="page space-y-4">
     <div id="aHub" class="space-y-4">
       <div><h2 class="text-xl font-bold">🗂️ โต๊ะวิเคราะห์</h2><p class="mt-1 text-xs text-slate-400">ติดตาม DR และพอร์ตจำลองของคุณ • ข้อมูลส่วนตัวเก็บในเครื่องนี้ มีปุ่มสำรอง/กู้คืนในคู่มือ NexDR</p></div>
-      <div id="hubCards" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
+      <div id="hubCards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
     </div>
     <div id="aWatch" class="hidden space-y-4">
       <a href="#analyze" class="text-sm text-emerald-400">← โต๊ะวิเคราะห์</a>
@@ -154,6 +154,15 @@
       <a href="#board" class="mt-4 inline-block text-sm text-emerald-400 underline">ไปหน้ากระดาน →</a>
     </div>
   </div>
+    <div id="aDeep" class="hidden space-y-4">
+      <a href="#analyze" class="text-sm text-emerald-400">← โต๊ะวิเคราะห์</a>
+      <div class="rounded-2xl border border-sky-500/25 bg-slate-900/70 p-4">
+        <h2 class="text-lg font-bold">🔬 วิเคราะห์ DR เชิงลึก</h2>
+        <p class="mt-1 text-xs text-slate-400">เลือกหรือพิมพ์ชื่อ DR แล้วกดวิเคราะห์ ระบบจะดึงราคาย้อนหลังของ <b>หุ้นแม่</b> มาคำนวณ EMA, MACD, RSI และช่วง 52 สัปดาห์ • เป็นข้อมูลในอดีตเพื่อการเรียนรู้ ไม่ใช่คำแนะนำลงทุน</p>
+        <div class="mt-3 flex gap-2"><input id="dpSym" list="pfOpts" class="inp" placeholder="เช่น AAPL80" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')dpGo()" /><button onclick="dpGo()" class="shrink-0 rounded-xl bg-emerald-500 px-4 py-2 font-bold text-slate-950">🔬 วิเคราะห์</button></div>
+      </div>
+      <div id="dpOut" class="space-y-4"></div>
+    </div>
     <div id="aPf" class="hidden space-y-4">
       <a href="#analyze" class="text-sm text-emerald-400">← โต๊ะวิเคราะห์</a>
       <div class="rounded-2xl border border-sky-500/25 bg-slate-900/70 p-4">
@@ -199,7 +208,7 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.2 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.3 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
@@ -226,16 +235,16 @@
         <div><p class="text-[11px] text-slate-400">ราคา SET</p><p id="mSet" class="font-bold num"></p></div>
       </div>
       <div id="mFresh" class="rounded-xl border border-slate-800 p-3 text-xs"></div>
-      <div id="mHist" class="rounded-xl border border-slate-800 p-3"></div>
-      <div class="space-y-3 rounded-xl border border-slate-800 p-3">
-        <b>🧮 ซื้อได้กี่หน่วย?</b>
+      <button onclick="goDeep()" class="w-full rounded-xl border border-sky-500/40 bg-sky-500/10 py-2.5 font-bold text-sky-200">🔬 วิเคราะห์เชิงลึก (กราฟหุ้นแม่ EMA / MACD / RSI)</button>
+      <details class="rounded-xl border border-slate-800"><summary class="cursor-pointer px-3 py-2.5 font-bold">🧮 เครื่องคิดเลข: ซื้อได้กี่หน่วย?</summary>
+      <div class="space-y-3 p-3">
         <div class="grid grid-cols-2 gap-3">
           <label class="text-xs text-slate-400">ราคาที่จะตั้งซื้อ (บาท)<input id="mBid" type="number" step="0.01" oninput="calc()" class="inp mt-1 text-center font-bold" /></label>
           <label class="text-xs text-slate-400">งบรอบนี้ (บาท)<input id="mBudget" type="number" step="100" value="3000" oninput="calc()" class="inp mt-1 text-center font-bold text-emerald-300" /></label>
         </div>
         <label class="flex items-center gap-2 text-xs text-amber-300"><input id="mHH" type="checkbox" onchange="calc()" /> ค่าคอมฯ 0% (Happy Hour)</label>
         <div id="mRes" class="rounded-lg bg-slate-950 p-3 text-xs text-slate-300"></div>
-      </div>
+      </div></details>
       <div class="space-y-3 rounded-xl border border-indigo-500/25 p-3">
         <b>📝 แผนของฉัน (เก็บในเครื่องนี้)</b>
         <div class="grid grid-cols-4 gap-1.5 text-xs" id="mBuckets"></div>
@@ -266,7 +275,7 @@ function route(){
   const parts=(location.hash||'#home').slice(1).split('/'); const name=['home','board','analyze','tools','guide'].includes(parts[0])?parts[0]:'home'; if(name==='tools')tool=TOOLS[parts[1]]?parts[1]:null;
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+name));
   document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===name;a.classList.toggle('text-emerald-400',on);a.classList.toggle('bg-slate-800',on&&a.parentElement.classList.contains('md:flex'));a.classList.toggle('text-slate-400',!on&&!a.parentElement.classList.contains('md:flex'))});
-  window.scrollTo(0,0); if(name==='guide')showGuide(parts[1]||''); if(name==='analyze')showAnalyze(parts[1]||''); if(name==='tools'&&(tool!==shownTool||!$('tGrid').innerHTML&&!tool)){shownTool=tool;renderTools()}
+  window.scrollTo(0,0); if(name==='guide')showGuide(parts[1]||''); if(name==='analyze')showAnalyze(parts[1]||'',parts[2]||''); if(name==='tools'&&(tool!==shownTool||!$('tGrid').innerHTML&&!tool)){shownTool=tool;renderTools()}
 }
 window.addEventListener('hashchange',route);
 
@@ -371,7 +380,7 @@ function openModal(s){
   $('mTitle').textContent=s; $('mSub').textContent=`${cur.parentTicker} • ${cur.market} • Ratio ${cur.ratioText} • Tick ${t.toFixed(2)} ฿`;
   $('mBuy').textContent=cur.buyTarget>0?'≤ '+fmt(cur.buyTarget,t):'-'; $('mFair').textContent=fmt(cur.fairPrice,t); $('mSet').textContent=st>0?fmt(st,t):'รอราคา';
   $('mBid').value=st||cur.buyTarget||cur.fairPrice||''; $('mBid').step=t; $('mHH').checked=happyNow();
-  $('mFresh').innerHTML=freshHtml(cur); loadHist(s,st>0&&cur.diffPct!=null?Number(cur.diffPct):null); $('mTarget').value=m.targetPrice||''; $('mNote').value=m.note||''; pickBucket(m.bucket||''); calc();
+  $('mFresh').innerHTML=fresh1(cur); $('mTarget').value=m.targetPrice||''; $('mNote').value=m.note||''; pickBucket(m.bucket||''); calc();
   $('modal').classList.remove('hidden'); $('modal').classList.add('flex'); document.body.style.overflow='hidden';
 }
 function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('flex');document.body.style.overflow=''}
@@ -621,7 +630,7 @@ function histHtml(P,cur){
   return head+svg+`<p class="mt-1 text-xs text-slate-300">เฉลี่ย <b class="num">${avg.toFixed(2)}%</b> • ต่ำสุด <b class="num">${Math.min(...v).toFixed(2)}%</b> • สูงสุด <b class="num">${Math.max(...v).toFixed(2)}%</b> (${P.length} จุด)</p>`+(cur==null?'':`<p class="mt-1 text-xs text-slate-300">ตอนนี้ <b class="num ${cur<0?'text-emerald-400':'text-rose-400'}">${cur.toFixed(2)}%</b> — ถูกกว่าหุ้นแม่มากกว่า <b>${cheaper}%</b> ของครั้งที่บันทึกไว้</p>`)+'<p class="mt-1 text-[11px] text-slate-500">ส่วนต่างในอดีตไม่ได้รับประกันอนาคต ใช้ประกอบการตัดสินใจเท่านั้น</p>';
 }
 function loadHist(s,cur){
-  histFor=s;const el=$('mHist');el.innerHTML='<b class="text-sm">📈 ประวัติส่วนต่างราคา</b><p class="mt-1 text-xs text-slate-400">กำลังโหลด...</p>';
+  histFor=s;const el=$('dpHist');if(!el)return;el.innerHTML='<b class="text-sm">📈 ประวัติส่วนต่างราคา</b><p class="mt-1 text-xs text-slate-400">กำลังโหลด...</p>';
   fetch(GAS_API_URL+'?history='+encodeURIComponent(s),{credentials:'omit'}).then(r=>r.json()).then(d=>{if(histFor===s)el.innerHTML=histHtml(d.points||[],cur)})
   .catch(()=>{if(histFor===s)el.innerHTML='<b class="text-sm">📈 ประวัติส่วนต่างราคา</b><p class="mt-1 text-xs text-slate-400">โหลดประวัติไม่สำเร็จในตอนนี้</p>'});
 }
@@ -730,7 +739,7 @@ function loadIndices(force){
 }
 
 // ---------- ป้ายสถานะข้อมูล / ความสดของข้อมูล ----------
-const NEED_BACKEND='V8.9';
+const NEED_BACKEND='V9.1';
 let cfgMain={};
 function chips(i){
   const c=[],cf=cfgMain,f=+i.fetchedMs||0,fb=+i.fb||0;
@@ -762,16 +771,17 @@ const PF_KEY='nexdr_portfolio_v1'; // ชื่อที่เก็บคงท
 function pfClean(p){const o={v:1,h:{}};if(p&&p.h&&typeof p.h==='object')Object.entries(p.h).forEach(([s,x])=>{if(/^[A-Z0-9.\-]{1,20}$/.test(s)&&x&&+x.u>0&&+x.c>0)o.h[s]={u:Math.floor(+x.u),c:+x.c,t:+x.t||Date.now()}});return o}
 let pf;try{pf=pfClean(JSON.parse(localStorage.getItem(PF_KEY)||'null'))}catch(e){pf={v:1,h:{}}}
 function pfSave(){try{localStorage.setItem(PF_KEY,JSON.stringify(pf))}catch(e){toast('บันทึกพอร์ตไม่สำเร็จ พื้นที่เก็บข้อมูลของเบราว์เซอร์อาจเต็มหรือถูกจำกัด')}}
-function showAnalyze(k){
+function showAnalyze(k,sym){
   const on=(id,v)=>$(id).classList.toggle('hidden',!v);
-  on('aHub',k!=='watch'&&k!=='portfolio');on('aWatch',k==='watch');on('aPf',k==='portfolio');
+  on('aHub',k!=='watch'&&k!=='portfolio'&&k!=='deep');on('aWatch',k==='watch');on('aPf',k==='portfolio');on('aDeep',k==='deep');
   if(k==='portfolio')renderPf();
+  if(k==='deep')deepOpen(sym);
 }
 function renderHub(){
   const el=$('hubCards');if(!el)return;
   const st=items.filter(i=>wl.has(i.drSymbol)),hits=st.filter(hit).length,n=Object.keys(pf.h).length;
   const c=(href,ic,t,d,s)=>`<a href="${href}" class="block rounded-2xl border border-slate-700 bg-slate-900/70 p-5 transition hover:border-emerald-500/50 active:scale-[.99]"><div class="flex items-center gap-3"><span class="text-4xl">${ic}</span><b class="text-lg">${t}</b></div><p class="mt-2 text-sm text-slate-300">${d}</p><p class="mt-3 text-xs font-semibold text-emerald-300">${s}</p></a>`;
-  el.innerHTML=c('#analyze/watch','⭐','DR ที่ติดตาม','ดูราคาสด ป้ายสถานะข้อมูล และราคาเป้าหมายส่วนตัวของ DR ที่คุณติดดาว',`${wl.size} ตัวที่ติดตาม${hits?` • ถึงเป้า ${hits} ตัว`:''}`)+c('#analyze/portfolio','💼','พอร์ตจำลอง','บันทึกว่าถือ DR ตัวไหน กี่หน่วย ต้นทุนเท่าไร ดูกำไรขาดทุนและสัดส่วนความเสี่ยง (จำลอง ไม่เชื่อมโบรกเกอร์)',n?`${n} รายการในพอร์ต`:'ยังไม่มีรายการ กดเพื่อเริ่ม');
+  el.innerHTML=c('#analyze/watch','⭐','DR ที่ติดตาม','ดูราคาสด ป้ายสถานะข้อมูล และราคาเป้าหมายส่วนตัวของ DR ที่คุณติดดาว',`${wl.size} ตัวที่ติดตาม${hits?` • ถึงเป้า ${hits} ตัว`:''}`)+c('#analyze/portfolio','💼','พอร์ตจำลอง','บันทึกว่าถือ DR ตัวไหน กี่หน่วย ต้นทุนเท่าไร ดูกำไรขาดทุนและสัดส่วนความเสี่ยง (จำลอง ไม่เชื่อมโบรกเกอร์)',n?`${n} รายการในพอร์ต`:'ยังไม่มีรายการ กดเพื่อเริ่ม')+c('#analyze/deep','🔬','วิเคราะห์ DR เชิงลึก','พิมพ์ชื่อ DR ดูกราฟหุ้นแม่ เส้น EMA, MACD, RSI, ช่วง 52 สัปดาห์ ประวัติส่วนต่าง และข้อสังเกตแบบไม่ชี้ชวน','พิมพ์ชื่อ DR แล้วกดวิเคราะห์');
 }
 function pfAdd(){
   const s=$('pfSym').value.trim().toUpperCase(),u=Math.floor(+$('pfUnits').value),c=+$('pfCost').value;
@@ -843,6 +853,110 @@ function refreshApp(){
   loadData(false);loadMarkets(true);loadIndices(true);loadNews();toast('🔄 กำลังรีเฟรชข้อมูล');
 }
 if(isStandalone())$('refreshBtn').classList.remove('hidden'); // แอปที่ติดตั้งไม่มีปุ่มรีเฟรชของเบราว์เซอร์ จึงเพิ่มปุ่มให้
+
+// ---------- วิเคราะห์ DR เชิงลึก ----------
+const pz=v=>nf(v,v<1?4:2);
+const ema=(v,n)=>{const k=2/(n+1),o=[];let e=null;for(let i=0;i<v.length;i++){if(i<n-1){o.push(null);continue}e=e===null?v.slice(0,n).reduce((a,b)=>a+b,0)/n:v[i]*k+e*(1-k);o.push(e)}return o};
+function dpCalc(d){
+  const c=d.c,n=c.length,last=c[n-1],E={20:ema(c,20),50:ema(c,50),200:ema(c,200)};
+  const e12=ema(c,12),e26=ema(c,26),macd=c.map((_,i)=>e12[i]!=null&&e26[i]!=null?e12[i]-e26[i]:null),m0=macd.findIndex(x=>x!=null);
+  const sr=m0>=0?ema(macd.slice(m0),9):[],sig=macd.map((_,i)=>m0>=0&&i>=m0?sr[i-m0]:null);
+  let rsi=null;
+  if(n>14){let g=0,l=0;for(let i=1;i<=14;i++){const x=c[i]-c[i-1];x>=0?g+=x:l-=x}g/=14;l/=14;for(let i=15;i<n;i++){const x=c[i]-c[i-1];g=(g*13+(x>0?x:0))/14;l=(l*13+(x<0?-x:0))/14}rsi=l===0?100:100-100/(1+g/l)}
+  const w=Math.min(252,n),hi=Math.max(...d.h.slice(-w)),lo=Math.min(...d.l.slice(-w));
+  const m=macd[n-1],s=sig[n-1];
+  return {n,last,E,macd:m,sig:s,hist:(m!=null&&s!=null)?m-s:null,rsi,hi,lo,pos:hi>lo?(last-lo)/(hi-lo)*100:null};
+}
+const above=v=>v>=0?'อยู่เหนือ':'อยู่ต่ำกว่า';
+function dpFacts(I){
+  const f=[];
+  [20,50,200].forEach(k=>{const e=I.E[k][I.n-1];f.push(e==null?`ข้อมูลไม่พอคำนวณเส้น EMA${k}`:`ราคาหุ้นแม่ ${above(I.last-e)}เส้น EMA${k} อยู่ ${Math.abs((I.last/e-1)*100).toFixed(1)}%`)});
+  f.push(I.macd!=null&&I.sig!=null?`MACD ${above(I.macd-I.sig)}เส้น Signal และ${above(I.macd)}แกน 0`:'ข้อมูลไม่พอคำนวณ MACD');
+  if(I.rsi!=null)f.push(`RSI(14) = ${I.rsi.toFixed(0)} ${I.rsi>=70?'อยู่ในเขตที่ตำราเรียกว่า "ซื้อมากเกินไป"':I.rsi<=30?'อยู่ในเขตที่ตำราเรียกว่า "ขายมากเกินไป"':'อยู่ในช่วงกลาง (30–70)'}`);
+  if(I.pos!=null)f.push(`ราคาอยู่ที่ ${I.pos.toFixed(0)}% ของช่วง 52 สัปดาห์ (ต่ำสุด ${pz(I.lo)} / สูงสุด ${pz(I.hi)}) ห่างจากจุดสูงสุด ${((1-I.last/I.hi)*100).toFixed(1)}%`);
+  return f;
+}
+function dpQs(it,I){
+  const q=['เหตุผลที่สนใจ DR ตัวนี้เขียนไว้แล้วหรือยัง และเงื่อนไขที่จะกลับมาทบทวนคืออะไร','ถ้าซื้อเพิ่ม ตัวนี้จะคิดเป็นกี่ % ของพอร์ต และถ้าราคาลง 30% คุณยังรับไหวไหม'];
+  if(it.diffPct!=null&&+it.setPrice>0&&it.diffPct<0)q.unshift('DR ราคาต่ำกว่า Fair Value เพราะอะไร หุ้นแม่ปิดอยู่ หรือ DR ตัวนี้ซื้อขายน้อยหรือเปล่า');
+  if(I.rsi!=null&&I.rsi>=70)q.push('ราคาขึ้นมาเร็ว คุณสนใจเพราะตัวธุรกิจ หรือเพราะราคากำลังขึ้น?');
+  const e2=I.E[200][I.n-1];if(e2!=null&&I.last<e2)q.push('ราคาอยู่ต่ำกว่าแนวโน้มระยะยาว ธุรกิจหรือข่าวของบริษัทเปลี่ยนไปหรือเปล่า');
+  return q;
+}
+let dpData=null,dpCur='',dpRange=126;const dpCache={};
+function fresh1(i){const f=+i.fetchedMs||0;return (f?`<span class="text-slate-400">🕒 ราคาดึงเมื่อ ${fmtT(f)}</span>`:'<span class="text-slate-400">เวลาของราคาจะแสดงหลังรอบอัปเดตถัดไป</span>')+chips(i)}
+function dpGo(){const s=$('dpSym').value.trim().toUpperCase();if(!items.some(i=>i.drSymbol===s))return toast('ไม่พบชื่อ DR นี้ในกระดาน ลองเลือกจากรายการที่แนะนำตอนพิมพ์');const hh='#analyze/deep/'+s;if(location.hash===hh)runDeep(s);else location.hash=hh}
+function goDeep(){const s=cur&&cur.drSymbol;if(!s)return;closeModal();location.hash='#analyze/deep/'+s}
+function deepOpen(sym){
+  sym=(sym||'').toUpperCase().replace(/[^A-Z0-9.\-]/g,'');
+  if(!sym){dpCur='';$('dpOut').innerHTML='<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">พิมพ์หรือเลือกชื่อ DR ด้านบน แล้วกด "วิเคราะห์"</div>';return}
+  $('dpSym').value=sym;
+  if(!items.length){$('dpOut').innerHTML='<p class="py-8 text-center text-sm text-slate-400">กำลังโหลดรายการ DR...</p>';return}
+  if(dpCur===sym&&dpData&&dpData.symbol===sym){renderDeep();return}
+  runDeep(sym);
+}
+async function runDeep(s){
+  dpCur=s;dpData=null;
+  $('dpOut').innerHTML=skel(1,'h-28')+skel(1,'h-60')+skel(2,'h-28');
+  try{
+    let d=dpCache[s];
+    if(!d||Date.now()-d.t>1800000){
+      const r=await fetch(`${GAS_API_URL}?deep=${encodeURIComponent(s)}`,{credentials:'omit'}),j=await r.json();
+      if(!j||!j.c||!j.c.length)throw new Error(j&&j.error?String(j.error):'หลังบ้านเป็นเวอร์ชันเก่า');
+      d=dpCache[s]={t:Date.now(),d:j};
+    }
+    if(dpCur!==s)return;dpData=d.d;renderDeep();
+  }catch(e){if(dpCur===s)$('dpOut').innerHTML=`<div class="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-4 text-sm text-amber-200">ดึงกราฟหุ้นแม่ไม่สำเร็จ (${esc((e&&e.message)||e)}) ถ้าเพิ่งอัปเดตเว็บ ให้ตรวจว่า deploy Code.gs เวอร์ชันล่าสุดแล้ว (ต้อง V9.1) หรือลองใหม่ภายหลัง</div>`}
+}
+function priceChart(d,I,E,n){
+  const L=Math.max(0,d.c.length-n),c=d.c.slice(L),S=[['ราคา','#e2e8f0',c,1.8],['EMA20','#34d399',E[20].slice(L),1.2],['EMA50','#fbbf24',E[50].slice(L),1.2],['EMA200','#f472b6',E[200].slice(L),1.2]];
+  const all=S.flatMap(s=>s[2].filter(x=>x!=null)),mn=Math.min(...all),mx=Math.max(...all),rg=(mx-mn)||1,W=320,H=180,Lp=44,B=16,T=8,R=6;
+  const X=i=>Lp+i/(c.length-1)*(W-Lp-R),Y=v=>T+(1-(v-mn)/rg)*(H-T-B);
+  const grid=[0,.5,1].map(f=>{const v=mn+rg*f;return `<line x1="${Lp}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#334155" stroke-width=".5"/><text x="${Lp-4}" y="${Y(v)+3}" font-size="8" fill="#94a3b8" text-anchor="end">${pz(v)}</text>`}).join('');
+  const lines=S.map(s=>{const p=[];s[2].forEach((v,i)=>{if(v!=null)p.push(X(i).toFixed(1)+','+Y(v).toFixed(1))});return p.length>1?`<polyline fill="none" stroke="${s[1]}" stroke-width="${s[3]}" points="${p.join(' ')}"/>`:''}).join('');
+  const dt=t=>new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(t*1000));
+  return `<svg viewBox="0 0 ${W} ${H}" class="mt-2 w-full">${grid}${lines}<text x="${Lp}" y="${H-3}" font-size="8" fill="#94a3b8">${dt(d.t[L])}</text><text x="${W-R}" y="${H-3}" font-size="8" fill="#94a3b8" text-anchor="end">${dt(d.t[d.t.length-1])}</text></svg><div class="flex flex-wrap gap-3 text-[11px] text-slate-300">${S.map(s=>`<span><i class="mr-1 inline-block h-2 w-3 rounded" style="background:${s[1]}"></i>${s[0]}${s[0]!=='ราคา'&&s[2][s[2].length-1]==null?' (ข้อมูลไม่พอ)':''}</span>`).join('')}</div>`;
+}
+function dpSetRange(n){dpRange=n;if(dpData)drawChart()}
+function drawChart(){
+  const d=dpData,I=dpCalc(d);
+  $('dpChart').innerHTML=`<div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm">📊 กราฟราคาหุ้นแม่ (${esc(d.currency)})</b><div class="flex gap-1.5">${[[63,'3 เดือน'],[126,'6 เดือน'],[252,'1 ปี']].map(([n,t])=>`<button class="chip ${dpRange===n?'on':''}" onclick="dpSetRange(${n})">${t}</button>`).join('')}</div></div>${priceChart(d,I,I.E,dpRange)}`;
+}
+function renderDeep(){
+  const d=dpData,it=items.find(i=>i.drSymbol===d.symbol);if(!it||!d)return;
+  const I=dpCalc(d),n=I.n,tg=TAG[zoneOf(it)]||TAG.PENDING,t=+it.tickSize||.01,e=k=>I.E[k][n-1];
+  const tile=(l,v,c)=>`<div class="text-center"><p class="text-[11px] ${c||'text-slate-400'}">${l}</p><p class="num font-bold ${c||''}">${v}</p></div>`;
+  const dd=it.diffPct!=null&&+it.setPrice>0?`<span class="num font-bold ${it.diffPct<0?'text-emerald-400':'text-rose-400'}">${it.diffPct>0?'+':''}${Number(it.diffPct).toFixed(2)}%</span>`:'-';
+  const card=(t2,body,info)=>`<div class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4"><b class="text-sm">${t2}</b><div class="mt-2 space-y-1.5 text-sm">${body}</div><details class="mt-2"><summary class="cursor-pointer text-[11px] text-sky-300">คืออะไร / ข้อจำกัด</summary><p class="mt-1 text-xs leading-relaxed text-slate-400">${info}</p></details></div>`;
+  const row=(l,v,c)=>`<div class="flex justify-between gap-3"><span class="text-slate-400">${l}</span><b class="num ${c||''}">${v}</b></div>`;
+  const emaRows=[[20,'#34d399'],[50,'#fbbf24'],[200,'#f472b6']].map(([k,col])=>{const v=e(k);return v==null?row(`<i class="mr-1 inline-block h-2 w-3 rounded" style="background:${col}"></i>EMA${k}`,'ข้อมูลไม่พอ','text-slate-500'):row(`<i class="mr-1 inline-block h-2 w-3 rounded" style="background:${col}"></i>EMA${k} (${pz(v)})`,(I.last>=v?'เหนือเส้น +':'ต่ำกว่าเส้น −')+Math.abs((I.last/v-1)*100).toFixed(1)+'%',I.last>=v?'text-emerald-400':'text-rose-400')}).join('');
+  const bar=(p,marks)=>`<div class="relative mt-1 h-2 rounded bg-slate-800"><i class="absolute top-0 block h-2 rounded bg-sky-400" style="width:${Math.max(2,Math.min(100,p))}%"></i>${marks.map(m=>`<i class="absolute top-0 h-2 w-px bg-white/60" style="left:${m}%"></i>`).join('')}</div>`;
+  const macdBody=I.macd==null?'<p class="text-slate-500">ข้อมูลไม่พอคำนวณ</p>':row('MACD',I.macd.toFixed(3))+row('Signal',I.sig.toFixed(3))+row('Histogram',I.hist.toFixed(3),I.hist>=0?'text-emerald-400':'text-rose-400')+`<p class="text-xs text-slate-300">MACD ${above(I.macd-I.sig)}เส้น Signal • ${above(I.macd)}แกน 0</p>`;
+  const rsiBody=I.rsi==null?'<p class="text-slate-500">ข้อมูลไม่พอคำนวณ</p>':row('RSI(14)',I.rsi.toFixed(1))+bar(I.rsi,[30,70])+`<div class="flex justify-between text-[10px] text-slate-500"><span>0</span><span>30</span><span>70</span><span>100</span></div>`;
+  const wBody=I.pos==null?'<p class="text-slate-500">ข้อมูลไม่พอคำนวณ</p>':row('ต่ำสุด 52 สัปดาห์',pz(I.lo))+row('สูงสุด 52 สัปดาห์',pz(I.hi))+row('ราคาล่าสุด',pz(I.last))+bar(I.pos,[])+`<p class="text-xs text-slate-300">อยู่ที่ ${I.pos.toFixed(0)}% ของช่วง • ห่างจากจุดสูงสุด ${((1-I.last/I.hi)*100).toFixed(1)}%</p>`;
+  const h0=pf.h[d.symbol];let pfNote='';
+  if(h0){const tv=Object.entries(pf.h).reduce((a,[s,x])=>{const q=items.find(i=>i.drSymbol===s);return a+(q&&+q.setPrice>0?x.u*q.setPrice:0)},0),p=+it.setPrice;
+    pfNote=`<div class="rounded-2xl border border-sky-500/25 bg-sky-950/10 p-4 text-sm"><b>💼 ตัวนี้อยู่ในพอร์ตจำลองของคุณ</b><p class="mt-1 text-slate-300">${nf(h0.u)} หน่วย ต้นทุน ${nf4(h0.c)} ฿${p>0?` • ราคา SET ตอนนี้ ${nf(p,2)} ฿ (${(p/h0.c-1)*100>=0?'+':''}${((p/h0.c-1)*100).toFixed(1)}% จากต้นทุน) • คิดเป็น ${tv>0?(h0.u*p/tv*100).toFixed(0):'-'}% ของพอร์ตจำลอง`:''}</p></div>`}
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('dpOut').innerHTML=`
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4"><div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="text-xl font-bold">${esc(d.symbol)}</h2><p class="text-xs text-slate-400">หุ้นแม่ ${esc(d.parentTicker)} • ${esc(it.market)} • หน่วย ${esc(d.currency)} • Ratio ${esc(it.ratioText)}</p></div><span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold ${tg[1]}">${tg[0]}</span></div>
+   <div class="mt-3 grid grid-cols-4 gap-1 rounded-xl bg-slate-950 p-3">${tile('ต่ำกว่า Fair 1 ช่วง',it.buyTarget>0?'≤ '+fmt(it.buyTarget,t):'-','text-emerald-400')}${tile('Fair Value',fmt(it.fairPrice,t))}${tile('ราคา SET',+it.setPrice>0?fmt(it.setPrice,t):'รอราคา')}${tile('ส่วนต่าง',dd)}</div></div>
+  <div class="rounded-2xl border border-slate-800 p-4 text-xs">${freshHtml(it)}</div>
+  <div id="dpChart" class="rounded-2xl border border-slate-800 bg-slate-900/60 p-4"></div>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+   ${card('📈 ราคาเทียบเส้น EMA',emaRows,'EMA คือค่าเฉลี่ยเคลื่อนที่แบบให้น้ำหนักราคาล่าสุดมากกว่า ตัวเลขคือจำนวนวันทำการ (20 ≈ 1 เดือน, 50 ≈ 2.5 เดือน, 200 ≈ 10 เดือน) ใช้ดูว่าราคาอยู่เหนือหรือใต้ค่าเฉลี่ยของช่วงนั้น ข้อจำกัด: ตามหลังราคาเสมอ และให้สัญญาณหลอกได้เมื่อราคาแกว่งไปมา')}
+   ${card('〰️ MACD',macdBody,'MACD คือผลต่างของ EMA12 กับ EMA26 เทียบกับเส้น Signal (EMA9 ของ MACD) ใช้ดูโมเมนตัม MACD เหนือแกน 0 หมายถึง EMA12 อยู่เหนือ EMA26 ข้อจำกัด: ตามหลังราคา และตำราตีความต่างกันได้')}
+   ${card('🌡️ RSI (14 วัน)',rsiBody,'RSI วัดความแรงของการขึ้นเทียบกับการลงในช่วง 14 วัน ตำรามักใช้เส้น 70 และ 30 เป็นเขต "ซื้อมาก/ขายมากเกินไป" ข้อจำกัด: ในแนวโน้มที่แรง RSI อยู่ในเขตนั้นได้นานโดยราคายังไปต่อ')}
+   ${card('📏 ช่วง 52 สัปดาห์',wBody,'ตำแหน่งของราคาในช่วงต่ำสุดถึงสูงสุดของ 252 วันทำการล่าสุด ใช้ดูว่าราคาอยู่ใกล้จุดสูงหรือต่ำของปี ข้อจำกัด: บอกเรื่องในอดีต ไม่ได้บอกว่าราคาจะไปทางไหน')}
+  </div>
+  ${pfNote}
+  <div id="dpHist" class="rounded-2xl border border-slate-800 p-4"></div>
+  <div class="rounded-2xl border border-emerald-500/30 bg-slate-950/50 p-4 text-sm"><b>📌 สรุปสถานะ (ข้อเท็จจริงจากราคาในอดีต)</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${li(dpFacts(I))}</ul>
+   <b class="mt-4 block">❓ คำถามที่ควรถามตัวเองก่อนตัดสินใจ</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${li(dpQs(it,I))}</ul>
+   <p class="mt-3 text-[11px] leading-relaxed text-amber-200/90">⚠️ คำนวณจากราคาปิดรายวันของหุ้นแม่ (ล่าสุด ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(d.t[n-1]*1000))}) ที่ดึงจากแหล่งไม่เป็นทางการ ตัวชี้วัดเป็นข้อมูลในอดีต ไม่ใช่คำแนะนำหรือการทำนาย ไม่มีการรับประกันผล ดูหลักการเพิ่มเติมที่ <a href="#guide/risk" class="underline">บริหารความเสี่ยง</a></p></div>`;
+  drawChart();
+  loadHist(d.symbol,+it.setPrice>0&&it.diffPct!=null?Number(it.diffPct):null);
+}
 
 window.addEventListener('DOMContentLoaded',()=>{
   initSkeletons(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); if(!localStorage.getItem(WEL_KEY))$('welcome').classList.remove('hidden');
