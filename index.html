@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V9.4 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V9.5 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -87,6 +87,9 @@
     <div><h2 class="text-xl font-bold">🌍 ภาพรวมตลาดโลก</h2><p id="hMkt" class="mt-1 text-xs text-slate-400"></p></div>
     <div id="mkGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดตัวชี้วัด...</p></div>
     <p id="mkNote" class="text-[11px] leading-relaxed text-slate-500"></p>
+    <div class="space-y-2 pt-1"><h3 class="font-bold">💱 อัตราแลกเปลี่ยน (เทียบบาท) <span class="text-xs font-normal text-slate-400">แตะการ์ดเพื่อคำนวณ</span></h3>
+      <div id="fxGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดอัตราแลกเปลี่ยน...</p></div>
+      <p id="fxNote" class="text-[11px] leading-relaxed text-slate-500"></p></div>
     <div class="space-y-2 pt-1"><h3 class="font-bold">📈 ดัชนีตลาดหุ้นโลก</h3>
       <div id="idxGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดดัชนี...</p></div>
       <p id="idxNote" class="text-[11px] leading-relaxed text-slate-500"></p></div>
@@ -143,8 +146,8 @@
       <a href="#analyze" class="text-sm text-emerald-400">← โต๊ะวิเคราะห์</a>
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/25 bg-slate-900/70 p-4">
       <div><h2 class="text-lg font-bold">⭐ DR ที่ติดตาม <span class="text-sm font-normal text-slate-400">(<span id="aCount">0</span> ตัว)</span></h2>
-        <p class="text-xs text-slate-400">ดึงราคาสดเฉพาะหุ้นที่คุณติดดาว • ตัวที่ถึงเป้าส่วนตัวจะขึ้นบนสุด</p><p id="aTime" class="mt-1 text-xs text-slate-500"></p></div>
-      <button id="liveBtn" onclick="liveRefresh()" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50">⚡ อัปเดตราคาสด</button>
+        <p class="text-xs text-slate-400">ดึงราคาสดเฉพาะหุ้นที่คุณติดดาว • ตัวที่ถึงเป้าส่วนตัวจะขึ้นบนสุด</p><p id="aTime" class="mt-1 text-xs text-slate-500"></p><p data-live-info class="mt-1 text-xs text-emerald-300"></p><p class="mt-0.5 text-[11px] text-slate-500">กดอัปเดตสดได้ 1 ครั้งต่อ 60 วินาที เพื่อประหยัดโควตาของทุกคน</p></div>
+      <button id="liveBtn" data-live onclick="liveRefresh()" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50">⚡ อัปเดตราคาสด</button>
     </div>
     <div id="hitBanner" class="hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 text-sm font-semibold text-amber-200"></div>
     <div id="aGrid" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
@@ -168,7 +171,7 @@
       <div class="rounded-2xl border border-sky-500/25 bg-slate-900/70 p-4">
         <h2 class="text-lg font-bold">💼 พอร์ตจำลอง</h2>
         <p class="mt-1 text-xs text-slate-400">บันทึกว่าคุณถือ DR ตัวไหน กี่หน่วย ต้นทุนเท่าไร เพื่อดูกำไรขาดทุนและสัดส่วนความเสี่ยง • เป็นพอร์ต "จำลอง" ไม่เชื่อมโบรกเกอร์ • ข้อมูลเก็บในเครื่องนี้ (มีสำรอง/กู้คืนในคู่มือ NexDR)</p>
-        <button onclick="liveRefresh()" class="mt-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2 text-sm font-bold text-slate-950">⚡ อัปเดตราคาสดของรายการในพอร์ต</button>
+        <button data-live data-label="⚡ อัปเดตราคาสดของรายการในพอร์ต" onclick="liveRefresh()" class="mt-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2 text-sm font-bold text-slate-950 disabled:opacity-60">⚡ อัปเดตราคาสดของรายการในพอร์ต</button><p data-live-info class="mt-1 text-xs text-emerald-300"></p><p class="mt-0.5 text-[11px] text-slate-500">กดอัปเดตสดได้ 1 ครั้งต่อ 60 วินาที เพื่อประหยัดโควตาของทุกคน</p>
       </div>
       <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
         <b class="text-sm">➕ เพิ่ม / แก้ไขรายการ</b>
@@ -208,10 +211,27 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.4 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.5 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
+
+<!-- Popup: เครื่องคิดเลขแลกเงิน -->
+<div id="fxModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/85 backdrop-blur-sm sm:items-center sm:p-4" onclick="if(event.target===this)fxClose()">
+  <div class="max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-5 sm:rounded-2xl" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))">
+    <div class="flex items-start justify-between gap-2"><h3 class="text-lg font-bold">💱 เครื่องคิดเลขแลกเงิน</h3><button onclick="fxClose()" class="-m-2 p-2 text-slate-400" aria-label="ปิด">✕</button></div>
+    <div class="mt-3 space-y-3 text-sm">
+      <label class="block text-xs text-slate-400">สกุลเงิน<select id="fxCur" onchange="fxCalc('thb')" class="inp mt-1"></select></label>
+      <div class="grid grid-cols-2 gap-3">
+        <label class="text-xs text-slate-400">บาท (THB)<input id="fxThb" type="number" step="any" inputmode="decimal" oninput="fxCalc('thb')" class="inp mt-1 text-center font-bold" /></label>
+        <label class="text-xs text-slate-400"><span id="fxCode">USD</span><input id="fxFor" type="number" step="any" inputmode="decimal" oninput="fxCalc('for')" class="inp mt-1 text-center font-bold text-emerald-300" /></label>
+      </div>
+      <label class="block text-xs text-slate-400">ส่วนต่าง/ค่าธรรมเนียมการแลก (%) ใส่เองได้ ถ้ารู้จากธนาคารหรือโบรกเกอร์ของคุณ<input id="fxFee" type="number" step="any" min="0" inputmode="decimal" oninput="fxCalc('thb')" class="inp mt-1" /></label>
+      <div id="fxRes" class="rounded-lg bg-slate-950 p-3 text-xs text-slate-300"></div>
+      <p class="text-[11px] leading-relaxed text-slate-500">เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ผ่านรอบอัปเดตของ NexDR ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง ผลเป็นค่าประมาณเพื่อการเรียนรู้</p>
+    </div>
+  </div>
+</div>
 
 <!-- Popup: ตัวชี้วัดตลาด -->
 <div id="mkModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/85 backdrop-blur-sm sm:items-center sm:p-4" onclick="if(event.target===this)mkClose()">
@@ -347,11 +367,22 @@ function toggleStar(e,s){
   if(e)e.stopPropagation(); wl.has(s)?wl.delete(s):wl.add(s);
   localStorage.setItem(WL_KEY,JSON.stringify([...wl])); refreshAll();
 }
-function refreshAll(){kpis();renderBoard();renderAnalyze();renderHome();renderHub();renderPf();backupReminder()}
+function refreshAll(){kpis();renderBoard();renderAnalyze();renderHome();renderHub();renderPf();renderFx();backupReminder()}
+let liveTick=null,liveBusy=false;
+const liveBtns=()=>document.querySelectorAll('[data-live]');
+function liveSet(mode,left){
+  liveBtns().forEach(b=>{b.disabled=mode!=='idle';b.classList.toggle('opacity-60',mode!=='idle');b.textContent=mode==='busy'?'⏳ กำลังดึงราคา...':mode==='wait'?`⏳ ดึงใหม่ได้ใน ${left} วิ`:(b.dataset.label||'⚡ อัปเดตราคาสด')});
+}
+function liveInfo(t,cls){document.querySelectorAll('[data-live-info]').forEach(e=>{e.textContent=t;e.className='mt-1 text-xs '+(cls||'text-emerald-300')})}
+function liveCooldown(){
+  clearInterval(liveTick);
+  const tick=()=>{const left=Math.ceil(LIVE_COOLDOWN-(Date.now()-lastLive)/1000);if(left>0)liveSet('wait',left);else{clearInterval(liveTick);liveSet('idle')}};
+  tick();liveTick=setInterval(tick,1000);
+}
 function liveRefresh(){
-  const left=Math.ceil(LIVE_COOLDOWN-(Date.now()-lastLive)/1000);
-  if(left>0)return toast(`รอ ${left} วินาที ค่อยกดอัปเดตอีกครั้งนะ (ช่วยประหยัดโควตา)`);
-  lastLive=Date.now(); loadData(true);
+  if(liveBusy||Date.now()-lastLive<LIVE_COOLDOWN*1000)return;
+  lastLive=Date.now();liveBusy=true;liveSet('busy');liveInfo('กำลังดึงราคาสดจากหลังบ้าน อาจใช้เวลาสักครู่...','text-slate-400');
+  loadData(true);
 }
 
 // ---------- โหลดข้อมูล ----------
@@ -366,12 +397,12 @@ function applyPayload(res,fromLocal){
   if(!fromLocal)try{localStorage.setItem(CACHE_KEY,JSON.stringify(res))}catch(e){}
 }
 function loadData(live){
-  const btn=$('liveBtn'); btn.disabled=true; btn.textContent='⏳ กำลังดึง...';
   const stars=[...new Set([...wl,...Object.keys(pf.h)])]; const url=live?`${GAS_API_URL}?refresh=1${stars.length?'&stars='+encodeURIComponent(stars.join(',')):''}`:GAS_API_URL;
   fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
-  .then(res=>{if(res.error)throw new Error('เซิร์ฟเวอร์ขัดข้องชั่วคราว');applyPayload(res,false);if(live)toast(res.quotaLimited?'โควตาดึงสดช่วงนี้ใกล้เต็ม (จำกัดทั้งรายชั่วโมงและรายวัน) แสดงราคาล่าสุดที่มีแทน':res.syncMode==='STARRED_LIVE'?`⚡ อัปเดตราคาสด ${res.syncedStarCount} ตัวแล้ว`:'ยังไม่มีตัวติดดาว ใช้ข้อมูลล่าสุดแทน')})
-  .catch(err=>{hideSplash();$('loading').classList.add('hidden');if(!items.length){$('error').classList.remove('hidden');$('errMsg').textContent=err.message}else toast('เชื่อมต่อไม่สำเร็จ แสดงข้อมูลล่าสุดที่มี')})
-  .finally(()=>{btn.disabled=false;btn.textContent='⚡ อัปเดตราคาสด'});
+  .then(res=>{if(res.error)throw new Error('เซิร์ฟเวอร์ขัดข้องชั่วคราว');applyPayload(res,false);
+    if(live){const m=res.quotaLimited?['⚠️ โควตาดึงสดช่วงนี้ใกล้เต็ม (จำกัดทั้งรายชั่วโมงและรายวัน) แสดงราคาล่าสุดที่มีแทน','text-amber-300']:res.syncMode==='STARRED_LIVE'?[`✅ อัปเดตสดแล้ว ${res.syncedStarCount} ตัว • ${res.updatedAt} น.`,'text-emerald-300']:['ยังไม่มีตัวติดดาวหรือรายการในพอร์ต ใช้ข้อมูลล่าสุดแทน','text-slate-400'];liveInfo(m[0],m[1]);toast(m[0])}})
+  .catch(err=>{hideSplash();$('loading').classList.add('hidden');if(live){lastLive=0;liveInfo('❌ เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง','text-rose-300')}if(!items.length){$('error').classList.remove('hidden');$('errMsg').textContent=err.message}else toast('เชื่อมต่อไม่สำเร็จ แสดงข้อมูลล่าสุดที่มี')})
+  .finally(()=>{if(live){liveBusy=false;liveCooldown()}});
 }
 
 // ---------- Modal ----------
@@ -413,13 +444,13 @@ function marketNow(){
 
 // ---------- สำรอง/กู้คืน ----------
 function exportData(){
-  const b=new Blob([JSON.stringify({app:'NexDR',exportedAt:new Date().toISOString(),watchlist:[...wl],userMeta:meta,portfolio:pf},null,2)],{type:'application/json'});
+  const b=new Blob([JSON.stringify({app:'NexDR',exportedAt:new Date().toISOString(),watchlist:[...wl],userMeta:meta,portfolio:pf,deepHist:dpHistList()},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`NexDR_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();localStorage.setItem(BK_KEY,String(Date.now()));backupReminder();toast('⬇️ ดาวน์โหลดไฟล์สำรองแล้ว');
 }
 function importData(e){
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(Array.isArray(p.watchlist)){wl=new Set(p.watchlist);localStorage.setItem(WL_KEY,JSON.stringify(p.watchlist))}
-    if(p.userMeta&&typeof p.userMeta==='object'){meta=p.userMeta;localStorage.setItem(META_KEY,JSON.stringify(meta))}if(p.portfolio){pf=pfClean(p.portfolio);pfSave()}refreshAll();toast('✅ กู้คืนข้อมูลเรียบร้อย')}catch(x){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจาก NexDR')}};
+    if(p.userMeta&&typeof p.userMeta==='object'){meta=p.userMeta;localStorage.setItem(META_KEY,JSON.stringify(meta))}if(p.portfolio){pf=pfClean(p.portfolio);pfSave()}if(Array.isArray(p.deepHist))dpHistImport(p.deepHist);refreshAll();toast('✅ กู้คืนข้อมูลเรียบร้อย')}catch(x){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจาก NexDR')}};
   r.readAsText(f);
 }
 function closeWelcome(){localStorage.setItem(WEL_KEY,'1');$('welcome').classList.add('hidden')}
@@ -764,7 +795,7 @@ function backupReminder(){
   const last=+localStorage.getItem(BK_KEY)||0,days=last?(Date.now()-last)/864e5:null;
   if(days===null||days>30){el.classList.remove('hidden');el.innerHTML=`💾 ${days===null?'ยังไม่เคยสำรองข้อมูล':'สำรองล่าสุดเมื่อ '+Math.floor(days)+' วันก่อน'} ดาว โน้ต และพอร์ตจำลองของคุณเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น <button onclick="exportData()" class="ml-1 text-emerald-300 underline">ดาวน์โหลดไฟล์สำรองตอนนี้</button>`}else el.classList.add('hidden');
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){mkClose();closeModal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){mkClose();fxClose();closeModal()}});
 
 // ---------- โต๊ะวิเคราะห์: ฮับ + พอร์ตจำลอง ----------
 const PF_KEY='nexdr_portfolio_v1'; // ชื่อที่เก็บคงที่ทุกเวอร์ชัน ห้ามเปลี่ยน ไม่งั้นข้อมูลเก่าจะไม่ถูกอ่าน
@@ -781,7 +812,7 @@ function renderHub(){
   const el=$('hubCards');if(!el)return;
   const st=items.filter(i=>wl.has(i.drSymbol)),hits=st.filter(hit).length,n=Object.keys(pf.h).length;
   const c=(href,ic,t,d,s)=>`<a href="${href}" class="block rounded-2xl border border-slate-700 bg-slate-900/70 p-5 transition hover:border-emerald-500/50 active:scale-[.99]"><div class="flex items-center gap-3"><span class="text-4xl">${ic}</span><b class="text-lg">${t}</b></div><p class="mt-2 text-sm text-slate-300">${d}</p><p class="mt-3 text-xs font-semibold text-emerald-300">${s}</p></a>`;
-  el.innerHTML=c('#analyze/watch','⭐','DR ที่ติดตาม','ดูราคาสด ป้ายสถานะข้อมูล และราคาเป้าหมายส่วนตัวของ DR ที่คุณติดดาว',`${wl.size} ตัวที่ติดตาม${hits?` • ถึงเป้า ${hits} ตัว`:''}`)+c('#analyze/portfolio','💼','พอร์ตจำลอง','บันทึกว่าถือ DR ตัวไหน กี่หน่วย ต้นทุนเท่าไร ดูกำไรขาดทุนและสัดส่วนความเสี่ยง (จำลอง ไม่เชื่อมโบรกเกอร์)',n?`${n} รายการในพอร์ต`:'ยังไม่มีรายการ กดเพื่อเริ่ม')+c('#analyze/deep','🔬','วิเคราะห์ DR เชิงลึก','พิมพ์ชื่อ DR ดูกราฟหุ้นแม่ เส้น EMA, MACD, RSI, ช่วง 52 สัปดาห์ ประวัติส่วนต่าง และข้อสังเกตแบบไม่ชี้ชวน','พิมพ์ชื่อ DR แล้วกดวิเคราะห์');
+  el.innerHTML=c('#analyze/watch','⭐','DR ที่ติดตาม','ดูราคาสด ป้ายสถานะข้อมูล และราคาเป้าหมายส่วนตัวของ DR ที่คุณติดดาว',`${wl.size} ตัวที่ติดตาม${hits?` • ถึงเป้า ${hits} ตัว`:''}`)+c('#analyze/portfolio','💼','พอร์ตจำลอง','บันทึกว่าถือ DR ตัวไหน กี่หน่วย ต้นทุนเท่าไร ดูกำไรขาดทุนและสัดส่วนความเสี่ยง (จำลอง ไม่เชื่อมโบรกเกอร์)',n?`${n} รายการในพอร์ต`:'ยังไม่มีรายการ กดเพื่อเริ่ม')+c('#analyze/deep','🔬','วิเคราะห์ DR เชิงลึก','พิมพ์ชื่อ DR ดูกราฟหุ้นแม่ เส้น EMA, MACD, RSI, ช่วง 52 สัปดาห์ ประวัติส่วนต่าง และข้อสังเกตแบบไม่ชี้ชวน',dpLastTxt());
 }
 function pfAdd(){
   const s=$('pfSym').value.trim().toUpperCase(),u=Math.floor(+$('pfUnits').value),c=+$('pfCost').value;
@@ -845,7 +876,7 @@ function initSkeletons(){
   if(!mkData)$('mkGrid').innerHTML=skel(7,'h-36');
   if(!idxData)$('idxGrid').innerHTML=skel(10,'h-24');
   if(!newsData)$('newsList').innerHTML=skel(6,'h-16');
-  if(!items.length)$('board').innerHTML=skel(6,'h-44');
+  if(!items.length){$('board').innerHTML=skel(6,'h-44');$('fxGrid').innerHTML=skel(5,'h-20')}
 }
 function refreshApp(){
   const b=$('refreshBtn');b.disabled=true;b.classList.add('animate-spin');setTimeout(()=>{b.disabled=false;b.classList.remove('animate-spin')},2500);
@@ -875,30 +906,58 @@ function dpQs(it,I){
   const e2=I.E[200][I.n-1];if(e2!=null&&I.last<e2)q.push('ราคาอยู่ต่ำกว่าแนวโน้มระยะยาว ธุรกิจหรือข่าวของบริษัทเปลี่ยนไปหรือเปล่า');
   return q;
 }
-let dpData=null,dpCur='',dpRange=126;const dpCache={};
+let dpData=null,dpCur='',dpRange=126,dpAt=0,dpForce='';const dpCache={};
 function fresh1(i){const f=+i.fetchedMs||0;return (f?`<span class="text-slate-400">🕒 ราคาดึงเมื่อ ${fmtT(f)}</span>`:'<span class="text-slate-400">เวลาของราคาจะแสดงหลังรอบอัปเดตถัดไป</span>')+chips(i)}
 function dpGo(){const s=$('dpSym').value.trim().toUpperCase();if(!items.some(i=>i.drSymbol===s))return toast('ไม่พบชื่อ DR นี้ในกระดาน ลองเลือกจากรายการที่แนะนำตอนพิมพ์');const hh='#analyze/deep/'+s;if(location.hash===hh)runDeep(s);else location.hash=hh}
 function goDeep(){const s=cur&&cur.drSymbol;if(!s)return;closeModal();location.hash='#analyze/deep/'+s}
 function deepOpen(sym){
   sym=(sym||'').toUpperCase().replace(/[^A-Z0-9.\-]/g,'');
-  if(!sym){dpCur='';$('dpOut').innerHTML='<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">พิมพ์หรือเลือกชื่อ DR ด้านบน แล้วกด "วิเคราะห์"</div>';return}
+  if(!sym){dpCur='';renderDpHist();return}
   $('dpSym').value=sym;
   if(!items.length){$('dpOut').innerHTML='<p class="py-8 text-center text-sm text-slate-400">กำลังโหลดรายการ DR...</p>';return}
+  if(dpForce===sym){dpForce='';runDeep(sym,true);return}
   if(dpCur===sym&&dpData&&dpData.symbol===sym){renderDeep();return}
+  const st=dpCache[sym]||dpLoad(sym);
+  if(st){dpCur=sym;dpData=st.d;dpAt=st.t;renderDeep();return}
   runDeep(sym);
 }
-async function runDeep(s){
+async function runDeep(s,force){
   dpCur=s;dpData=null;
   $('dpOut').innerHTML=skel(1,'h-28')+skel(1,'h-60')+skel(2,'h-28');
   try{
-    let d=dpCache[s];
-    if(!d||Date.now()-d.t>1800000){
-      const r=await fetch(`${GAS_API_URL}?deep=${encodeURIComponent(s)}`,{credentials:'omit'}),j=await r.json();
-      if(!j||!j.c||!j.c.length)throw new Error(j&&j.error?String(j.error):'หลังบ้านเป็นเวอร์ชันเก่า');
-      d=dpCache[s]={t:Date.now(),d:j};
-    }
-    if(dpCur!==s)return;dpData=d.d;renderDeep();
+    const r=await fetch(`${GAS_API_URL}?deep=${encodeURIComponent(s)}`,{credentials:'omit'}),j=await r.json();
+    if(!j||!j.c||!j.c.length)throw new Error(j&&j.error?String(j.error):'หลังบ้านเป็นเวอร์ชันเก่า');
+    if(dpCur!==s)return;
+    dpAt=Date.now();dpCache[s]={t:dpAt,d:j};
+    const I=dpCalc(j),LV=dpLevels(I);dpStore(s,j,[LV.trend.i,LV.macd.i,LV.rsi.i,LV.w52.i]);
+    dpData=j;renderDeep();
   }catch(e){if(dpCur===s)$('dpOut').innerHTML=`<div class="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-4 text-sm text-amber-200">ดึงกราฟหุ้นแม่ไม่สำเร็จ (${esc((e&&e.message)||e)}) ถ้าเพิ่งอัปเดตเว็บ ให้ตรวจว่า deploy Code.gs เวอร์ชันล่าสุดแล้ว (ต้อง V9.1) หรือลองใหม่ภายหลัง</div>`}
+}
+// ประวัติการวิเคราะห์: เก็บในเครื่อง (ชื่อที่เก็บคงที่ทุกเวอร์ชัน) ไม่ลบเองจนกว่าผู้ใช้จะลบ เก็บล่าสุด 10 ตัว
+const DH_KEY='nexdr_deep_hist_v1',DH_MAX=10;
+function dpHistList(){try{const a=JSON.parse(localStorage.getItem(DH_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&/^[A-Z0-9.\-]{1,20}$/.test(x.s)):[]}catch(e){return []}}
+function dpHistSave(a){try{localStorage.setItem(DH_KEY,JSON.stringify(a))}catch(e){}}
+function dpStore(s,d,lv){
+  let a=dpHistList().filter(x=>x.s!==s);a.unshift({s,t:Date.now(),lv});
+  a.slice(DH_MAX).forEach(x=>{try{localStorage.removeItem('nexdr_deep_d_'+x.s)}catch(e){}});a=a.slice(0,DH_MAX);dpHistSave(a);
+  try{localStorage.setItem('nexdr_deep_d_'+s,JSON.stringify({t:Date.now(),d}))}catch(e){}
+}
+function dpLoad(s){try{const x=JSON.parse(localStorage.getItem('nexdr_deep_d_'+s)||'null');return x&&x.d&&x.d.c&&x.d.c.length?x:null}catch(e){return null}}
+function dpDel(s){dpHistSave(dpHistList().filter(x=>x.s!==s));try{localStorage.removeItem('nexdr_deep_d_'+s)}catch(e){}delete dpCache[s];renderDpHist();renderHub()}
+function dpHistImport(a){
+  const cur=dpHistList(),have=new Set(cur.map(x=>x.s));
+  const add=(Array.isArray(a)?a:[]).filter(x=>x&&/^[A-Z0-9.\-]{1,20}$/.test(x.s)&&!have.has(x.s)).map(x=>({s:x.s,t:+x.t||Date.now(),lv:Array.isArray(x.lv)?x.lv.slice(0,4).map(v=>Number.isInteger(v)?v:null):[null,null,null,null]}));
+  dpHistSave(cur.concat(add).slice(0,DH_MAX));
+}
+const dpLastTxt=()=>{const a=dpHistList()[0];return a?`ล่าสุด: ${a.s} (${fmtT(a.t)})`:'พิมพ์ชื่อ DR แล้วกดวิเคราะห์'};
+function dpRefreshSym(s){dpForce=s;if(location.hash==='#analyze/deep/'+s)deepOpen(s);else location.hash='#analyze/deep/'+s}
+function dpRefresh(){if(dpCur)dpRefreshSym(dpCur)}
+function renderDpHist(){
+  const a=dpHistList();
+  if(!a.length){$('dpOut').innerHTML='<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">พิมพ์หรือเลือกชื่อ DR ด้านบน แล้วกด "วิเคราะห์" ผลจะถูกเก็บไว้ในเครื่องนี้ ไว้เปิดดูซ้ำได้</div>';return}
+  const keys=['trend','macd','rsi','w52'];
+  $('dpOut').innerHTML=`<div class="space-y-2"><b class="text-sm">🕘 ที่คุณวิเคราะห์ล่าสุด</b><p class="text-[11px] text-slate-500">เก็บในเครื่องนี้ กดชื่อเพื่อเปิดผลเดิมทันที (ไม่ใช้โควตา) หรือกด 🔄 เพื่อวิเคราะห์ใหม่ ข้อมูลเป็นราคาปิดรายวัน</p>${a.map(x=>{const old=Date.now()-x.t>864e5,chips=keys.map((k,j)=>x.lv&&x.lv[j]!=null&&LAD[k].lv[x.lv[j]]?`<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">${esc(LAD[k].lv[x.lv[j]][0])}</span>`:'').join('');
+   return `<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><div class="flex items-start justify-between gap-2"><a href="#analyze/deep/${esc(x.s)}" class="min-w-0"><b>${esc(x.s)}</b><p class="text-[11px] ${old?'text-amber-300':'text-slate-400'}">วิเคราะห์เมื่อ ${fmtT(x.t)}${old?' • อาจไม่ใช่ข้อมูลล่าสุด':''}</p></a><div class="flex shrink-0 gap-1"><button onclick="dpRefreshSym('${esc(x.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="วิเคราะห์ใหม่">🔄</button><button onclick="dpDel('${esc(x.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="ลบ">✕</button></div></div><div class="mt-2 flex flex-wrap gap-1">${chips}</div></div>`}).join('')}</div>`;
 }
 function priceChart(d,I,E,n){
   const L=Math.max(0,d.c.length-n),c=d.c.slice(L),S=[['ราคา','#e2e8f0',c,1.8],['EMA20','#34d399',E[20].slice(L),1.2],['EMA50','#fbbf24',E[50].slice(L),1.2],['EMA200','#f472b6',E[200].slice(L),1.2]];
@@ -964,8 +1023,10 @@ function renderDeep(){
   if(h0){const tv=Object.entries(pf.h).reduce((a,[s,x])=>{const q=items.find(i=>i.drSymbol===s);return a+(q&&+q.setPrice>0?x.u*q.setPrice:0)},0),p=+it.setPrice;
     pfNote=`<div class="rounded-2xl border border-sky-500/25 bg-sky-950/10 p-4 text-sm"><b>💼 ตัวนี้อยู่ในพอร์ตจำลองของคุณ</b><p class="mt-1 text-slate-300">${nf(h0.u)} หน่วย ต้นทุน ${nf4(h0.c)} ฿${p>0?` • ราคา SET ตอนนี้ ${nf(p,2)} ฿ (${(p/h0.c-1)*100>=0?'+':''}${((p/h0.c-1)*100).toFixed(1)}% จากต้นทุน) • คิดเป็น ${tv>0?(h0.u*p/tv*100).toFixed(0):'-'}% ของพอร์ตจำลอง`:''}</p></div>`}
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+  const age=dpAt?Date.now()-dpAt:0,old=age>864e5,banner=dpAt?`<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${old?'border-amber-500/40 bg-amber-950/20':'border-slate-800 bg-slate-900/50'} px-3 py-2 text-xs"><span class="${old?'text-amber-200':'text-slate-400'}">🕒 วิเคราะห์เมื่อ ${fmtT(dpAt)}${old?' • อาจไม่ใช่ข้อมูลล่าสุด':''} <span class="text-slate-500">(ข้อมูลเป็นราคาปิดรายวัน เปลี่ยนจริงวันละครั้งตอนตลาดปิด)</span></span><button onclick="dpRefresh()" class="shrink-0 rounded-lg bg-sky-500/20 px-3 py-1.5 font-bold text-sky-200">🔄 วิเคราะห์ใหม่</button></div>`:'';
   const sum=['trend','macd','rsi','w52'].map(k=>`<li>${LAD[k].ic} <b>${LAD[k].s}:</b> ${LV[k].i==null?'ข้อมูลไม่พอ':LAD[k].lv[LV[k].i][0]}</li>`).join('');
   $('dpOut').innerHTML=`
+  ${banner}
   <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-4"><div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="text-xl font-bold">${esc(d.symbol)}</h2><p class="text-xs text-slate-400">หุ้นแม่ ${esc(d.parentTicker)} • ${esc(it.market)} • หน่วย ${esc(d.currency)} • Ratio ${esc(it.ratioText)}</p></div><span class="rounded-full border px-2.5 py-1 text-[11px] font-semibold ${tg[1]}">${tg[0]}</span></div>
    <div class="mt-3 grid grid-cols-4 gap-1 rounded-xl bg-slate-950 p-3">${tile('ต่ำกว่า Fair 1 ช่วง',it.buyTarget>0?'≤ '+fmt(it.buyTarget,t):'-','text-emerald-400')}${tile('Fair Value',fmt(it.fairPrice,t))}${tile('ราคา SET',+it.setPrice>0?fmt(it.setPrice,t):'รอราคา')}${tile('ส่วนต่าง',dd)}</div></div>
   <div class="rounded-2xl border border-slate-800 p-4 text-xs">${freshHtml(it)}</div>
@@ -979,6 +1040,39 @@ function renderDeep(){
    <p class="mt-3 text-[11px] leading-relaxed text-amber-200/90">⚠️ คำนวณจากราคาปิดรายวันของหุ้นแม่ (ล่าสุด ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(d.t[n-1]*1000))}) ที่ดึงจากแหล่งไม่เป็นทางการ เป็นข้อมูลในอดีต ไม่ใช่คำแนะนำหรือการทำนาย ไม่มีการรับประกันผล ดูหลักการเพิ่มเติมที่ <a href="#guide/risk" class="underline">บริหารความเสี่ยง</a></p></div>`;
   drawChart();
   loadHist(d.symbol,+it.setPrice>0&&it.diffPct!=null?Number(it.diffPct):null);
+}
+
+// ---------- อัตราแลกเปลี่ยน (หน้าแรก) + เครื่องคิดเลขแลกเงิน ----------
+const CUR={USD:'ดอลลาร์สหรัฐ',JPY:'เยนญี่ปุ่น',CNY:'หยวนจีน',HKD:'ดอลลาร์ฮ่องกง',EUR:'ยูโร',GBP:'ปอนด์สเตอร์ลิง',TWD:'ดอลลาร์ไต้หวัน',SGD:'ดอลลาร์สิงคโปร์',VND:'ด่องเวียดนาม',KRW:'วอนเกาหลี',INR:'รูปีอินเดีย',AUD:'ดอลลาร์ออสเตรเลีย',CAD:'ดอลลาร์แคนาดา',CHF:'ฟรังก์สวิส'};
+let FX={},fxFee=0;
+const unitOf=r=>r>=0.5?1:r*100>=0.5?100:1000;  // สกุลค่าต่ำ (เยน วอน ด่อง) แสดงต่อ 100/1,000 หน่วยให้อ่านง่าย
+const fx2=v=>nf(v,v>=10?2:v>=1?3:4);
+const fxCodes=()=>Object.keys(FX).sort((a,b)=>FX[b].n-FX[a].n||a.localeCompare(b));
+function renderFx(){
+  const g=$('fxGrid');if(!g)return;
+  const m={};
+  items.forEach(i=>{const c=i.currency,r=+i.fxRate;if(!c||c==='THB'||!(r>0))return;const t=+i.fxT||+i.fetchedMs||0,e=m[c]||(m[c]={rate:r,t:0,n:0});e.n++;if(t>=e.t){e.t=t;e.rate=r}});
+  FX=m;const codes=fxCodes();
+  if(!codes.length){g.innerHTML='<p class="col-span-full py-4 text-sm text-slate-400">อัตราแลกเปลี่ยนจะแสดงหลังโหลดข้อมูลกระดาน</p>';$('fxNote').textContent='';return}
+  g.innerHTML=codes.map(c=>{const e=m[c],u=unitOf(e.rate);return `<button onclick="fxOpen('${esc(c)}')" class="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left transition active:scale-[.98]"><div class="flex items-center justify-between text-[10px] text-slate-400"><span>${esc(c)}</span><span>${e.n} DR</span></div><p class="mt-0.5 text-xs font-semibold">${esc(CUR[c]||c)}</p><p class="num text-base font-bold">${fx2(e.rate*u)} ฿</p><p class="text-[10px] text-slate-500">ต่อ ${u} ${esc(c)} • ${e.t?fmtT(e.t):'-'}</p></button>`}).join('');
+  $('fxNote').textContent='🕒 อัตราจากรอบอัปเดตกระดาน (เช้า/เย็น) หรือรอบดึงสดล่าสุด • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
+}
+function fxOpen(c){
+  if(!FX[c])return;
+  $('fxCur').innerHTML=fxCodes().map(x=>`<option value="${esc(x)}"${x===c?' selected':''}>${esc(x)} — ${esc(CUR[x]||x)}</option>`).join('');
+  $('fxThb').value=1000;$('fxFee').value=fxFee||'';fxCalc('thb');
+  $('fxModal').classList.remove('hidden');$('fxModal').classList.add('flex');document.body.style.overflow='hidden';
+}
+function fxClose(){$('fxModal').classList.add('hidden');$('fxModal').classList.remove('flex');document.body.style.overflow=''}
+function fxCalc(src){
+  const code=$('fxCur').value,F=FX[code];if(!F)return;
+  const fee=Math.max(0,+$('fxFee').value||0);fxFee=fee;
+  const f=fee/100,buy=F.rate*(1+f),sell=F.rate*(1-f),dec=x=>String(+x.toFixed(x>=100?2:4)),d=x=>x>=100?2:4;
+  $('fxCode').textContent=code;
+  if(src==='for'){const u=+$('fxFor').value||0;$('fxThb').value=u>0?(u*buy).toFixed(2):''}
+  else{const b=+$('fxThb').value||0;$('fxFor').value=b>0?dec(b/buy):''}
+  const b=+$('fxThb').value||0,u=+$('fxFor').value||0,u1=unitOf(F.rate);
+  $('fxRes').innerHTML=`<p>อัตรากลาง <b>${u1} ${esc(code)} = ${fx2(F.rate*u1)} บาท</b> <span class="text-slate-500">(ณ ${F.t?fmtT(F.t):'-'})</span></p>`+(b>0&&u>0?`<p class="mt-1">ใช้ <b>${nf(b,2)} บาท</b> ได้ <b class="text-emerald-300">${nf(u,d(u))} ${esc(code)}</b>${f?` (คิดที่ ${fx2(buy)} บาทต่อ 1 ${esc(code)} รวมส่วนต่าง ${fee}%)`:''}</p><p class="mt-1 text-slate-400">ถ้านำ ${nf(u,d(u))} ${esc(code)} มาแลกกลับ ≈ ${nf(u*sell,2)} บาท${f?` (ต่างจากที่ใช้ไป ${nf(b-u*sell,2)} บาท)`:''}</p>`:'<p class="mt-1 text-slate-400">ใส่จำนวนเงินเพื่อดูผล</p>');
 }
 
 window.addEventListener('DOMContentLoaded',()=>{
