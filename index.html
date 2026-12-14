@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V9.5 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V10.0 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,7 @@
   #splash .tx{color:#94a3b8;font:500 13px/1.5 'Noto Sans Thai',system-ui,sans-serif;text-align:center;padding:0 24px}
   .sk{border-radius:14px;background:linear-gradient(100deg,#0f172a 30%,#1e293b 50%,#0f172a 70%);background-size:200% 100%;animation:shim 1.3s linear infinite}
   @keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+  #p-home.on{display:flex;flex-direction:column;gap:1.25rem}
   .page.on{animation:pgin .2s ease}
   @keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:reduce){#splash .lg,#splash .bar i,.sk,.page.on{animation:none}}
@@ -57,7 +58,7 @@
       <a data-nav="guide" href="#guide" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-300 hover:bg-slate-800">📖 คู่มือ</a>
     </nav>
     <button id="refreshBtn" onclick="refreshApp()" class="hidden shrink-0 rounded-lg bg-slate-800 px-2.5 py-2 text-sm" aria-label="รีเฟรชข้อมูล">🔄</button>
-    <div class="text-right text-[11px] text-slate-400"><span id="status">กำลังโหลด...</span><button id="quota" onclick="quotaOpen()" class="mt-0.5 block w-full text-right"></button></div>
+    <div class="text-right text-[11px] text-slate-400"><span id="status">กำลังโหลด...</span><button id="quota" onclick="quotaOpen()" class="mt-0.5 block w-full min-w-[9.5rem] text-right"></button></div>
   </div>
 </header>
 
@@ -76,7 +77,7 @@
   <div id="error" class="hidden rounded-2xl border border-rose-500/30 bg-rose-950/20 p-6 text-center"><p class="font-semibold text-rose-400">เชื่อมต่อข้อมูลไม่ได้ในตอนนี้</p><p id="errMsg" class="mt-1 text-xs text-slate-400"></p><button onclick="loadData(false)" class="mt-3 rounded-lg bg-rose-500/20 px-4 py-2 text-sm text-rose-300">ลองใหม่</button></div>
 
   <!-- ===== หน้า 1: กระดานหลัก ===== -->
-  <section id="p-home" class="page space-y-5">
+  <section id="p-home" class="page">
     <div id="installBox" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-950/20 px-3 py-2 text-xs text-emerald-100"></div>
     <div id="bkWarn" class="hidden rounded-xl border border-sky-500/30 bg-sky-950/20 px-3 py-2 text-xs text-sky-200"></div>
     <div id="welcome" class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4 text-sm">
@@ -84,16 +85,19 @@
       <ol class="mt-2 list-decimal space-y-1 pl-5 text-slate-300"><li>เลื่อนดูหุ้นด้านล่าง ตัวที่ติดป้าย <b class="text-emerald-400">🟢 ถูกกว่า Fair Value</b> คือราคาบนกระดานไทยต่ำกว่าราคาที่ควรเป็นตามหุ้นแม่ (เป็นข้อมูลเปรียบเทียบ ไม่ใช่คำแนะนำให้ซื้อ)</li><li>กดดาว ☆ ที่หุ้นที่สนใจ (เลือกแค่ไม่กี่ตัวที่อยากตามจริงๆ)</li><li>ไปหน้า <b>🗂️ โต๊ะวิเคราะห์</b> เพื่ออัปเดตราคาสดเฉพาะตัวที่ติดดาว</li></ol>
       <a href="#guide" class="mt-2 inline-block text-xs text-emerald-400 underline">อ่านคู่มือฉบับเข้าใจง่าย →</a>
     </div>
+    <div id="hHero" class="hidden"></div>
+    <div id="hs-mk" class="space-y-2.5">
     <div><h2 class="text-xl font-bold">🌍 ภาพรวมตลาดโลก</h2><p id="hMkt" class="mt-1 text-xs text-slate-400"></p></div>
     <div id="mkGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดตัวชี้วัด...</p></div>
     <p id="mkNote" class="text-[11px] leading-relaxed text-slate-500"></p>
-    <div class="space-y-2 pt-1"><h3 class="font-bold">💱 อัตราแลกเปลี่ยน (เทียบบาท) <span class="text-xs font-normal text-slate-400">แตะการ์ดเพื่อคำนวณ</span></h3>
+    </div>
+    <div id="hs-fx" class="space-y-2 pt-1"><h3 class="font-bold">💱 อัตราแลกเปลี่ยน (เทียบบาท) <span class="text-xs font-normal text-slate-400">แตะการ์ดเพื่อคำนวณ</span></h3>
       <div id="fxGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดอัตราแลกเปลี่ยน...</p></div>
       <p id="fxNote" class="text-[11px] leading-relaxed text-slate-500"></p></div>
-    <div class="space-y-2 pt-1"><h3 class="font-bold">📈 ดัชนีตลาดหุ้นโลก</h3>
+    <div id="hs-idx" class="space-y-2 pt-1"><h3 class="font-bold">📈 ดัชนีตลาดหุ้นโลก</h3>
       <div id="idxGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดดัชนี...</p></div>
       <p id="idxNote" class="text-[11px] leading-relaxed text-slate-500"></p></div>
-    <div class="space-y-2">
+    <div id="hs-news" class="space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold">📰 ข่าวตลาดวันนี้</h3>
         <div class="flex gap-1.5"><button class="chip on" data-ntab="th" onclick="setNews('th')">ตลาดหุ้นไทย</button><button class="chip" data-ntab="world" onclick="setNews('world')">ตลาดโลก</button></div></div>
       <div id="newsList" class="grid grid-cols-1 gap-2 md:grid-cols-2"><p class="py-6 text-sm text-slate-400">กำลังโหลดข่าว...</p></div>
@@ -146,7 +150,7 @@
       <a href="#analyze" class="text-sm text-emerald-400">← โต๊ะวิเคราะห์</a>
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/25 bg-slate-900/70 p-4">
       <div><h2 class="text-lg font-bold">⭐ DR ที่ติดตาม <span class="text-sm font-normal text-slate-400">(<span id="aCount">0</span> ตัว)</span></h2>
-        <p class="text-xs text-slate-400">ดึงราคาสดเฉพาะหุ้นที่คุณติดดาว • ตัวที่ถึงเป้าส่วนตัวจะขึ้นบนสุด</p><p id="aTime" class="mt-1 text-xs text-slate-500"></p><p data-live-info class="mt-1 text-xs text-emerald-300"></p><p class="mt-0.5 text-[11px] text-slate-500">กดอัปเดตสดได้ 1 ครั้งต่อ 60 วินาที เพื่อประหยัดโควตาของทุกคน</p></div>
+        <p class="text-xs text-slate-400">ดึงราคาสดเฉพาะหุ้นที่คุณติดดาว • ตัวที่ถึงเป้าส่วนตัวจะขึ้นบนสุด</p><p id="aTime" class="mt-1 text-xs text-slate-500"></p><p data-live-info class="mt-1 text-xs text-emerald-300"></p><p class="mt-0.5 text-[11px] text-slate-500">กดอัปเดตสดได้ 1 ครั้งต่อ 60 วินาที และใช้ ⚡ พลังงานตามจำนวนราคาที่ดึงจริง (วันละ 500) เพื่อประหยัดโควตาของทุกคน</p></div>
       <button id="liveBtn" data-live onclick="liveRefresh()" class="rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-2.5 text-sm font-bold text-slate-950 disabled:opacity-50">⚡ อัปเดตราคาสด</button>
     </div>
     <div id="hitBanner" class="hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2 text-sm font-semibold text-amber-200"></div>
@@ -161,7 +165,7 @@
       <a href="#analyze" class="text-sm text-emerald-400">← โต๊ะวิเคราะห์</a>
       <div class="rounded-2xl border border-sky-500/25 bg-slate-900/70 p-4">
         <h2 class="text-lg font-bold">🔬 วิเคราะห์ DR เชิงลึก</h2>
-        <p class="mt-1 text-xs text-slate-400">เลือกหรือพิมพ์ชื่อ DR แล้วกดวิเคราะห์ ระบบจะดึงราคาย้อนหลังของ <b>หุ้นแม่</b> มาคำนวณ EMA, MACD, RSI และช่วง 52 สัปดาห์ • เป็นข้อมูลในอดีตเพื่อการเรียนรู้ ไม่ใช่คำแนะนำลงทุน</p>
+        <p class="mt-1 text-xs text-slate-400">เลือกหรือพิมพ์ชื่อ DR แล้วกดวิเคราะห์ ระบบจะดึงราคาย้อนหลังของ <b>หุ้นแม่</b> มาคำนวณ EMA, MACD, RSI และช่วง 52 สัปดาห์ (ดึงใหม่หัก ⚡1 พลังงาน เปิดจากประวัติฟรี) • เป็นข้อมูลในอดีตเพื่อการเรียนรู้ ไม่ใช่คำแนะนำลงทุน</p>
         <div class="mt-3 flex gap-2"><input id="dpSym" list="pfOpts" class="inp" placeholder="เช่น AAPL80" autocapitalize="characters" autocomplete="off" onkeydown="if(event.key==='Enter')dpGo()" /><button onclick="dpGo()" class="shrink-0 rounded-xl bg-emerald-500 px-4 py-2 font-bold text-slate-950">🔬 วิเคราะห์</button></div>
       </div>
       <div id="dpOut" class="space-y-4"></div>
@@ -171,7 +175,7 @@
       <div class="rounded-2xl border border-sky-500/25 bg-slate-900/70 p-4">
         <h2 class="text-lg font-bold">💼 พอร์ตจำลอง</h2>
         <p class="mt-1 text-xs text-slate-400">บันทึกว่าคุณถือ DR ตัวไหน กี่หน่วย ต้นทุนเท่าไร เพื่อดูกำไรขาดทุนและสัดส่วนความเสี่ยง • เป็นพอร์ต "จำลอง" ไม่เชื่อมโบรกเกอร์ • ข้อมูลเก็บในเครื่องนี้ (มีสำรอง/กู้คืนในคู่มือ NexDR)</p>
-        <button data-live data-label="⚡ อัปเดตราคาสดของรายการในพอร์ต" onclick="liveRefresh()" class="mt-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2 text-sm font-bold text-slate-950 disabled:opacity-60">⚡ อัปเดตราคาสดของรายการในพอร์ต</button><p data-live-info class="mt-1 text-xs text-emerald-300"></p><p class="mt-0.5 text-[11px] text-slate-500">กดอัปเดตสดได้ 1 ครั้งต่อ 60 วินาที เพื่อประหยัดโควตาของทุกคน</p>
+        <button data-live data-label="⚡ อัปเดตราคาสดของรายการในพอร์ต" onclick="liveRefresh()" class="mt-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-2 text-sm font-bold text-slate-950 disabled:opacity-60">⚡ อัปเดตราคาสดของรายการในพอร์ต</button><p data-live-info class="mt-1 text-xs text-emerald-300"></p><p class="mt-0.5 text-[11px] text-slate-500">กดอัปเดตสดได้ 1 ครั้งต่อ 60 วินาที และใช้ ⚡ พลังงานตามจำนวนราคาที่ดึงจริง (วันละ 500) เพื่อประหยัดโควตาของทุกคน</p>
       </div>
       <div class="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
         <b class="text-sm">➕ เพิ่ม / แก้ไขรายการ</b>
@@ -204,6 +208,7 @@
     <h2 class="text-xl font-bold text-white">📖 คู่มือ</h2>
     <a id="g-back" href="#guide" class="hidden text-sm text-emerald-400">← คู่มือทั้งหมด</a>
     <div id="g-meta" class="hidden space-y-1"></div>
+    <div id="g-rec" class="hidden"></div>
     <div id="g-home" class="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6"></div>
     <article id="g-doc" class="hidden space-y-3 rounded-2xl border border-slate-800 bg-slate-900/50 p-4"></article>
     <div id="g-inv" class="hidden space-y-3">
@@ -211,10 +216,15 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V9.5 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.0 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
+
+<!-- Modal: แบบสอบถามจุดประสงค์ (โปรไฟล์ผู้ใช้) -->
+<div id="obModal" class="fixed inset-0 z-[60] hidden items-end justify-center bg-slate-950/90 backdrop-blur-sm sm:items-center sm:p-4">
+  <div class="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-5 sm:rounded-2xl" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))" role="dialog" aria-modal="true" aria-labelledby="obTitle"><div id="obBody"></div></div>
+</div>
 
 <!-- Popup: เครื่องคิดเลขแลกเงิน -->
 <div id="fxModal" class="fixed inset-0 z-50 hidden items-end justify-center bg-slate-950/85 backdrop-blur-sm sm:items-center sm:p-4" onclick="if(event.target===this)fxClose()">
@@ -371,7 +381,8 @@ function refreshAll(){kpis();renderBoard();renderAnalyze();renderHome();renderHu
 let liveTick=null,liveBusy=false;
 const liveBtns=()=>document.querySelectorAll('[data-live]');
 function liveSet(mode,left){
-  liveBtns().forEach(b=>{b.disabled=mode!=='idle';b.classList.toggle('opacity-60',mode!=='idle');b.textContent=mode==='busy'?'⏳ กำลังดึงราคา...':mode==='wait'?`⏳ ดึงใหม่ได้ใน ${left} วิ`:(b.dataset.label||'⚡ อัปเดตราคาสด')});
+  const empty=mode==='idle'&&enLeft()<=0;
+  liveBtns().forEach(b=>{const off=mode!=='idle'||empty;b.disabled=off;b.classList.toggle('opacity-60',off);b.textContent=mode==='busy'?'⏳ กำลังดึงราคา...':mode==='wait'?`⏳ ดึงใหม่ได้ใน ${left} วิ`:empty?'⚡ พลังงานหมดวันนี้':(b.dataset.label||'⚡ อัปเดตราคาสด')});
 }
 function liveInfo(t,cls){document.querySelectorAll('[data-live-info]').forEach(e=>{e.textContent=t;e.className='mt-1 text-xs '+(cls||'text-emerald-300')})}
 function liveCooldown(){
@@ -381,6 +392,7 @@ function liveCooldown(){
 }
 function liveRefresh(){
   if(liveBusy||Date.now()-lastLive<LIVE_COOLDOWN*1000)return;
+  if(enLeft()<=0){liveInfo('⚡ พลังงานวันนี้หมดแล้ว รีเซ็ตเที่ยงคืนเวลาไทย ยังดูราคาจากรอบอัปเดตอัตโนมัติได้ตามปกติ','text-amber-300');toast('⚡ พลังงานวันนี้หมดแล้ว (รีเซ็ตเที่ยงคืนเวลาไทย)');liveSet('idle');return}
   lastLive=Date.now();liveBusy=true;liveSet('busy');liveInfo('กำลังดึงราคาสดจากหลังบ้าน อาจใช้เวลาสักครู่...','text-slate-400');
   loadData(true);
 }
@@ -400,7 +412,7 @@ function loadData(live){
   const stars=[...new Set([...wl,...Object.keys(pf.h)])]; const url=live?`${GAS_API_URL}?refresh=1${stars.length?'&stars='+encodeURIComponent(stars.join(',')):''}`:GAS_API_URL;
   fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
   .then(res=>{if(res.error)throw new Error('เซิร์ฟเวอร์ขัดข้องชั่วคราว');applyPayload(res,false);
-    if(live){const m=res.quotaLimited?['⚠️ โควตาดึงสดช่วงนี้ใกล้เต็ม (จำกัดทั้งรายชั่วโมงและรายวัน) แสดงราคาล่าสุดที่มีแทน','text-amber-300']:res.syncMode==='STARRED_LIVE'?[`✅ อัปเดตสดแล้ว ${res.syncedStarCount} ตัว • ${res.updatedAt} น.`,'text-emerald-300']:['ยังไม่มีตัวติดดาวหรือรายการในพอร์ต ใช้ข้อมูลล่าสุดแทน','text-slate-400'];liveInfo(m[0],m[1]);toast(m[0])}})
+    if(live){const real=typeof res.cost==='number',isLive=res.syncMode==='STARRED_LIVE',cost=isLive?(real?res.cost:new Set([...wl,...Object.keys(pf.h)]).size*2):0;enSpend(cost);const spent=cost>0?` • ใช้ ⚡${nf(cost)}${real?'':' (ประมาณ)'}`:' • ไม่เสียพลังงาน (ใช้ราคาที่เพิ่งมีคนดึงไว้)';const m=res.quotaLimited?['⚠️ โควตาดึงสดช่วงนี้ใกล้เต็ม (จำกัดทั้งรายชั่วโมงและรายวัน) แสดงราคาล่าสุดที่มีแทน'+(cost>0?` • ใช้ ⚡${nf(cost)}`:''),'text-amber-300']:isLive?[`✅ อัปเดตสดแล้ว ${res.syncedStarCount} ตัว • ${res.updatedAt} น.${spent} • เหลือ ⚡${nf(enLeft())}`,'text-emerald-300']:['ยังไม่มีตัวติดดาวหรือรายการในพอร์ต ใช้ข้อมูลล่าสุดแทน','text-slate-400'];liveInfo(m[0],m[1]);toast(m[0])}})
   .catch(err=>{hideSplash();$('loading').classList.add('hidden');if(live){lastLive=0;liveInfo('❌ เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง','text-rose-300')}if(!items.length){$('error').classList.remove('hidden');$('errMsg').textContent=err.message}else toast('เชื่อมต่อไม่สำเร็จ แสดงข้อมูลล่าสุดที่มี')})
   .finally(()=>{if(live){liveBusy=false;liveCooldown()}});
 }
@@ -444,13 +456,13 @@ function marketNow(){
 
 // ---------- สำรอง/กู้คืน ----------
 function exportData(){
-  const b=new Blob([JSON.stringify({app:'NexDR',exportedAt:new Date().toISOString(),watchlist:[...wl],userMeta:meta,portfolio:pf,deepHist:dpHistList()},null,2)],{type:'application/json'});
+  const b=new Blob([JSON.stringify({app:'NexDR',exportedAt:new Date().toISOString(),watchlist:[...wl],userMeta:meta,portfolio:pf,deepHist:dpHistList(),profile:(prof&&prof.p?{p:prof.p,t:prof.t}:null),quiz:qzLast()},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`NexDR_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();localStorage.setItem(BK_KEY,String(Date.now()));backupReminder();toast('⬇️ ดาวน์โหลดไฟล์สำรองแล้ว');
 }
 function importData(e){
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(Array.isArray(p.watchlist)){wl=new Set(p.watchlist);localStorage.setItem(WL_KEY,JSON.stringify(p.watchlist))}
-    if(p.userMeta&&typeof p.userMeta==='object'){meta=p.userMeta;localStorage.setItem(META_KEY,JSON.stringify(meta))}if(p.portfolio){pf=pfClean(p.portfolio);pfSave()}if(Array.isArray(p.deepHist))dpHistImport(p.deepHist);refreshAll();toast('✅ กู้คืนข้อมูลเรียบร้อย')}catch(x){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจาก NexDR')}};
+    if(p.userMeta&&typeof p.userMeta==='object'){meta=p.userMeta;localStorage.setItem(META_KEY,JSON.stringify(meta))}if(p.portfolio){pf=pfClean(p.portfolio);pfSave()}if(Array.isArray(p.deepHist))dpHistImport(p.deepHist);if(p.profile&&PROF[p.profile.p])profSave({p:p.profile.p,t:+p.profile.t||Date.now()});if(p.quiz&&Number.isInteger(p.quiz.s)&&Number.isInteger(p.quiz.n)&&p.quiz.n>0&&p.quiz.s>=0&&p.quiz.s<=p.quiz.n)qzSave({t:+p.quiz.t||Date.now(),s:p.quiz.s,n:p.quiz.n});refreshAll();toast('✅ กู้คืนข้อมูลเรียบร้อย')}catch(x){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจาก NexDR')}};
   r.readAsText(f);
 }
 function closeWelcome(){localStorage.setItem(WEL_KEY,'1');$('welcome').classList.add('hidden')}
@@ -576,14 +588,14 @@ function runTool(){const v={};TOOLS[tool].f.forEach(([k,,,t])=>{const e=$('tf_'+
 const CONTENT_BASE='content/';
 const TYPE_STYLE={'ความรู้พื้นฐาน':'bg-emerald-500/15 text-emerald-300','มุมมองส่วนตัว':'bg-amber-500/15 text-amber-300','อ้างอิงแหล่งภายนอก':'bg-sky-500/15 text-sky-300','คู่มือใช้งาน':'bg-slate-700 text-slate-200'};
 const GALIAS={nex:'nexdr',inv:'glossary'}; // ลิงก์รุ่นเก่า #guide/nex และ #guide/inv ยังใช้ได้
-const GUIDE_FALLBACK=[{slug:'nexdr',ic:'🧭',name:'คู่มือ NexDR',type:'คู่มือใช้งาน',upd:'',soon:false},{slug:'glossary',ic:'🎓',name:'คู่มือการลงทุน (ศัพท์)',type:'ความรู้พื้นฐาน',upd:'',soon:false}];
+const GUIDE_FALLBACK=[{slug:'nexdr',ic:'🧭',name:'คู่มือ NexDR',type:'คู่มือใช้งาน',upd:'',soon:false},{slug:'glossary',ic:'🎓',name:'คู่มือการลงทุน (ศัพท์)',type:'ความรู้พื้นฐาน',upd:'',soon:false},{slug:'quiz',ic:'📝',name:'แบบทดสอบความรู้',type:'ความรู้พื้นฐาน',upd:'',soon:false}];
 let GUIDES=null,GLOSS=[],docCache={},gTok=0;
 // ใส่ ?v=นาทีปัจจุบัน และไม่ใช้แคช เพื่อกันเบราว์เซอร์/CDN จำผลเก่า (เช่น 404 ตอนไฟล์ยังไม่ขึ้น) ไฟล์เล็ก ไม่กินโควตา Google
 const getTxt=f=>fetch(`${CONTENT_BASE}${f}?v=${Math.floor(Date.now()/60000)}`,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.text()});
 const parseLines=t=>t.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter(l=>l&&l[0]!=='#');
 async function loadGuides(){
   if(GUIDES)return GUIDES;
-  try{GUIDES=parseLines(await getTxt('index.txt')).map(l=>{const a=l.split('|').map(x=>x.trim());return {slug:a[0],ic:a[1]||'📄',name:a[2]||a[0],type:a[3]||'',upd:a[4]||'',soon:(a[5]||'')==='soon'}}).filter(g=>/^[a-z0-9-]+$/.test(g.slug));if(!GUIDES.length)throw new Error('รายการว่างหรือรูปแบบไม่ถูกต้อง')}
+  try{GUIDES=parseLines(await getTxt('index.txt')).map(l=>{const a=l.split('|').map(x=>x.trim());return {slug:a[0],ic:a[1]||'📄',name:a[2]||a[0],type:a[3]||'',upd:a[4]||'',soon:(a[5]||'')==='soon'}}).filter(g=>/^[a-z0-9-]+$/.test(g.slug));if(!GUIDES.length)throw new Error('รายการว่างหรือรูปแบบไม่ถูกต้อง');if(!GUIDES.some(g=>g.slug==='quiz')){const q=GUIDE_FALLBACK[2],i=GUIDES.findIndex(g=>g.slug==='glossary');GUIDES.splice(i>=0?i+1:GUIDES.length,0,{...q})}}
   catch(e){GUIDES=GUIDE_FALLBACK.slice();GUIDES.offline=true;GUIDES.why=String((e&&e.message)||e)}
   return GUIDES;
 }
@@ -595,36 +607,53 @@ async function loadGloss(){
 // แปลง Markdown แบบย่อ: # ## ### หัวข้อ, - รายการ, 1. รายการเลข, > กล่องเตือน, --- เส้นคั่น, **ตัวหนา**, [ข้อความ](ลิงก์) + {{market-status}} {{backup}}
 function inl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="text-white">$1</b>').replace(/\[([^\]]+)\]\(((?:https?:\/\/|#)[^)\s]+)\)/g,(m,t,u)=>`<a href="${u}"${u[0]==='#'?'':' target="_blank" rel="noopener noreferrer"'} class="text-emerald-400 underline">${t}</a>`)}
 function md(src){
-  const out=[];let list='',para=[];
+  const out=[],toc=[];let list='',para=[],tb=[];
   const flush=()=>{if(para.length){out.push(`<p>${inl(para.join(' '))}</p>`);para=[]}},end=()=>{if(list){out.push(`</${list}>`);list=''}};
+  const flushTb=()=>{
+    if(!tb.length)return;
+    const R=tb.map(r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim())),sep=R.length>1&&R[1].every(c=>/^:?-{2,}:?$/.test(c));
+    out.push(gtbl(R[0].map(inl),(sep?R.slice(2):R.slice(1)).map(r=>r.map(inl))));tb=[];
+  };
   src.replace(/\r/g,'').split('\n').forEach(raw=>{
     const l=raw.trim();let m;
+    if(l.length>2&&l[0]==='|'&&l[l.length-1]==='|'){flush();end();tb.push(l);return}
+    flushTb();
     if(!l){flush();end();return}
     if(l==='{{market-status}}'){flush();end();out.push(`<p class="text-xs text-slate-400">${esc(marketNow())}</p>`);return}
     if(l==='{{backup}}'){flush();end();out.push('<div class="flex flex-wrap items-center gap-2"><button onclick="exportData()" class="rounded-lg bg-emerald-500 px-4 py-2 font-bold text-slate-950">⬇️ ดาวน์โหลดไฟล์สำรอง</button><label class="rounded-lg border border-slate-600 px-4 py-2 text-slate-200">⬆️ กู้คืนจากไฟล์<input type="file" accept=".json" onchange="importData(event)" class="hidden" /></label></div>');return}
     if(l==='---'){flush();end();out.push('<hr class="border-slate-800">');return}
-    if(m=l.match(/^(#{1,3})\s+(.*)/)){flush();end();out.push(m[1].length===1?`<h3 class="text-lg font-bold text-white">${inl(m[2])}</h3>`:`<h4 class="border-t border-slate-800 pt-3 text-base font-bold text-white">${inl(m[2])}</h4>`);return}
+    if(m=l.match(/^(#{1,3})\s+(.*)/)){flush();end();const id=toc.length;toc.push(m[2].replace(/\*\*/g,''));out.push(m[1].length===1?`<h3 id="gs-${id}" class="scroll-mt-24 text-lg font-bold text-white">${inl(m[2])}</h3>`:`<h4 id="gs-${id}" class="scroll-mt-24 border-t border-slate-800 pt-3 text-base font-bold text-white">${inl(m[2])}</h4>`);return}
     if(m=l.match(/^>\s?(.*)/)){flush();end();out.push(`<div class="rounded-xl border border-amber-500/30 bg-amber-950/10 p-3 text-xs text-amber-200">${inl(m[1])}</div>`);return}
     if(m=l.match(/^[-*]\s+(.*)/)){flush();if(list!=='ul'){end();out.push('<ul class="list-disc space-y-1 pl-5">');list='ul'}out.push(`<li>${inl(m[1])}</li>`);return}
     if(m=l.match(/^\d+\.\s+(.*)/)){flush();if(list!=='ol'){end();out.push('<ol class="list-decimal space-y-1 pl-5">');list='ol'}out.push(`<li>${inl(m[1])}</li>`);return}
     end();para.push(l);
   });
-  flush();end();return out.join('');
+  flush();end();flushTb();
+  const t=toc.length>=3?`<details class="rounded-xl border border-slate-800 bg-slate-950/50 p-3"><summary class="cursor-pointer text-sm font-semibold text-slate-200">📑 สารบัญ (${toc.length} หัวข้อ)</summary><ul class="mt-2 space-y-1">${toc.map((x,i)=>`<li><button onclick="gScroll(${i})" class="text-left text-emerald-300 hover:underline">${esc(x)}</button></li>`).join('')}</ul></details>`:'';
+  return t+out.join('');
 }
 async function showGuide(k){
   const my=++gTok;k=GALIAS[k]||k||'';
   const gs=await loadGuides();if(my!==gTok)return;
   const g=gs.find(x=>x.slug===k&&!x.soon),show=(id,on)=>$(id).classList.toggle('hidden',!on);
-  show('g-home',!g);show('g-back',!!g);show('g-meta',!!g);show('g-doc',!!g&&g.slug!=='glossary');show('g-inv',!!g&&g.slug==='glossary');
+  const rp=profId(),rl=(GREC[rp]||[]).map(s=>gs.find(x=>x.slug===s&&!x.soon)).filter(Boolean);
+  show('g-home',!g);show('g-rec',!g&&rl.length>0);show('g-back',!!g);show('g-meta',!!g);show('g-doc',!!g&&g.slug!=='glossary');show('g-inv',!!g&&g.slug==='glossary');
   if(!g){
+    $('g-rec').innerHTML=rl.length?`<div class="rounded-2xl border border-emerald-500/30 bg-emerald-950/10 p-3"><b class="text-sm text-emerald-300">⭐ แนะนำสำหรับ ${PROF[rp].ic} ${esc(PROF[rp].n)}</b><div class="mt-2 flex flex-wrap gap-2">${rl.map(x=>`<a href="#guide/${x.slug}" class="chip">${x.ic} ${esc(x.name)}</a>`).join('')}</div></div>`:'';
     $('g-home').innerHTML=gs.map(x=>tile('#guide/'+x.slug,x.ic,esc(x.name),x.soon)).join('')+(gs.offline?`<p class="col-span-full text-xs text-amber-300">โหลดรายการคู่มือไม่สำเร็จ (${esc(gs.why)}) แสดงเฉพาะรายการสำรอง ลองรีเฟรชหน้านี้อีกครั้ง</p>`:'');
     return;
   }
   $('g-meta').innerHTML=`<h3 class="text-lg font-bold text-white">${g.ic} ${esc(g.name)}</h3><div class="flex flex-wrap items-center gap-2 text-xs">${g.type?`<span class="rounded-full px-2 py-0.5 ${TYPE_STYLE[g.type]||'bg-slate-700 text-slate-200'}">${esc(g.type)}</span>`:''}${g.upd?`<span class="text-slate-500">อัปเดต ${esc(g.upd)}</span>`:''}</div>`;
   if(g.slug==='glossary'){await loadGloss();if(my===gTok)renderGloss();return}
+  if(g.slug==='quiz'){await qzInit(my);return}
   $('g-doc').innerHTML='<p class="text-slate-400">กำลังโหลด...</p>';
-  try{const t=docCache[g.slug]||(docCache[g.slug]=await getTxt(g.slug+'.txt'));if(my===gTok)$('g-doc').innerHTML=md(t)}
-  catch(e){delete docCache[g.slug];if(my===gTok)$('g-doc').innerHTML=`<p class="text-amber-300">โหลดเนื้อหานี้ไม่สำเร็จ (${esc((e&&e.message)||e)}) ลองรีเฟรชหน้านี้อีกครั้ง</p>`}
+  try{
+    const t=docCache[g.slug]||(docCache[g.slug]=await getTxt(g.slug+'.txt'));
+    if(my!==gTok)return;
+    const ready=gs.filter(x=>!x.soon),nx=ready[ready.findIndex(x=>x.slug===g.slug)+1];
+    $('g-doc').innerHTML=md(t)+(nx?`<a href="#guide/${nx.slug}" class="block rounded-xl border border-slate-700 bg-slate-950/60 p-3 text-sm transition hover:border-emerald-500/50"><span class="text-[11px] text-slate-400">อ่านต่อ</span><br><b>${nx.ic} ${esc(nx.name)}</b></a>`:'');
+    const mt=$('g-meta').querySelector('div');if(mt)mt.insertAdjacentHTML('beforeend',`<span class="text-slate-500">อ่านราว ${Math.max(1,Math.round(t.length/900))} นาที</span>`);
+  }catch(e){delete docCache[g.slug];if(my===gTok)$('g-doc').innerHTML=`<p class="text-amber-300">โหลดเนื้อหานี้ไม่สำเร็จ (${esc((e&&e.message)||e)}) ลองรีเฟรชหน้านี้อีกครั้ง</p>`}
 }
 function renderGloss(){
   if(!GLOSS.length){if(!GLOSS.err)$('gloss').innerHTML='<p class="py-6 text-center text-slate-400">ยังไม่มีคำศัพท์</p>';return}
@@ -635,7 +664,7 @@ function renderGloss(){
 
 // ---------- การ์ดสี่เหลี่ยม / หน้าแรก / ข่าว ----------
 const tile=(href,ic,lb,dim)=>`<a ${dim?'':`href="${href}"`} class="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-2xl border p-2 text-center ${dim?'border-slate-800/60 bg-slate-900/30 opacity-50':'border-slate-700 bg-slate-900/70 transition hover:border-emerald-500/50 active:scale-95'}"><span class="text-3xl">${ic}</span><span class="text-[11px] font-medium leading-tight">${lb}</span>${dim?'<span class="text-[9px] text-slate-500">เร็วๆ นี้</span>':''}</a>`;
-function renderHome(){$('hMkt').textContent=marketNow()}
+function renderHome(){$('hMkt').textContent=marketNow();renderHero()}
 let newsData=null,newsTab='th';
 const ago=s=>{const t=Date.parse(s);if(!t)return '';const m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+' นาทีที่แล้ว':m<1440?Math.round(m/60)+' ชม.ที่แล้ว':Math.round(m/1440)+' วันที่แล้ว'};
 function setNews(t){newsTab=t;document.querySelectorAll('[data-ntab]').forEach(b=>b.classList.toggle('on',b.dataset.ntab===t));renderNews()}
@@ -742,15 +771,6 @@ function loadMarkets(force){
 
 // ---------- ตัวนับโควตาดึงสด (มุมขวาบน) ----------
 let quotaData=null;
-function renderQuota(q){
-  if(!q||!q.live)return;quotaData=q;
-  const left=Math.max(0,q.live-q.used),pct=q.full?0:Math.round(left/q.live*100),col=q.full||pct<20?'bg-rose-500':pct<50?'bg-amber-400':'bg-emerald-500';
-  $('quota').innerHTML=`<span class="text-slate-300">⚡ ดึงสดเหลือ <b class="num">${q.full?0:nf(left)}</b> / ${nf(q.live)}</span><span class="mt-0.5 block h-1 w-full overflow-hidden rounded bg-slate-800"><i class="block h-1 ${col}" style="width:${pct}%"></i></span>`;
-}
-function quotaOpen(){
-  const q=quotaData;if(!q)return;const left=Math.max(0,q.live-q.used),per=items.length*2+10,runs=Math.floor(left/per);
-  toast(`วันนี้ดึงข้อมูลไปแล้วราว ${nf(q.used)} ครั้ง จากเพดาน ${nf(q.limit)} ของบัญชี Google (ค่าประมาณ) • งบดึงสด ${nf(q.live)} เหลือ ${nf(left)} • ดึงทั้งกระดาน 1 รอบ ≈ ${nf(per)} ครั้ง ทำได้อีกราว ${nf(runs)} รอบ${q.hourLimit?` • ชั่วโมงนี้ดึงสดได้อีก ${nf(q.hourLeft)} จาก ${nf(q.hourLimit)} (จำกัดรายชั่วโมงเพื่อไม่ให้งบหมดเร็ว)`:''}${q.full?' • ⚠️ Google แจ้งโควตาวันนี้เต็มแล้ว':''} • รีเซ็ตเที่ยงคืนเวลาไทย`,10000);
-}
 
 // ---------- ดัชนีตลาดหุ้นโลก ----------
 const chgTxt=it=>{if(it.id==='tnx'){const d=(it.price-it.price/(1+it.chgPct/100))*100;return (d>=0?'+':'')+d.toFixed(1)+' bp'}return (it.chgPct>=0?'+':'')+it.chgPct.toFixed(2)+'%'};
@@ -770,7 +790,7 @@ function loadIndices(force){
 }
 
 // ---------- ป้ายสถานะข้อมูล / ความสดของข้อมูล ----------
-const NEED_BACKEND='V9.1';
+const NEED_BACKEND='V9.2';
 let cfgMain={};
 function chips(i){
   const c=[],cf=cfgMain,f=+i.fetchedMs||0,fb=+i.fb||0;
@@ -908,7 +928,7 @@ function dpQs(it,I){
 }
 let dpData=null,dpCur='',dpRange=126,dpAt=0,dpForce='';const dpCache={};
 function fresh1(i){const f=+i.fetchedMs||0;return (f?`<span class="text-slate-400">🕒 ราคาดึงเมื่อ ${fmtT(f)}</span>`:'<span class="text-slate-400">เวลาของราคาจะแสดงหลังรอบอัปเดตถัดไป</span>')+chips(i)}
-function dpGo(){const s=$('dpSym').value.trim().toUpperCase();if(!items.some(i=>i.drSymbol===s))return toast('ไม่พบชื่อ DR นี้ในกระดาน ลองเลือกจากรายการที่แนะนำตอนพิมพ์');const hh='#analyze/deep/'+s;if(location.hash===hh)runDeep(s);else location.hash=hh}
+function dpGo(){const s=$('dpSym').value.trim().toUpperCase();if(!items.some(i=>i.drSymbol===s))return toast('ไม่พบชื่อ DR นี้ในกระดาน ลองเลือกจากรายการที่แนะนำตอนพิมพ์');const hh='#analyze/deep/'+s;if(location.hash===hh)deepOpen(s);else location.hash=hh}
 function goDeep(){const s=cur&&cur.drSymbol;if(!s)return;closeModal();location.hash='#analyze/deep/'+s}
 function deepOpen(sym){
   sym=(sym||'').toUpperCase().replace(/[^A-Z0-9.\-]/g,'');
@@ -923,24 +943,30 @@ function deepOpen(sym){
 }
 async function runDeep(s,force){
   dpCur=s;dpData=null;
+  if(enLeft()<=0){$('dpOut').innerHTML='<div class="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-4 text-sm text-amber-200">⚡ พลังงานของคุณวันนี้หมดแล้ว (รีเซ็ตเที่ยงคืนเวลาไทย) การดึงกราฟใหม่ต้องใช้พลังงาน แต่ DR ที่เคยวิเคราะห์ไว้ยังเปิดจากประวัติได้ฟรี <a href="#analyze/deep" class="underline">ดูประวัติ</a></div>';return}
   $('dpOut').innerHTML=skel(1,'h-28')+skel(1,'h-60')+skel(2,'h-28');
   try{
     const r=await fetch(`${GAS_API_URL}?deep=${encodeURIComponent(s)}`,{credentials:'omit'}),j=await r.json();
-    if(!j||!j.c||!j.c.length)throw new Error(j&&j.error?String(j.error):'หลังบ้านเป็นเวอร์ชันเก่า');
+    if(!j||!j.c||!j.c.length){
+      const code=j&&j.error?String(j.error):'';
+      const e=new Error(DEEP_ERR[code]||(/^upstream_/.test(code)?'แหล่งข้อมูลราคาตอบกลับผิดปกติ ('+code.slice(9)+') ลองใหม่ภายหลัง':code?'รหัสข้อผิดพลาด '+code:'หลังบ้านอาจเป็นเวอร์ชันเก่า'));
+      e.old=!code;throw e;
+    }
+    enSpend(typeof j.cost==='number'?j.cost:1);
     if(dpCur!==s)return;
-    dpAt=Date.now();dpCache[s]={t:dpAt,d:j};
-    const I=dpCalc(j),LV=dpLevels(I);dpStore(s,j,[LV.trend.i,LV.macd.i,LV.rsi.i,LV.w52.i]);
+    dpAt=+j.fetchedMs||Date.now();dpCache[s]={t:dpAt,d:j};
+    const I=dpCalc(j),LV=dpLevels(I);dpStore(s,j,[LV.trend.i,LV.macd.i,LV.rsi.i,LV.w52.i],dpAt);
     dpData=j;renderDeep();
-  }catch(e){if(dpCur===s)$('dpOut').innerHTML=`<div class="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-4 text-sm text-amber-200">ดึงกราฟหุ้นแม่ไม่สำเร็จ (${esc((e&&e.message)||e)}) ถ้าเพิ่งอัปเดตเว็บ ให้ตรวจว่า deploy Code.gs เวอร์ชันล่าสุดแล้ว (ต้อง V9.1) หรือลองใหม่ภายหลัง</div>`}
+  }catch(e){if(dpCur===s)$('dpOut').innerHTML=`<div class="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-4 text-sm text-amber-200">ดึงกราฟหุ้นแม่ไม่สำเร็จ (${esc((e&&e.message)||e)})${e&&e.old?' ถ้าเพิ่งอัปเดตเว็บ ให้ตรวจว่า deploy Code.gs ล่าสุดแล้ว (ต้อง V9.2)':''} หรือลองใหม่ภายหลัง</div>`}
 }
 // ประวัติการวิเคราะห์: เก็บในเครื่อง (ชื่อที่เก็บคงที่ทุกเวอร์ชัน) ไม่ลบเองจนกว่าผู้ใช้จะลบ เก็บล่าสุด 10 ตัว
 const DH_KEY='nexdr_deep_hist_v1',DH_MAX=10;
 function dpHistList(){try{const a=JSON.parse(localStorage.getItem(DH_KEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&/^[A-Z0-9.\-]{1,20}$/.test(x.s)):[]}catch(e){return []}}
 function dpHistSave(a){try{localStorage.setItem(DH_KEY,JSON.stringify(a))}catch(e){}}
-function dpStore(s,d,lv){
-  let a=dpHistList().filter(x=>x.s!==s);a.unshift({s,t:Date.now(),lv});
+function dpStore(s,d,lv,at){
+  let a=dpHistList().filter(x=>x.s!==s);a.unshift({s,t:at||Date.now(),lv});
   a.slice(DH_MAX).forEach(x=>{try{localStorage.removeItem('nexdr_deep_d_'+x.s)}catch(e){}});a=a.slice(0,DH_MAX);dpHistSave(a);
-  try{localStorage.setItem('nexdr_deep_d_'+s,JSON.stringify({t:Date.now(),d}))}catch(e){}
+  try{localStorage.setItem('nexdr_deep_d_'+s,JSON.stringify({t:at||Date.now(),d}))}catch(e){}
 }
 function dpLoad(s){try{const x=JSON.parse(localStorage.getItem('nexdr_deep_d_'+s)||'null');return x&&x.d&&x.d.c&&x.d.c.length?x:null}catch(e){return null}}
 function dpDel(s){dpHistSave(dpHistList().filter(x=>x.s!==s));try{localStorage.removeItem('nexdr_deep_d_'+s)}catch(e){}delete dpCache[s];renderDpHist();renderHub()}
@@ -956,7 +982,7 @@ function renderDpHist(){
   const a=dpHistList();
   if(!a.length){$('dpOut').innerHTML='<div class="rounded-2xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">พิมพ์หรือเลือกชื่อ DR ด้านบน แล้วกด "วิเคราะห์" ผลจะถูกเก็บไว้ในเครื่องนี้ ไว้เปิดดูซ้ำได้</div>';return}
   const keys=['trend','macd','rsi','w52'];
-  $('dpOut').innerHTML=`<div class="space-y-2"><b class="text-sm">🕘 ที่คุณวิเคราะห์ล่าสุด</b><p class="text-[11px] text-slate-500">เก็บในเครื่องนี้ กดชื่อเพื่อเปิดผลเดิมทันที (ไม่ใช้โควตา) หรือกด 🔄 เพื่อวิเคราะห์ใหม่ ข้อมูลเป็นราคาปิดรายวัน</p>${a.map(x=>{const old=Date.now()-x.t>864e5,chips=keys.map((k,j)=>x.lv&&x.lv[j]!=null&&LAD[k].lv[x.lv[j]]?`<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">${esc(LAD[k].lv[x.lv[j]][0])}</span>`:'').join('');
+  $('dpOut').innerHTML=`<div class="space-y-2"><b class="text-sm">🕘 ที่คุณวิเคราะห์ล่าสุด</b><p class="text-[11px] text-slate-500">เก็บในเครื่องนี้ กดชื่อเพื่อเปิดผลเดิมทันที (ไม่เสียพลังงาน) หรือกด 🔄 เพื่อวิเคราะห์ใหม่ (หัก ⚡1 ถ้าต้องดึงใหม่) ข้อมูลเป็นราคารายวัน</p>${a.map(x=>{const old=Date.now()-x.t>864e5,chips=keys.map((k,j)=>x.lv&&x.lv[j]!=null&&LAD[k].lv[x.lv[j]]?`<span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">${esc(LAD[k].lv[x.lv[j]][0])}</span>`:'').join('');
    return `<div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3"><div class="flex items-start justify-between gap-2"><a href="#analyze/deep/${esc(x.s)}" class="min-w-0"><b>${esc(x.s)}</b><p class="text-[11px] ${old?'text-amber-300':'text-slate-400'}">วิเคราะห์เมื่อ ${fmtT(x.t)}${old?' • อาจไม่ใช่ข้อมูลล่าสุด':''}</p></a><div class="flex shrink-0 gap-1"><button onclick="dpRefreshSym('${esc(x.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="วิเคราะห์ใหม่">🔄</button><button onclick="dpDel('${esc(x.s)}')" class="rounded-lg bg-slate-800 px-2 py-1 text-xs" aria-label="ลบ">✕</button></div></div><div class="mt-2 flex flex-wrap gap-1">${chips}</div></div>`}).join('')}</div>`;
 }
 function priceChart(d,I,E,n){
@@ -1023,7 +1049,7 @@ function renderDeep(){
   if(h0){const tv=Object.entries(pf.h).reduce((a,[s,x])=>{const q=items.find(i=>i.drSymbol===s);return a+(q&&+q.setPrice>0?x.u*q.setPrice:0)},0),p=+it.setPrice;
     pfNote=`<div class="rounded-2xl border border-sky-500/25 bg-sky-950/10 p-4 text-sm"><b>💼 ตัวนี้อยู่ในพอร์ตจำลองของคุณ</b><p class="mt-1 text-slate-300">${nf(h0.u)} หน่วย ต้นทุน ${nf4(h0.c)} ฿${p>0?` • ราคา SET ตอนนี้ ${nf(p,2)} ฿ (${(p/h0.c-1)*100>=0?'+':''}${((p/h0.c-1)*100).toFixed(1)}% จากต้นทุน) • คิดเป็น ${tv>0?(h0.u*p/tv*100).toFixed(0):'-'}% ของพอร์ตจำลอง`:''}</p></div>`}
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
-  const age=dpAt?Date.now()-dpAt:0,old=age>864e5,banner=dpAt?`<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${old?'border-amber-500/40 bg-amber-950/20':'border-slate-800 bg-slate-900/50'} px-3 py-2 text-xs"><span class="${old?'text-amber-200':'text-slate-400'}">🕒 วิเคราะห์เมื่อ ${fmtT(dpAt)}${old?' • อาจไม่ใช่ข้อมูลล่าสุด':''} <span class="text-slate-500">(ข้อมูลเป็นราคาปิดรายวัน เปลี่ยนจริงวันละครั้งตอนตลาดปิด)</span></span><button onclick="dpRefresh()" class="shrink-0 rounded-lg bg-sky-500/20 px-3 py-1.5 font-bold text-sky-200">🔄 วิเคราะห์ใหม่</button></div>`:'';
+  const age=dpAt?Date.now()-dpAt:0,old=age>864e5,banner=dpAt?`<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border ${old?'border-amber-500/40 bg-amber-950/20':'border-slate-800 bg-slate-900/50'} px-3 py-2 text-xs"><span class="${old?'text-amber-200':'text-slate-400'}">🕒 วิเคราะห์เมื่อ ${fmtT(dpAt)}${old?' • อาจไม่ใช่ข้อมูลล่าสุด':''} <span class="text-slate-500">(ข้อมูลรายวัน แท่งล่าสุดอาจเป็นราคาระหว่างวันถ้าตลาดแม่ยังเปิดอยู่ จึงอาจขยับได้)</span></span><button onclick="dpRefresh()" class="shrink-0 rounded-lg bg-sky-500/20 px-3 py-1.5 font-bold text-sky-200">🔄 วิเคราะห์ใหม่</button></div>`:'';
   const sum=['trend','macd','rsi','w52'].map(k=>`<li>${LAD[k].ic} <b>${LAD[k].s}:</b> ${LV[k].i==null?'ข้อมูลไม่พอ':LAD[k].lv[LV[k].i][0]}</li>`).join('');
   $('dpOut').innerHTML=`
   ${banner}
@@ -1037,7 +1063,7 @@ function renderDeep(){
   <div id="dpHist" class="rounded-2xl border border-slate-800 p-4"></div>
   <div class="rounded-2xl border border-emerald-500/30 bg-slate-950/50 p-4 text-sm"><b>📌 สรุปภาษาง่ายๆ</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${sum}</ul>
    <b class="mt-4 block">❓ คำถามที่ควรถามตัวเองก่อนตัดสินใจ</b><ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">${li(dpQs(it,I))}</ul>
-   <p class="mt-3 text-[11px] leading-relaxed text-amber-200/90">⚠️ คำนวณจากราคาปิดรายวันของหุ้นแม่ (ล่าสุด ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(d.t[n-1]*1000))}) ที่ดึงจากแหล่งไม่เป็นทางการ เป็นข้อมูลในอดีต ไม่ใช่คำแนะนำหรือการทำนาย ไม่มีการรับประกันผล ดูหลักการเพิ่มเติมที่ <a href="#guide/risk" class="underline">บริหารความเสี่ยง</a></p></div>`;
+   <p class="mt-3 text-[11px] leading-relaxed text-amber-200/90">⚠️ คำนวณจากราคารายวันของหุ้นแม่ (แท่งล่าสุด ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'2-digit',timeZone:'Asia/Bangkok'}).format(new Date(d.t[n-1]*1000))}) ที่ดึงจากแหล่งไม่เป็นทางการ เป็นข้อมูลในอดีต ไม่ใช่คำแนะนำหรือการทำนาย ไม่มีการรับประกันผล ดูหลักการเพิ่มเติมที่ <a href="#guide/risk" class="underline">บริหารความเสี่ยง</a></p></div>`;
   drawChart();
   loadHist(d.symbol,+it.setPrice>0&&it.diffPct!=null?Number(it.diffPct):null);
 }
@@ -1075,8 +1101,187 @@ function fxCalc(src){
   $('fxRes').innerHTML=`<p>อัตรากลาง <b>${u1} ${esc(code)} = ${fx2(F.rate*u1)} บาท</b> <span class="text-slate-500">(ณ ${F.t?fmtT(F.t):'-'})</span></p>`+(b>0&&u>0?`<p class="mt-1">ใช้ <b>${nf(b,2)} บาท</b> ได้ <b class="text-emerald-300">${nf(u,d(u))} ${esc(code)}</b>${f?` (คิดที่ ${fx2(buy)} บาทต่อ 1 ${esc(code)} รวมส่วนต่าง ${fee}%)`:''}</p><p class="mt-1 text-slate-400">ถ้านำ ${nf(u,d(u))} ${esc(code)} มาแลกกลับ ≈ ${nf(u*sell,2)} บาท${f?` (ต่างจากที่ใช้ไป ${nf(b-u*sell,2)} บาท)`:''}</p>`:'<p class="mt-1 text-slate-400">ใส่จำนวนเงินเพื่อดูผล</p>');
 }
 
+// ================= V10.0: พลังงานดึงสดรายผู้ใช้ (ตัวนับเก็บในเครื่อง ไม่ใช่ตัวกันจริง ตัวกันจริงคืองบรวมในหลังบ้าน) =================
+const EN_KEY='nexdr_energy_v1',EN_MAX=500;
+const bkkDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+function enRead(){try{const x=JSON.parse(localStorage.getItem(EN_KEY)||'null');if(x&&x.d===bkkDay()&&x.u>=0)return x}catch(e){}return {d:bkkDay(),u:0}}
+const enLeft=()=>Math.max(0,EN_MAX-enRead().u);
+function enSpend(n){
+  n=Math.max(0,Math.round(+n||0));if(!n)return;
+  const x=enRead();x.u=Math.min(EN_MAX,x.u+n);try{localStorage.setItem(EN_KEY,JSON.stringify(x))}catch(e){}
+  renderQuota();if(!liveBusy&&Date.now()-lastLive>=LIVE_COOLDOWN*1000)liveSet('idle');
+}
+function renderQuota(q){
+  if(q&&q.live)quotaData=q;
+  const el=$('quota');if(!el)return;
+  const colOf=p=>p<20?'bg-rose-500':p<50?'bg-amber-400':'bg-emerald-500';
+  const bar=(pct,col)=>`<span class="mt-0.5 block h-1 w-full overflow-hidden rounded bg-slate-800"><i class="block h-1 ${col}" style="width:${pct}%"></i></span>`;
+  const mine=enLeft(),mp=Math.round(mine/EN_MAX*100);
+  let h=`<span class="block text-slate-300">⚡ พลังงานคุณ <b class="num">${nf(mine)}</b>/${nf(EN_MAX)}</span>${bar(mp,colOf(mp))}`;
+  const g=quotaData;
+  if(g){const left=Math.max(0,g.live-g.used),pct=g.full?0:Math.round(left/g.live*100);h+=`<span class="mt-1 block text-slate-400">🌐 งบรวมเว็บ <b class="num">${g.full?0:nf(left)}</b>/${nf(g.live)}</span>${bar(pct,g.full?'bg-rose-500':colOf(pct))}`}
+  el.innerHTML=h;
+}
+function quotaOpen(){
+  const q=quotaData,used=EN_MAX-enLeft();
+  let h=`<div class="rounded-xl bg-slate-950 p-3"><b>⚡ พลังงานของคุณ</b><p class="num mt-1 text-lg font-bold">${nf(enLeft())} <span class="text-sm font-normal text-slate-400">/ ${nf(EN_MAX)} (ใช้ไป ${nf(used)})</span></p><p class="mt-1 text-xs leading-relaxed text-slate-400">ใช้เมื่อกดอัปเดตราคาสดและวิเคราะห์เชิงลึก หักตามจำนวนราคาที่ดึงจริง (1 ราคา = 1 พลังงาน) ถ้าราคานั้นมีคนอื่นเพิ่งดึงไว้ภายใน 5 นาที จะไม่เสียพลังงาน รีเซ็ตเที่ยงคืนเวลาไทย ตัวนับเก็บในเครื่องนี้ ไว้ช่วยให้ทุกคนแบ่งกันใช้อย่างเป็นธรรม</p></div>`;
+  if(q){const left=Math.max(0,q.live-q.used),per=items.length*2+10,runs=Math.floor(left/per);
+    h+=`<div class="rounded-xl bg-slate-950 p-3"><b>🌐 งบรวมของทั้งเว็บ</b><p class="num mt-1 text-lg font-bold">${q.full?0:nf(left)} <span class="text-sm font-normal text-slate-400">/ ${nf(q.live)}</span></p><p class="mt-1 text-xs leading-relaxed text-slate-400">วันนี้ดึงข้อมูลไปแล้วราว ${nf(q.used)} ครั้ง จากเพดาน ${nf(q.limit)} ของบัญชี Google (ค่าประมาณ) • ดึงทั้งกระดาน 1 รอบ ≈ ${nf(per)} ครั้ง ทำได้อีกราว ${nf(runs)} รอบ${q.hourLimit?` • ชั่วโมงนี้ดึงสดได้อีก ${nf(q.hourLeft)} จาก ${nf(q.hourLimit)} (จำกัดรายชั่วโมงเพื่อไม่ให้งบหมดเร็ว)`:''}${q.full?' • ⚠️ Google แจ้งโควตาวันนี้เต็มแล้ว':''}</p></div>`}
+  $('mkTitle').textContent='⚡ พลังงานและโควต้า';$('mkBody').innerHTML=h;
+  $('mkModal').classList.remove('hidden');$('mkModal').classList.add('flex');document.body.style.overflow='hidden';
+}
+
+// ================= V10.0: โปรไฟล์ผู้ใช้ 3 แบบ + แบบสอบถามจุดประสงค์ (ไม่ล็อกฟีเจอร์ ใช้จัดหน้าแรกและแนะนำคู่มือเท่านั้น) =================
+const PROF_KEY='nexdr_profile_v1';
+const PROF={
+ viewer:{ic:'👀',n:'ผู้ชมตลาด',d:'เข้ามาดูราคาตลาด ค่าเงิน ดัชนี และข่าว',ch:'หน้าแรกเน้นตัวชี้วัดตลาด ค่าเงิน ดัชนี และข่าว มีทางลัดไปกระดาน DR กับแบบทดสอบ'},
+ learner:{ic:'🌱',n:'มือใหม่ที่อยากเรียน',d:'อยากเข้าใจหุ้นและ DR ก่อนลงเงินจริง',ch:'หน้าแรกเปิดด้วยเส้นทางมือใหม่ (แบบทดสอบ คู่มือ เครื่องมือ) และเลื่อนดัชนีกับค่าเงินลงไปท้ายหน้า'},
+ desk:{ic:'🗂️',n:'นักติดตาม DR',d:'ตามราคาและจัดการ DR ของตัวเองเป็นประจำ',ch:'หน้าแรกเปิดด้วยสรุป DR ที่ติดตามและพอร์ตจำลอง และดึงค่าเงินขึ้นมาก่อน เพราะมีผลกับ Fair Value โดยตรง'}
+};
+const HOME_ORDER={'':['mk','fx','idx','news'],viewer:['mk','fx','idx','news'],learner:['mk','news','idx','fx'],desk:['fx','mk','idx','news']};
+const GREC={viewer:['vix','glossary'],learner:['quiz','glossary','risk'],desk:['nexdr','risk','vix']};
+function loadProf(){try{const x=JSON.parse(localStorage.getItem(PROF_KEY)||'null');return x&&(PROF[x.p]||x.skip)?x:null}catch(e){return null}}
+let prof=loadProf();
+const profId=()=>prof&&PROF[prof.p]?prof.p:'';
+function profSave(o){prof=o;try{localStorage.setItem(PROF_KEY,JSON.stringify(o))}catch(e){}}
+const OB_Q=[
+ {q:'วันนี้คุณเข้ามา NexDR เพื่ออะไรเป็นหลัก?',o:[['ดูภาพรวมตลาด ค่าเงิน และข่าว',{viewer:1}],['อยากเรียนรู้ก่อนลงเงินจริง',{learner:1}],['ตามราคาและจัดการ DR ของฉัน',{desk:1}]]},
+ {q:'ตอนนี้คุณอยู่ตรงไหนของการลงทุน?',o:[['ยังไม่เคยลงทุน',{learner:1}],['เคยลงทุนมาบ้าง แต่ยังไม่เคยซื้อ DR',{learner:1,viewer:1}],['ซื้อ DR อยู่แล้ว หรือกำลังจะซื้อ',{desk:1}]]},
+ {q:'ถ้าเปิดเว็บนี้ทุกวัน อยากเห็นอะไรเป็นอย่างแรก?',o:[['ราคาตลาด ค่าเงิน และข่าว',{viewer:1}],['บทเรียนหรือแบบทดสอบ',{learner:1}],['DR ที่ฉันติดตามอยู่',{desk:1}]]}
+];
+let ob={i:0,a:[]};
+function obShow(on){const m=$('obModal');m.classList.toggle('hidden',!on);m.classList.toggle('flex',on);document.body.style.overflow=on?'hidden':''}
+function obOpen(){ob={i:0,a:[]};obShow(true);obRender()}
+function obRender(){
+  const Q=OB_Q[ob.i];
+  $('obBody').innerHTML=`<div class="flex items-start justify-between gap-2"><div><p class="text-xs text-slate-400">ข้อ ${ob.i+1} จาก ${OB_Q.length}</p><h3 id="obTitle" class="mt-1 text-lg font-bold">${esc(Q.q)}</h3></div><button onclick="obSkip()" class="-m-2 p-2 text-sm text-slate-400">ข้าม</button></div>
+  <div class="mt-3 flex gap-1">${OB_Q.map((_,k)=>`<i class="h-1 flex-1 rounded ${k<=ob.i?'bg-emerald-400':'bg-slate-700'}"></i>`).join('')}</div>
+  <div class="mt-4 space-y-2">${Q.o.map((o,k)=>`<button onclick="obAns(${k})" class="block w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-left text-sm transition hover:border-emerald-500/60 active:scale-[.99]">${esc(o[0])}</button>`).join('')}</div>
+  ${ob.i===0?'<button onclick="obManual()" class="mt-4 text-xs text-emerald-400 underline">ไม่อยากตอบ ขอเลือกโปรไฟล์เอง</button>':'<button onclick="obBack()" class="mt-4 text-xs text-slate-400 underline">← ข้อก่อนหน้า</button>'}
+  <p class="mt-3 text-[11px] text-slate-500">ข้ามได้ ทุกเมนูยังใช้ได้เหมือนเดิม คำตอบเก็บในเครื่องนี้เท่านั้น</p>`;
+}
+function obAns(k){ob.a[ob.i]=k;if(ob.i<OB_Q.length-1){ob.i++;obRender()}else obShowP(obScore())}
+function obBack(){if(ob.i>0){ob.i--;obRender()}}
+function obScore(){
+  const s={viewer:0,learner:0,desk:0};
+  ob.a.forEach((k,i)=>{const w=OB_Q[i].o[k][1];Object.keys(w).forEach(p=>{s[p]+=w[p]*(i===0?2:1)})});
+  const first=Object.keys(OB_Q[0].o[ob.a[0]][1])[0];
+  return Object.keys(s).sort((a,b)=>(s[b]-s[a])||((b===first)-(a===first)))[0];
+}
+function obManual(){
+  $('obBody').innerHTML=`<h3 id="obTitle" class="text-lg font-bold">เลือกโปรไฟล์ที่ใกล้เคียงที่สุด</h3><div class="mt-3 space-y-2">${Object.keys(PROF).map(k=>`<button onclick="obShowP('${k}')" class="flex w-full items-center gap-3 rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-left hover:border-emerald-500/60"><span class="text-3xl">${PROF[k].ic}</span><span><b class="block text-sm">${esc(PROF[k].n)}</b><span class="text-xs text-slate-400">${esc(PROF[k].d)}</span></span></button>`).join('')}</div><button onclick="obRender()" class="mt-4 text-xs text-slate-400 underline">← กลับไปตอบคำถาม</button>`;
+}
+function obShowP(p){
+  const P=PROF[p],go=p==='learner'?'#guide/quiz':'';
+  $('obBody').innerHTML=`<p class="text-xs text-slate-400">โปรไฟล์ของคุณ</p><div class="mt-1 flex items-center gap-3"><span class="text-4xl">${P.ic}</span><h3 id="obTitle" class="text-xl font-bold">${esc(P.n)}</h3></div><p class="mt-2 text-sm text-slate-300">${esc(P.d)}</p>
+  <div class="mt-3 rounded-xl border border-slate-800 bg-slate-950 p-3 text-xs leading-relaxed text-slate-300"><b>สิ่งที่จะเปลี่ยน</b><p class="mt-1">${esc(P.ch)} ทุกเมนูยังใช้ได้เหมือนเดิม และเปลี่ยนโปรไฟล์ได้ตลอดจากหน้าแรก</p></div>
+  <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs"><span class="text-slate-400">ไม่ตรงใจ? ลองเป็น</span>${Object.keys(PROF).filter(k=>k!==p).map(k=>`<button class="chip" onclick="obShowP('${k}')">${PROF[k].ic} ${esc(PROF[k].n)}</button>`).join('')}</div>
+  <div class="mt-4 flex flex-col gap-2"><button onclick="obSave('${p}','${go}')" class="rounded-xl bg-emerald-500 py-2.5 font-bold text-slate-950">${p==='learner'?'📝 เริ่มทำแบบทดสอบเลย':'เริ่มใช้งาน'}</button>${p==='learner'?`<button onclick="obSave('${p}','')" class="rounded-xl border border-slate-700 py-2.5 text-sm text-slate-300">ไว้ทีหลัง ไปหน้าแรก</button>`:''}</div>`;
+}
+function obSave(p,go){
+  if(!PROF[p])return;
+  profSave({p,t:Date.now()});obShow(false);refreshAll();
+  toast(`${PROF[p].ic} ตั้งโปรไฟล์ "${PROF[p].n}" แล้ว เปลี่ยนได้ที่หน้าแรก`);
+  if(go)location.hash=go;
+}
+function obSkip(){if(!profId())profSave({skip:Date.now()});obShow(false);refreshAll()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('obModal').classList.contains('hidden'))obSkip()});
+
+function applyHomeOrder(){
+  (HOME_ORDER[profId()]||HOME_ORDER['']).forEach((k,i)=>{const e=$('hs-'+k);if(e)e.style.order=String(i+2)});
+  const h=$('hHero');if(h)h.style.order='1';
+}
+function renderHero(){
+  const h=$('hHero');if(!h)return;
+  const p=profId(),w=$('welcome');
+  if(w)w.classList.toggle('hidden',!!p||!!localStorage.getItem(WEL_KEY));
+  applyHomeOrder();
+  if(!p){
+    h.className='';
+    h.innerHTML=`<div class="rounded-2xl border border-sky-500/30 bg-sky-950/20 p-4 text-sm"><b class="text-sky-200">🧭 บอกเราหน่อยว่าเข้ามาทำอะไร</b><p class="mt-1 text-xs text-slate-300">ตอบ 3 ข้อสั้นๆ เพื่อให้หน้าแรกและคู่มือตรงกับสิ่งที่คุณต้องการ (ข้ามได้ และทุกเมนูใช้ได้เหมือนเดิม)</p><button onclick="obOpen()" class="mt-2 rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-bold text-sky-200">เริ่มเลย ใช้เวลา 30 วินาที</button></div>`;
+    return;
+  }
+  const head=`<div class="flex items-center justify-between gap-2"><b class="text-sm">${PROF[p].ic} ${esc(PROF[p].n)}</b><button onclick="obOpen()" class="text-[11px] text-slate-400 underline">เปลี่ยนโปรไฟล์</button></div>`;
+  let body='';
+  if(p==='viewer'){
+    const disc=items.filter(i=>zoneOf(i)==='DISCOUNT').length;
+    body=`<p class="text-xs text-slate-400">ตัวชี้วัดตลาด ค่าเงิน ดัชนี และข่าวอยู่ด้านล่าง ทางลัดสำหรับก้าวต่อไป</p><div class="grid grid-cols-3 gap-2.5">${tile('#board','📊','กระดาน DR'+(items.length?` (🟢 ${disc} ตัวถูกกว่า Fair)`:''))}${tile('#tools','🧰','เครื่องมือการเงิน')}${tile('#guide/quiz','📝','แบบทดสอบความรู้')}</div>`;
+  }else if(p==='learner'){
+    const q=qzLast();
+    const steps=[
+     ['📝',q?`ทำแบบทดสอบแล้ว ${q.s}/${q.n} ทำซ้ำได้ทุกเมื่อ`:'ทำแบบทดสอบความรู้ 10 ข้อ ใช้เวลาราว 3 นาที','#guide/quiz',!!q],
+     ['🎓','เปิดคลังศัพท์ไว้อ่านเทียบเวลาเจอคำใหม่','#guide/glossary',false],
+     ['🛡️','อ่านเรื่องบริหารความเสี่ยงก่อนลงเงินจริง','#guide/risk',false],
+     ['📈','ลองเครื่องมือ DCA ดูภาพการทยอยลงทุน','#tools/dca',false],
+     ['📊','แล้วค่อยดูกระดาน DR ว่า Fair Value ต่างจากราคาบนกระดานอย่างไร','#board',false]];
+    body=`<p class="text-xs text-slate-400">เส้นทางมือใหม่ เรียงจากพื้นฐานไปการใช้งานจริง ข้ามขั้นได้ตามสะดวก</p><ul class="space-y-1.5">${steps.map(s=>`<li><a href="${s[2]}" class="flex items-start gap-2 rounded-xl border ${s[3]?'border-emerald-500/40 bg-emerald-950/15':'border-slate-800 bg-slate-950/60'} px-3 py-2 text-sm"><span>${s[3]?'✅':s[0]}</span><span>${esc(s[1])}</span></a></li>`).join('')}</ul>`;
+  }else{
+    const st=items.filter(i=>wl.has(i.drSymbol)),hits=st.filter(hit).length,pn=Object.keys(pf.h).length;
+    const top=st.filter(i=>i.diffPct!=null&&+i.setPrice>0).sort((a,b)=>a.diffPct-b.diffPct).slice(0,3);
+    const kp=(l,v,c)=>`<a href="#analyze" class="rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 text-center"><p class="text-[11px] text-slate-400">${l}</p><p class="num text-lg font-bold ${c||''}">${v}</p></a>`;
+    body=`<div class="grid grid-cols-3 gap-2.5">${kp('⭐ ติดตาม',wl.size,'text-amber-400')}${kp('🎯 ถึงเป้า',hits,hits?'text-amber-300':'')}${kp('💼 พอร์ตจำลอง',pn)}</div>`+
+     (top.length?`<div class="space-y-1.5"><p class="text-xs text-slate-400">ที่ติดตามและราคาบนกระดานต่ำกว่าหุ้นแม่มากที่สุด 3 ตัว (ข้อมูลเปรียบเทียบ ไม่ใช่คำแนะนำ)</p>${top.map(i=>`<a href="#analyze/watch" class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-sm"><b>${esc(i.drSymbol)}</b><span class="num ${i.diffPct<0?'text-emerald-400':'text-rose-400'}">${i.diffPct>0?'+':''}${Number(i.diffPct).toFixed(2)}%</span></a>`).join('')}</div>`:`<p class="text-xs text-slate-400">${wl.size?'ยังไม่มีราคา SET ของรายการที่ติดตาม':'ยังไม่มีตัวติดดาว ไปกดดาว ☆ ที่หน้ากระดานเพื่อเริ่มติดตาม'}</p>`)+
+     `<div class="flex flex-wrap gap-2 text-xs"><a href="#analyze/watch" class="chip">⭐ DR ที่ติดตาม</a><a href="#analyze/portfolio" class="chip">💼 พอร์ตจำลอง</a><a href="#analyze/deep" class="chip">🔬 วิเคราะห์เชิงลึก</a></div>`;
+  }
+  h.className='space-y-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4';
+  h.innerHTML=head+body;
+}
+
+// ================= V10.0: แบบทดสอบความรู้ (คำถามอยู่ใน content/quiz.txt) =================
+// รูปแบบบรรทัด: หมวด | คำถาม | ตัวเลือก1 ; ตัวเลือก2 ; ... | เลขข้อที่ถูก (เริ่มที่ 1) | คำอธิบาย | #ลิงก์ในเว็บ | ชื่อลิงก์
+const QZ_KEY='nexdr_quiz_v1';
+let QZ=null,qz={m:'intro',i:0,a:[],sel:-1};
+const qzLast=()=>{try{const x=JSON.parse(localStorage.getItem(QZ_KEY)||'null');return x&&Number.isInteger(x.s)&&Number.isInteger(x.n)&&x.n>0&&x.s>=0&&x.s<=x.n?x:null}catch(e){return null}};
+const qzSave=o=>{try{localStorage.setItem(QZ_KEY,JSON.stringify(o))}catch(e){}};
+async function loadQuiz(){
+  if(QZ)return QZ;
+  const L=parseLines(await getTxt('quiz.txt')).map(l=>{const a=l.split('|').map(x=>x.trim());return {cat:a[0]||'',q:a[1]||'',o:(a[2]||'').split(';').map(x=>x.trim()).filter(Boolean),c:(parseInt(a[3],10)||0)-1,e:a[4]||'',l:/^#[a-z0-9\/-]+$/.test(a[5]||'')?a[5]:'',ln:a[6]||''}}).filter(x=>x.q&&x.o.length>=2&&x.c>=0&&x.c<x.o.length);
+  if(!L.length)throw new Error('ไฟล์แบบทดสอบว่างหรือรูปแบบไม่ถูกต้อง');
+  QZ=L;return QZ;
+}
+async function qzInit(my){
+  const el=$('g-doc');el.innerHTML='<p class="text-slate-400">กำลังโหลดแบบทดสอบ...</p>';
+  try{await loadQuiz();if(my!==gTok)return;qz={m:'intro',i:0,a:[],sel:-1};qzRender()}
+  catch(e){if(my===gTok)el.innerHTML=`<p class="text-amber-300">โหลดแบบทดสอบไม่สำเร็จ (${esc((e&&e.message)||e)}) ลองรีเฟรชหน้านี้อีกครั้ง</p>`}
+}
+function qzRender(){
+  const el=$('g-doc'),n=QZ.length;
+  if(qz.m==='intro'){
+    const L=qzLast();
+    el.innerHTML=`<h4 class="text-base font-bold text-white">ทดสอบความเข้าใจพื้นฐานของคุณ</h4><p>${n} ข้อ ใช้เวลาราว 3 นาที ไม่มีการตัดสินว่าใครเก่งหรือไม่เก่ง ตอบแต่ละข้อแล้วจะเห็นเฉลยและคำอธิบายทันที ตอนจบมีคำแนะนำว่าควรอ่านเรื่องไหนต่อ ผลเก็บในเครื่องนี้เท่านั้น</p>${L?`<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-xs text-slate-300">ครั้งล่าสุด (${esc(fmtT(L.t))}): <b>${L.s}/${L.n}</b></div>`:''}<button onclick="qzStart()" class="rounded-xl bg-emerald-500 px-5 py-2.5 font-bold text-slate-950">${L?'ทำอีกครั้ง':'เริ่มทำแบบทดสอบ'}</button><div class="rounded-xl border border-amber-500/30 bg-amber-950/10 p-3 text-xs text-amber-200">เป็นแบบทดสอบความรู้ทั่วไปเพื่อการเรียนรู้ ไม่ใช่การประเมินความเสี่ยงของคุณและไม่ใช่คำแนะนำลงทุน</div>`;
+    return;
+  }
+  if(qz.m==='q'){
+    const Q=QZ[qz.i],done=qz.sel>=0,ok=qz.sel===Q.c;
+    el.innerHTML=`<div class="flex items-center justify-between text-xs text-slate-400"><span>ข้อ ${qz.i+1} จาก ${n}</span><span class="rounded-full bg-slate-800 px-2 py-0.5">${esc(Q.cat)}</span></div><div class="flex gap-0.5">${QZ.map((_,k)=>`<i class="h-1 flex-1 rounded ${k<qz.i?'bg-emerald-400':k===qz.i?'bg-sky-400':'bg-slate-700'}"></i>`).join('')}</div><h4 class="text-base font-bold text-white">${esc(Q.q)}</h4>
+    <div class="space-y-2">${Q.o.map((o,k)=>{let c='border-slate-700 bg-slate-950';if(done){if(k===Q.c)c='border-emerald-400 bg-emerald-500/15';else if(k===qz.sel)c='border-rose-400 bg-rose-500/15'}return `<button ${done?'disabled':''} onclick="qzPick(${k})" class="block w-full rounded-xl border ${c} px-4 py-3 text-left text-sm ${done?'':'transition hover:border-emerald-500/60 active:scale-[.99]'}">${esc(o)}${done&&k===Q.c?' ✅':done&&k===qz.sel?' ❌':''}</button>`}).join('')}</div>
+    ${done?`<div class="rounded-xl border ${ok?'border-emerald-500/40 bg-emerald-950/20':'border-amber-500/40 bg-amber-950/20'} p-3 text-[13px]"><b>${ok?'ถูกต้อง':'ยังไม่ใช่ข้อนี้'}</b><p class="mt-1">${esc(Q.e)}</p>${Q.l?`<a href="${Q.l}" class="mt-1 inline-block text-xs text-emerald-400 underline">${esc(Q.ln||'อ่านเพิ่มเติม')}</a>`:''}</div><button onclick="qzNext()" class="rounded-xl bg-emerald-500 px-5 py-2.5 font-bold text-slate-950">${qz.i<n-1?'ข้อถัดไป':'ดูผล'}</button>`:''}`;
+    return;
+  }
+  const wrong=QZ.map((x,k)=>qz.a[k]===x.c?-1:k).filter(k=>k>=0),s=n-wrong.length;
+  const msg=s>=Math.ceil(n*0.8)?'พื้นฐานแน่นพอสมควรแล้ว ลองไปใช้เครื่องมือและดูกระดานได้เลย':s>=Math.ceil(n*0.5)?'เข้าใจพื้นฐานแล้ว ทบทวนข้อที่พลาดให้แน่นขึ้นอีกนิด':'ไม่เป็นไร นี่คือจุดเริ่มต้น อ่านเรื่องที่แนะนำด้านล่างแล้วลองทำอีกครั้ง';
+  const recs=[...new Map(wrong.filter(k=>QZ[k].l).map(k=>[QZ[k].l,QZ[k].ln||'อ่านเพิ่มเติม'])).entries()];
+  el.innerHTML=`<div class="text-center"><p class="text-xs text-slate-400">คะแนนของคุณ</p><p class="num text-5xl font-extrabold text-emerald-400">${s}<span class="text-2xl text-slate-500">/${n}</span></p><p class="mt-2">${esc(msg)}</p></div>
+  ${wrong.length?`<div class="space-y-2"><b class="text-white">ข้อที่ควรทบทวน</b>${wrong.map(k=>`<div class="rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-[13px]"><p class="font-medium text-white">${esc(QZ[k].q)}</p><p class="mt-1 text-emerald-300">คำตอบ: ${esc(QZ[k].o[QZ[k].c])}</p><p class="mt-1 text-slate-400">${esc(QZ[k].e)}</p></div>`).join('')}</div>`:'<p class="text-center text-emerald-300">ตอบถูกทุกข้อ 🎉</p>'}
+  ${recs.length?`<div class="rounded-xl border border-emerald-500/30 bg-emerald-950/10 p-3"><b class="text-sm text-emerald-300">อ่านต่อเรื่องที่เกี่ยวข้อง</b><div class="mt-2 flex flex-wrap gap-2">${recs.map(r=>`<a href="${r[0]}" class="chip">${esc(r[1])}</a>`).join('')}</div></div>`:''}
+  <div class="flex flex-wrap gap-2"><button onclick="qzStart()" class="rounded-xl bg-emerald-500 px-5 py-2.5 font-bold text-slate-950">ทำอีกครั้ง</button><a href="#home" class="rounded-xl border border-slate-700 px-5 py-2.5 text-slate-200">ไปหน้าแรก</a><a href="#board" class="rounded-xl border border-slate-700 px-5 py-2.5 text-slate-200">ดูกระดาน DR</a></div>`;
+}
+function qzStart(){qz={m:'q',i:0,a:[],sel:-1};qzRender();window.scrollTo(0,0)}
+function qzPick(k){if(qz.sel>=0)return;qz.sel=k;qz.a[qz.i]=k;qzRender()}
+function qzNext(){
+  if(qz.i<QZ.length-1){qz.i++;qz.sel=-1}
+  else{qz.m='r';qzSave({t:Date.now(),s:QZ.filter((x,k)=>qz.a[k]===x.c).length,n:QZ.length});renderHero()}
+  qzRender();window.scrollTo(0,0);
+}
+
+// ================= V10.0: คู่มือ (สารบัญ เลื่อนไปหัวข้อ) =================
+function gScroll(i){const e=$('gs-'+i);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+const gtbl=(h,r)=>`<div class="overflow-x-auto rounded-lg border border-slate-800"><table class="w-full text-left text-[13px]"><thead class="bg-slate-950 text-slate-400"><tr>${h.map(x=>`<th class="px-2.5 py-2 font-semibold">${x}</th>`).join('')}</tr></thead><tbody>${r.map(c=>`<tr class="border-t border-slate-800/70 align-top">${c.map(x=>`<td class="px-2.5 py-2">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const DEEP_ERR={bad_symbol:'ชื่อ DR ไม่ถูกต้อง',unknown_dr:'ไม่พบ DR นี้ในรายการของเว็บ',quota_limited:'งบดึงข้อมูลสดของทั้งเว็บช่วงนี้ใกล้เต็ม ลองใหม่ภายหลัง',not_enough_data:'ข้อมูลย้อนหลังของหุ้นแม่ยังไม่พอสำหรับวิเคราะห์'};
+
+
 window.addEventListener('DOMContentLoaded',()=>{
-  initSkeletons(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); if(!localStorage.getItem(WEL_KEY))$('welcome').classList.remove('hidden');
+  initSkeletons(); renderQuota(); liveSet('idle'); renderHero(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); if(!localStorage.getItem(WEL_KEY)&&!profId())$('welcome').classList.remove('hidden'); if(!prof)setTimeout(obOpen,1300);
   try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c&&c.items&&c.items.length)applyPayload(c,true)}catch(e){} // โชว์ข้อมูลเก่าทันทีระหว่างรอของใหม่
   loadData(false);
 });
