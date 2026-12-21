@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V10.0 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V10.2 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +73,7 @@
 <main class="mx-auto max-w-6xl px-4 py-5">
   <div id="toast" class="fixed left-1/2 top-16 z-50 hidden w-[92vw] max-w-md -translate-x-1/2 text-center leading-relaxed rounded-xl border border-emerald-500/40 bg-emerald-950 px-4 py-2 text-sm text-emerald-200 shadow-xl"></div>
   <div id="verWarn" class="mb-3 hidden rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200"></div>
+  <div id="holBar" class="mb-3 hidden rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs leading-relaxed text-amber-200"></div>
   <div id="loading" class="py-20 text-center text-slate-400"><div class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent"></div>กำลังโหลดกระดาน...</div>
   <div id="error" class="hidden rounded-2xl border border-rose-500/30 bg-rose-950/20 p-6 text-center"><p class="font-semibold text-rose-400">เชื่อมต่อข้อมูลไม่ได้ในตอนนี้</p><p id="errMsg" class="mt-1 text-xs text-slate-400"></p><button onclick="loadData(false)" class="mt-3 rounded-lg bg-rose-500/20 px-4 py-2 text-sm text-rose-300">ลองใหม่</button></div>
 
@@ -216,7 +217,7 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.0 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.2 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
@@ -265,6 +266,7 @@
         <div><p class="text-[11px] text-slate-400">ราคา SET</p><p id="mSet" class="font-bold num"></p></div>
       </div>
       <div id="mFresh" class="rounded-xl border border-slate-800 p-3 text-xs"></div>
+      <div id="mLive" class="space-y-2 rounded-xl border border-sky-500/25 bg-sky-950/10 p-3 text-xs"></div>
       <button onclick="goDeep()" class="w-full rounded-xl border border-sky-500/40 bg-sky-500/10 py-2.5 font-bold text-sky-200">🔬 วิเคราะห์เชิงลึก (กราฟหุ้นแม่ EMA / MACD / RSI)</button>
       <details class="rounded-xl border border-slate-800"><summary class="cursor-pointer px-3 py-2.5 font-bold">🧮 เครื่องคิดเลข: ซื้อได้กี่หน่วย?</summary>
       <div class="space-y-3 p-3">
@@ -330,7 +332,7 @@ function card(i){
     <div class="mt-2.5 flex flex-wrap items-center justify-between gap-1 text-xs text-slate-400">
       <span>แม่ ${pp>0?pp.toFixed(2):'-'} ${esc(i.currency)} ${pp>0?`<span class="${chg>=0?'text-emerald-400':'text-rose-400'}">(${chg>=0?'+':''}${chg.toFixed(2)}%)</span>`:''}</span>
       <span>ส่วนต่าง ${d==null?'-':`<b class="num ${d<0?'text-emerald-400':d>0?'text-rose-400':''}">${d>0?'+':''}${d.toFixed(2)}%</b>`}</span></div>
-    ${chips(i)}${tline(i)}${(m.bucket||m.targetPrice||m.note)?`<div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">${m.bucket?`<span class="rounded bg-slate-800 px-1.5 py-0.5">${BUCKETS[m.bucket][0]} ${BUCKETS[m.bucket][1]}</span>`:''}${m.targetPrice?`<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">🎯 ≤ ${fmt(m.targetPrice,i.tickSize)}</span>`:''}${m.note?`<span class="truncate rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">📝 ${esc(m.note)}</span>`:''}</div>`:''}
+    ${chips(i)}${tline(i)}${extLine(i,false)}${(m.bucket||m.targetPrice||m.note)?`<div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">${m.bucket?`<span class="rounded bg-slate-800 px-1.5 py-0.5">${BUCKETS[m.bucket][0]} ${BUCKETS[m.bucket][1]}</span>`:''}${m.targetPrice?`<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300">🎯 ≤ ${fmt(m.targetPrice,i.tickSize)}</span>`:''}${m.note?`<span class="truncate rounded bg-slate-800 px-1.5 py-0.5 text-slate-300">📝 ${esc(m.note)}</span>`:''}</div>`:''}
   </div>`;
 }
 
@@ -377,7 +379,7 @@ function toggleStar(e,s){
   if(e)e.stopPropagation(); wl.has(s)?wl.delete(s):wl.add(s);
   localStorage.setItem(WL_KEY,JSON.stringify([...wl])); refreshAll();
 }
-function refreshAll(){kpis();renderBoard();renderAnalyze();renderHome();renderHub();renderPf();renderFx();backupReminder()}
+function refreshAll(){kpis();renderBoard();renderAnalyze();renderHome();renderHub();renderPf();renderFx();renderHolBar();backupReminder()}
 let liveTick=null,liveBusy=false;
 const liveBtns=()=>document.querySelectorAll('[data-live]');
 function liveSet(mode,left){
@@ -399,20 +401,20 @@ function liveRefresh(){
 
 // ---------- โหลดข้อมูล ----------
 function applyPayload(res,fromLocal){
-  hideSplash(); items=res.items||[]; cfgMain=res.cfg||cfgMain; if(!fromLocal){const bad=res.v!==NEED_BACKEND,vw=$('verWarn');vw.classList.toggle('hidden',!bad);if(bad)vw.textContent='⚠️ ฝั่งหลังบ้านยังเป็นเวอร์ชันเก่า'+(res.v?' ('+res.v+')':'')+' ป้ายสถานะและเวลาของราคาอาจยังไม่แสดง เจ้าของโปรเจกต์ควร deploy Code.gs ล่าสุด'} $('loading').classList.add('hidden'); $('error').classList.add('hidden');
+  hideSplash(); items=res.items||[]; cfgMain=res.cfg||cfgMain; if(res.hol&&Array.isArray(res.hol.SET)&&Array.isArray(res.hol.US))holData=res.hol; if(!fromLocal){const bad=res.v!==NEED_BACKEND,vw=$('verWarn');vw.classList.toggle('hidden',!bad);if(bad)vw.textContent='⚠️ ฝั่งหลังบ้านยังเป็นเวอร์ชันเก่า'+(res.v?' ('+res.v+')':'')+' ป้ายสถานะและเวลาของราคาอาจยังไม่แสดง เจ้าของโปรเจกต์ควร deploy Code.gs ล่าสุด'} $('loading').classList.add('hidden'); $('error').classList.add('hidden');
   const live=res.syncMode==='STARRED_LIVE';
   if(!fromLocal)renderQuota(res.quota); fullMs=res.fullSyncMs||0; const fresh=fullMs&&Date.now()-fullMs<43200000;
   $('status').innerHTML=`<span class="inline-block h-2 w-2 rounded-full ${fresh?'bg-emerald-400':'bg-amber-400'}"></span> ${fullMs?'ราคากระดาน: '+fmtT(fullMs):'ข้อมูลล่าสุด '+esc(res.updatedAt||'')}`;
-  $('boardNote').textContent=fullMs?`🕒 ราคาในกระดานดึงเมื่อ ${fmtT(fullMs)} (อัปเดตอัตโนมัติวันละ 2 รอบ) • การ์ดที่มี ⚡ คืออัปเดตสดใหม่กว่านั้น • ดูเวลาที่ท้ายแต่ละการ์ด`:'🕒 เวลาของแต่ละรายการจะแสดงหลังรอบอัปเดตอัตโนมัติถัดไป';
+  $('boardNote').textContent=fullMs?`🕒 ราคาในกระดานดึงเมื่อ ${fmtT(fullMs)} (อัปเดตอัตโนมัติวันละ 3 รอบ) • การ์ดที่มี ⚡ คืออัปเดตสดใหม่กว่านั้น • ดูเวลาที่ท้ายแต่ละการ์ด`:'🕒 เวลาของแต่ละรายการจะแสดงหลังรอบอัปเดตอัตโนมัติถัดไป';
   $('aTime').textContent=live?`⚡ อัปเดตสดล่าสุดเวลา ${res.updatedAt} น.`:`📦 แสดงราคาจากรอบอัปเดตอัตโนมัติ (${res.updatedAt||'-'} น.) — กดปุ่มเพื่อดึงราคาสด`;
   fillFilters(); refreshAll(); route();
-  if(!fromLocal)try{localStorage.setItem(CACHE_KEY,JSON.stringify(res))}catch(e){}
+  if(!fromLocal&&res.syncMode!=='INIT_SKELETON')try{localStorage.setItem(CACHE_KEY,JSON.stringify(res))}catch(e){}
 }
 function loadData(live){
   const stars=[...new Set([...wl,...Object.keys(pf.h)])]; const url=live?`${GAS_API_URL}?refresh=1${stars.length?'&stars='+encodeURIComponent(stars.join(',')):''}`:GAS_API_URL;
   fetch(url,{credentials:'omit'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
   .then(res=>{if(res.error)throw new Error('เซิร์ฟเวอร์ขัดข้องชั่วคราว');applyPayload(res,false);
-    if(live){const real=typeof res.cost==='number',isLive=res.syncMode==='STARRED_LIVE',cost=isLive?(real?res.cost:new Set([...wl,...Object.keys(pf.h)]).size*2):0;enSpend(cost);const spent=cost>0?` • ใช้ ⚡${nf(cost)}${real?'':' (ประมาณ)'}`:' • ไม่เสียพลังงาน (ใช้ราคาที่เพิ่งมีคนดึงไว้)';const m=res.quotaLimited?['⚠️ โควตาดึงสดช่วงนี้ใกล้เต็ม (จำกัดทั้งรายชั่วโมงและรายวัน) แสดงราคาล่าสุดที่มีแทน'+(cost>0?` • ใช้ ⚡${nf(cost)}`:''),'text-amber-300']:isLive?[`✅ อัปเดตสดแล้ว ${res.syncedStarCount} ตัว • ${res.updatedAt} น.${spent} • เหลือ ⚡${nf(enLeft())}`,'text-emerald-300']:['ยังไม่มีตัวติดดาวหรือรายการในพอร์ต ใช้ข้อมูลล่าสุดแทน','text-slate-400'];liveInfo(m[0],m[1]);toast(m[0])}})
+    if(live){if(res.syncMode==='LOCK_BUSY_CACHED')lastLive=0;const real=typeof res.cost==='number',isLive=res.syncMode==='STARRED_LIVE',cost=isLive?(real?res.cost:new Set([...wl,...Object.keys(pf.h)]).size*2):0;enSpend(cost);const xs=res.xTried>0?` • ราคานอกเวลา ${res.xGot}/${res.xTried} ตัวของหุ้นแม่สหรัฐฯ`:'';const spent=cost>0?` • ใช้ ⚡${nf(cost)}${real?'':' (ประมาณ)'}`:' • ไม่เสียพลังงาน (ใช้ราคาที่เพิ่งมีคนดึงไว้)';const m=res.quotaLimited?['⚠️ โควตาดึงสดช่วงนี้ใกล้เต็ม (จำกัดทั้งรายชั่วโมงและรายวัน) แสดงราคาล่าสุดที่มีแทน'+(cost>0?` • ใช้ ⚡${nf(cost)}`:''),'text-amber-300']:isLive?[`✅ อัปเดตสดแล้ว ${res.syncedStarCount} ตัว${xs} • ${res.updatedAt} น.${spent} • เหลือ ⚡${nf(enLeft())}`,'text-emerald-300']:res.syncMode==='LOCK_BUSY_CACHED'?['⏳ กำลังอัปเดตกระดานทั้งตลาดอยู่ ใช้ข้อมูลล่าสุดแทน ลองใหม่ในอีกสักครู่ (ไม่เสียพลังงาน)','text-amber-300']:['ยังไม่มีตัวติดดาวหรือรายการในพอร์ต ใช้ข้อมูลล่าสุดแทน','text-slate-400'];liveInfo(m[0],m[1]);toast(m[0])}})
   .catch(err=>{hideSplash();$('loading').classList.add('hidden');if(live){lastLive=0;liveInfo('❌ เชื่อมต่อไม่สำเร็จ ลองใหม่อีกครั้ง','text-rose-300')}if(!items.length){$('error').classList.remove('hidden');$('errMsg').textContent=err.message}else toast('เชื่อมต่อไม่สำเร็จ แสดงข้อมูลล่าสุดที่มี')})
   .finally(()=>{if(live){liveBusy=false;liveCooldown()}});
 }
@@ -423,7 +425,7 @@ function openModal(s){
   $('mTitle').textContent=s; $('mSub').textContent=`${cur.parentTicker} • ${cur.market} • Ratio ${cur.ratioText} • Tick ${t.toFixed(2)} ฿`;
   $('mBuy').textContent=cur.buyTarget>0?'≤ '+fmt(cur.buyTarget,t):'-'; $('mFair').textContent=fmt(cur.fairPrice,t); $('mSet').textContent=st>0?fmt(st,t):'รอราคา';
   $('mBid').value=st||cur.buyTarget||cur.fairPrice||''; $('mBid').step=t; $('mHH').checked=happyNow();
-  $('mFresh').innerHTML=fresh1(cur); $('mTarget').value=m.targetPrice||''; $('mNote').value=m.note||''; pickBucket(m.bucket||''); calc();
+  $('mFresh').innerHTML=fresh1(cur); renderModalLive(); $('mTarget').value=m.targetPrice||''; $('mNote').value=m.note||''; pickBucket(m.bucket||''); calc();
   $('modal').classList.remove('hidden'); $('modal').classList.add('flex'); document.body.style.overflow='hidden';
 }
 function closeModal(){$('modal').classList.add('hidden');$('modal').classList.remove('flex');document.body.style.overflow=''}
@@ -447,11 +449,12 @@ function bkk(){const p={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Bangko
 function happyNow(){const t=bkk();return t.wd==='Wed'&&t.m>=900&&t.m<960}
 function marketNow(){
   // เวลาซื้อขาย DR บน SET (มีผลตั้งแต่ 16 พ.ย. 2569): กลางวัน 08:00-16:30 (DR ทุกตัว) / กลางคืน 19:00-02:45 (เฉพาะ DR อ้างอิงยุโรป-สหรัฐฯ)
-  // ยังไม่รวมวันหยุดทำการของตลาด
+  // คิดวันหยุดทำการของ SET จากชีต Holidays (ถ้ามี) ส่วนวันหยุดของตลาดต่างประเทศยังไม่รวม
   const t=bkk(),d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[t.wd],m=t.m,wk=x=>x>=1&&x<=5;
-  const day=wk(d)&&m>=480&&m<=990;
-  const night=(wk(d)&&m>=1140)||(wk((d+6)%7)&&m<=165); // หลังเที่ยงคืนนับเป็นรอบกลางคืนของวันทำการก่อนหน้า
-  return `ตอนนี้กระดาน SET DR: ${day?'🟢 เปิดซื้อขาย (รอบกลางวัน)':night?'🟢 เปิดซื้อขาย (รอบกลางคืน เฉพาะ DR อ้างอิงยุโรป/สหรัฐฯ)':'⏸️ ปิดหรือพักการซื้อขาย'}${happyNow()?' • 🎉 Happy Hour ค่าคอมฯ 0% กำลังเปิดอยู่':''}`;
+  const hol0=setHolidayOn(bkkDay2()),hol1=setHolidayOn(bkkDay2(new Date(Date.now()-864e5)));
+  const day=wk(d)&&!hol0&&m>=480&&m<=990;
+  const night=(wk(d)&&!hol0&&m>=1140)||(wk((d+6)%7)&&!hol1&&m<=165); // หลังเที่ยงคืนนับเป็นรอบกลางคืนของวันทำการก่อนหน้า
+  return `ตอนนี้กระดาน SET DR: ${day?'🟢 เปิดซื้อขาย (รอบกลางวัน)':night?'🟢 เปิดซื้อขาย (รอบกลางคืน เฉพาะ DR อ้างอิงยุโรป/สหรัฐฯ)':wk(d)&&hol0?'🏖️ วันนี้ SET หยุดทำการ':'⏸️ ปิดหรือพักการซื้อขาย'}${happyNow()?' • 🎉 Happy Hour ค่าคอมฯ 0% กำลังเปิดอยู่':''}`;
 }
 
 // ---------- สำรอง/กู้คืน ----------
@@ -790,13 +793,14 @@ function loadIndices(force){
 }
 
 // ---------- ป้ายสถานะข้อมูล / ความสดของข้อมูล ----------
-const NEED_BACKEND='V9.2';
+const NEED_BACKEND='V9.4';
 let cfgMain={};
 function chips(i){
   const c=[],cf=cfgMain,f=+i.fetchedMs||0,fb=+i.fb||0;
   if(fb)c.push('↺ ใช้ค่าสำรอง');
   if(f&&+i.parentT&&!(fb&1)&&f-i.parentT>(cf.stale_parent_min||30)*60000)c.push('⏸ หุ้นแม่ปิด');
-  if(f&&+i.setT&&!(fb&2)&&f-i.setT>(cf.stale_set_hours||80)*3600000)c.push('⚠️ DR ไม่ได้ซื้อขายมาหลายวัน');
+  if(f&&+i.setT&&!(fb&2)&&f-i.setT>(cf.stale_set_hours||80)*3600000&&(!holOk()||tradingDaysBetween(+i.setT,f)>0))c.push('⚠️ DR ไม่ได้ซื้อขายมาหลายวัน'); // ช่วงวันหยุดยาวของ SET ไม่เตือนผิด
+  if(isUsItem(i)&&usHolidayNow())c.push('⏸ ตลาดแม่หยุด (สหรัฐฯ หยุดทำการ)');
   if(i.diffPct!=null&&Math.abs(i.diffPct)>(cf.check_diff_pct||15))c.push('🔍 ตรวจข้อมูล');
   return c.length?`<div class="mt-2 flex flex-wrap gap-1">${c.map(x=>`<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300">${x}</span>`).join('')}</div>`:'';
 }
@@ -901,7 +905,7 @@ function initSkeletons(){
 function refreshApp(){
   const b=$('refreshBtn');b.disabled=true;b.classList.add('animate-spin');setTimeout(()=>{b.disabled=false;b.classList.remove('animate-spin')},2500);
   try{localStorage.removeItem('nexdr_news_v1')}catch(e){}
-  loadData(false);loadMarkets(true);loadIndices(true);loadNews();toast('🔄 กำลังรีเฟรชข้อมูล');
+  loadData(false);loadMarkets(true);loadIndices(true);loadFx(true);loadNews();toast('🔄 กำลังรีเฟรชข้อมูล');
 }
 if(isStandalone())$('refreshBtn').classList.remove('hidden'); // แอปที่ติดตั้งไม่มีปุ่มรีเฟรชของเบราว์เซอร์ จึงเพิ่มปุ่มให้
 
@@ -1074,14 +1078,21 @@ let FX={},fxFee=0;
 const unitOf=r=>r>=0.5?1:r*100>=0.5?100:1000;  // สกุลค่าต่ำ (เยน วอน ด่อง) แสดงต่อ 100/1,000 หน่วยให้อ่านง่าย
 const fx2=v=>nf(v,v>=10?2:v>=1?3:4);
 const fxCodes=()=>Object.keys(FX).sort((a,b)=>FX[b].n-FX[a].n||a.localeCompare(b));
+let fxData=null;
+const fxOk=d=>d&&Array.isArray(d.items)&&d.items.length>0&&d.items.every(x=>x&&typeof x.c==='string'&&+x.rate>0);
+function loadFx(force){
+  try{const c=JSON.parse(localStorage.getItem('nexdr_fx_v1')||'null');if(c&&!force&&fxOk(c.d)&&Date.now()-c.t<1500000){fxData=c.d;renderFx();return}}catch(e){}
+  fetch(GAS_API_URL+'?fx=1',{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!fxOk(d))throw 0;fxData=d;try{localStorage.setItem('nexdr_fx_v1',JSON.stringify({t:Date.now(),d}))}catch(e){}renderFx()}).catch(()=>{/* ดึงไม่ได้ ใช้อัตราจากข้อมูลกระดานต่อไป */});
+}
 function renderFx(){
   const g=$('fxGrid');if(!g)return;
   const m={};
   items.forEach(i=>{const c=i.currency,r=+i.fxRate;if(!c||c==='THB'||!(r>0))return;const t=+i.fxT||+i.fetchedMs||0,e=m[c]||(m[c]={rate:r,t:0,n:0});e.n++;if(t>=e.t){e.t=t;e.rate=r}});
+  if(fxData&&Array.isArray(fxData.items))fxData.items.forEach(x=>{const e=m[x.c],r=+x.rate,t=+x.t||+fxData.fetchedMs||0;if(e&&r>0&&t>=e.t){e.rate=r;e.t=t}});
   FX=m;const codes=fxCodes();
   if(!codes.length){g.innerHTML='<p class="col-span-full py-4 text-sm text-slate-400">อัตราแลกเปลี่ยนจะแสดงหลังโหลดข้อมูลกระดาน</p>';$('fxNote').textContent='';return}
   g.innerHTML=codes.map(c=>{const e=m[c],u=unitOf(e.rate);return `<button onclick="fxOpen('${esc(c)}')" class="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left transition active:scale-[.98]"><div class="flex items-center justify-between text-[10px] text-slate-400"><span>${esc(c)}</span><span>${e.n} DR</span></div><p class="mt-0.5 text-xs font-semibold">${esc(CUR[c]||c)}</p><p class="num text-base font-bold">${fx2(e.rate*u)} ฿</p><p class="text-[10px] text-slate-500">ต่อ ${u} ${esc(c)} • ${e.t?fmtT(e.t):'-'}</p></button>`}).join('');
-  $('fxNote').textContent='🕒 อัตราจากรอบอัปเดตกระดาน (เช้า/เย็น) หรือรอบดึงสดล่าสุด • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
+  $('fxNote').textContent=(fxData&&Array.isArray(fxData.items)&&fxData.items.length)?`🕒 อัตราอัปเดตทุกราว 30 นาที (ดึงเมื่อ ${fmtT(fxData.fetchedMs)}${fxData.stale?' • ดึงใหม่ไม่สำเร็จ ใช้ชุดล่าสุดที่เก็บไว้':''}) • Fair Value ของ DR ยังคำนวณจากอัตราในรอบดึงกระดาน (วันละ 3 รอบ) หรือรอบดึงสด ดูเวลาแต่ละราคาในกล่อง "ความสดของข้อมูล" • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน`:'🕒 อัตราจากรอบอัปเดตกระดานหรือรอบดึงสดล่าสุด • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
 }
 function fxOpen(c){
   if(!FX[c])return;
@@ -1280,8 +1291,85 @@ const gtbl=(h,r)=>`<div class="overflow-x-auto rounded-lg border border-slate-80
 const DEEP_ERR={bad_symbol:'ชื่อ DR ไม่ถูกต้อง',unknown_dr:'ไม่พบ DR นี้ในรายการของเว็บ',quota_limited:'งบดึงข้อมูลสดของทั้งเว็บช่วงนี้ใกล้เต็ม ลองใหม่ภายหลัง',not_enough_data:'ข้อมูลย้อนหลังของหุ้นแม่ยังไม่พอสำหรับวิเคราะห์'};
 
 
+// ================= V10.2: ปุ่มดึงสดตัวเดียว + ราคานอกเวลา/ข้ามวัน (หุ้นแม่สหรัฐฯ) + วันหยุดตลาด =================
+const ONE_COOLDOWN=20;let oneBusy=false,oneTick=null;const oneLast={},oneMsg={};
+let holData={SET:[],US:[]};
+const bkkDay2=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(d);
+const nyDay=(d=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(d);
+const isUsItem=i=>!!i&&i.currency==='USD'&&!/[.^=]/.test(String(i.parentTicker||''));
+const setHolidayOn=day=>holData.SET.includes(day);
+const usHolidayNow=()=>holData.US.includes(nyDay());
+const holOk=()=>holData.SET.length>0;
+// จำนวนวันทำการของ SET (จันทร์-ศุกร์ ที่ไม่ใช่วันหยุด) ที่อยู่ "ระหว่าง" สองเวลา ไม่นับวันของปลายทั้งสองข้าง
+function tradingDaysBetween(aMs,bMs){
+  const A=bkkDay2(new Date(aMs)),B=bkkDay2(new Date(bMs));let t=Date.parse(A+'T00:00:00Z')+864e5,n=0;const end=Date.parse(B+'T00:00:00Z');
+  while(t<end){const dd=new Date(t).toISOString().slice(0,10),wd=new Date(t).getUTCDay();if(wd>=1&&wd<=5&&!holData.SET.includes(dd))n++;t+=864e5}
+  return n;
+}
+function renderHolBar(){
+  const b=$('holBar');if(!b)return;const m=[];
+  if(setHolidayOn(bkkDay2()))m.push('🏖️ วันนี้ SET หยุดทำการ DR ซื้อขายไม่ได้ ราคาที่เห็นเป็นราคาล่าสุดก่อนวันหยุด');
+  if(usHolidayNow())m.push('⏸ ตลาดสหรัฐฯ หยุดทำการวันนี้ (ตามเวลานิวยอร์ก) Fair Value ของ DR ที่อิงหุ้นสหรัฐฯ อิงราคาปิดครั้งก่อน');
+  b.classList.toggle('hidden',!m.length);b.innerHTML=m.map(esc).join('<br>');
+}
+const XS={pre:['🌅','ก่อนเปิดตลาดสหรัฐฯ'],post:['🌇','หลังปิดตลาดสหรัฐฯ'],ovn:['🌙','ข้ามวัน (Overnight)'],reg:['🟢','ตลาดสหรัฐฯ เปิดปกติ']};
+const xFresh=i=>!!i&&isUsItem(i)&&+i.xPrice>0&&+i.xAt>0&&Date.now()-(+i.xAt)<((cfgMain.x_keep_hours||6)*3600000);
+const agoMs=ms=>{const m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<1?'เมื่อสักครู่':m<60?m+' นาทีที่แล้ว':Math.round(m/60)+' ชม.ที่แล้ว'};
+const sgn=v=>(v>0?'+':'')+Number(v).toFixed(2)+'%';
+function extLine(i,full){
+  if(!isUsItem(i))return '';
+  if(!xFresh(i))return full?'<p class="text-slate-400">ยังไม่มีราคานอกเวลาของตัวนี้ (หรือเก่าเกินกำหนด) กดปุ่มด้านบนเพื่อดึง</p>':'';
+  const S=XS[i.xSess]||['🌙','นอกเวลา'],stale=Date.now()-(+i.xT)>(cfgMain.x_stale_min||60)*60000,d=i.xDiffPct;
+  if(i.xSess==='reg')return full?`<p class="text-slate-300">🟢 ตลาดสหรัฐฯ เปิดปกติตอนที่ดึง ราคาหุ้นแม่ด้านบนคือราคาสด (ราคาเมื่อ ${agoMs(+i.xT)})</p>`:'';
+  if(!full)return `<p class="mt-1.5 text-[11px] text-sky-300">${S[0]} ${S[1]} ${nf(+i.xPrice,2)} ${esc(i.currency)} (${agoMs(+i.xT)}) → Fair ${fmt(i.xFairPrice,i.xTick)}${d==null?'':' • ส่วนต่าง '+sgn(d)}${stale?' • ไม่มีการซื้อขายใหม่':''}</p>`;
+  const c=i.xDbg||{};
+  return `<div class="rounded-lg bg-slate-950 p-2.5"><p class="font-semibold text-sky-200">${S[0]} ${S[1]} • ราคาเมื่อ ${agoMs(+i.xT)}</p>
+  <p class="num mt-1 text-slate-200">หุ้นแม่ล่าสุด ${nf(+i.xPrice,2)} ${esc(i.currency)} • Fair (ล่าสุด) ${fmt(i.xFairPrice,i.xTick)}${d==null?'':' • ส่วนต่าง '+sgn(d)}</p>
+  <p class="num mt-0.5 text-slate-400">เทียบ Fair (ราคาปิดปกติ) ${fmt(i.fairPrice,i.tickSize)}${i.diffPct==null?'':' • ส่วนต่าง '+sgn(i.diffPct)}</p>
+  ${stale?`<p class="mt-1 text-amber-300">ไม่มีการซื้อขายใหม่มาราว ${agoMs(+i.xT).replace(' ที่แล้ว','')} ราคานี้อาจไม่ใช่ราคาล่าสุดจริง</p>`:''}
+  <p class="mt-1 text-[11px] text-slate-500">ราคานอกเวลาซื้อขายบางและแกว่งได้ อาจต่างจากราคาที่ซื้อขายได้จริง ใช้เป็นข้อมูลประกอบเท่านั้น ป้ายสถานะ 🟢/⚪/🔴 ยังอิงราคาปิดปกติ</p>
+  <details class="mt-1"><summary class="cursor-pointer text-[11px] text-sky-300">ข้อมูลดิบ (ช่วงทดสอบ)</summary><div class="mt-1 text-[11px] leading-relaxed text-slate-400">แท่งราคา 5 นาทีที่ Yahoo ส่งมา (2 วันล่าสุด): ก่อนเปิด ${c.pre||0} • ปกติ ${c.reg||0} • หลังปิด ${c.post||0} • ข้ามวัน ${c.ovn||0} (รวม ${c.n||0}) • แท่งล่าสุดเวลา ${fmtT(+i.xT)}<br>ถ้าลองกดช่วง 09:00–16:00 น. (เวลาไทย) แล้วเลข "ข้ามวัน" เป็น 0 และแท่งล่าสุดหยุดอยู่ราวเช้า 08:00 น. แปลว่า Yahoo ไม่ได้ส่งช่วงข้ามวันมาให้</div></details></div>`;
+}
+function renderModalLive(){
+  const el=$('mLive');if(!el||!cur)return;const s=cur.drSymbol,us=isUsItem(cur);
+  el.innerHTML=`<div class="flex items-center justify-between gap-2"><b class="text-sm text-sky-200">⚡ ดึงราคาสดตัวนี้</b><span class="text-[11px] text-slate-400">ราว ${us?4:3} พลังงาน • ไม่ต้องติดดาว</span></div>
+  <button id="mLiveBtn" onclick="liveOne()" class="w-full rounded-xl bg-sky-500 py-2 text-sm font-bold text-slate-950 disabled:opacity-50"></button>
+  ${oneMsg[s]?`<p class="${oneMsg[s][1]}">${esc(oneMsg[s][0])}</p>`:''}${us?'':'<p class="text-slate-500">หุ้นแม่ไม่ใช่ตลาดสหรัฐฯ จึงไม่มีราคาก่อนเปิด/หลังปิด/ข้ามวัน</p>'}${extLine(cur,true)}`;
+  oneBtn();
+}
+function oneBtn(){
+  const b=$('mLiveBtn');if(!b||!cur)return;const w=Math.ceil(ONE_COOLDOWN-(Date.now()-(oneLast[cur.drSymbol]||0))/1000),empty=enLeft()<=0;
+  b.disabled=oneBusy||empty||w>0;b.textContent=oneBusy?'⏳ กำลังดึง...':empty?'⚡ พลังงานหมดวันนี้':w>0?`⏳ ดึงใหม่ได้ใน ${w} วิ`:'⚡ ดึงราคาสดตัวนี้';
+}
+function oneTickStart(){clearInterval(oneTick);oneTick=setInterval(()=>{oneBtn();if(!cur||Math.ceil(ONE_COOLDOWN-(Date.now()-(oneLast[cur.drSymbol]||0))/1000)<=0)clearInterval(oneTick)},1000)}
+function refreshModalHeader(){
+  if(!cur)return;const t=+cur.tickSize||.01,st=+cur.setPrice||0;
+  $('mSub').textContent=`${cur.parentTicker} • ${cur.market} • Ratio ${cur.ratioText} • Tick ${t.toFixed(2)} ฿`;
+  $('mBuy').textContent=cur.buyTarget>0?'≤ '+fmt(cur.buyTarget,t):'-';$('mFair').textContent=fmt(cur.fairPrice,t);$('mSet').textContent=st>0?fmt(st,t):'รอราคา';
+  $('mFresh').innerHTML=fresh1(cur);calc();
+}
+function liveOne(){
+  if(!cur||oneBusy)return;const s=cur.drSymbol;
+  if(Math.ceil(ONE_COOLDOWN-(Date.now()-(oneLast[s]||0))/1000)>0)return;
+  if(enLeft()<=0){oneMsg[s]=['⚡ พลังงานวันนี้หมดแล้ว รีเซ็ตเที่ยงคืนเวลาไทย','text-amber-300'];renderModalLive();return}
+  oneBusy=true;oneLast[s]=Date.now();oneMsg[s]=['กำลังดึงราคาสดจากหลังบ้าน อาจใช้เวลาสักครู่...','text-slate-400'];renderModalLive();
+  fetch(`${GAS_API_URL}?one=${encodeURIComponent(s)}`,{credentials:'omit'}).then(r=>r.json()).then(d=>{
+    if(!d||d.error||!d.item)throw new Error(d&&d.error==='unknown_dr'?'ไม่พบ DR นี้ในรายการของเว็บ':d&&d.error?'รหัสข้อผิดพลาด '+d.error:'หลังบ้านอาจเป็นเวอร์ชันเก่า (ต้อง V9.4)');
+    if(d.quota)renderQuota(d.quota);
+    if(d.syncMode==='LOCK_BUSY_CACHED'){oneLast[s]=0;oneMsg[s]=['⏳ กำลังอัปเดตกระดานทั้งตลาดอยู่ ใช้ข้อมูลล่าสุดแทน ลองใหม่ในอีกสักครู่ (ไม่เสียพลังงาน)','text-amber-300'];return}
+    const k=items.findIndex(x=>x.drSymbol===s);if(k>=0)items[k]=d.item;else items.push(d.item);
+    const same=cur&&cur.drSymbol===s;if(same)cur=d.item;
+    const real=typeof d.cost==='number',cost=real?d.cost:(isUsItem(d.item)?4:3);enSpend(cost);
+    const spent=cost>0?`ใช้ ⚡${nf(cost)}${real?'':' (ประมาณ)'}`:'ไม่เสียพลังงาน (ใช้ราคาที่เพิ่งมีคนดึงไว้)';
+    const xi=isUsItem(d.item)&&!(d.xGot>0)?' • ไม่ได้ราคานอกเวลา (Yahoo ไม่ตอบ)':'';
+    oneMsg[s]=[d.quotaLimited?`⚠️ โควตาดึงสดใกล้เต็ม แสดงข้อมูลล่าสุดที่มี • ${spent}`:`✅ อัปเดตแล้ว ${d.updatedAt} น. • ${spent} • เหลือ ⚡${nf(enLeft())}${xi}`,d.quotaLimited?'text-amber-300':'text-emerald-300'];
+    if(same)refreshModalHeader();refreshAll();
+  }).catch(e=>{oneLast[s]=0;oneMsg[s]=['ดึงไม่สำเร็จ ('+((e&&e.message)||e)+') ลองใหม่ภายหลัง','text-rose-300']}).finally(()=>{oneBusy=false;if(cur&&cur.drSymbol===s)renderModalLive();oneTickStart()});
+}
+
+
 window.addEventListener('DOMContentLoaded',()=>{
-  initSkeletons(); renderQuota(); liveSet('idle'); renderHero(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); if(!localStorage.getItem(WEL_KEY)&&!profId())$('welcome').classList.remove('hidden'); if(!prof)setTimeout(obOpen,1300);
+  initSkeletons(); renderQuota(); liveSet('idle'); renderHero(); renderHolBar(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); loadFx(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home'))loadFx(true)},1800000); if(!localStorage.getItem(WEL_KEY)&&!profId())$('welcome').classList.remove('hidden'); if(!prof)setTimeout(obOpen,1300);
   try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c&&c.items&&c.items.length)applyPayload(c,true)}catch(e){} // โชว์ข้อมูลเก่าทันทีระหว่างรอของใหม่
   loadData(false);
 });
