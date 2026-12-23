@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V10.2 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V10.3 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -74,6 +74,7 @@
   <div id="toast" class="fixed left-1/2 top-16 z-50 hidden w-[92vw] max-w-md -translate-x-1/2 text-center leading-relaxed rounded-xl border border-emerald-500/40 bg-emerald-950 px-4 py-2 text-sm text-emerald-200 shadow-xl"></div>
   <div id="verWarn" class="mb-3 hidden rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-200"></div>
   <div id="holBar" class="mb-3 hidden rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs leading-relaxed text-amber-200"></div>
+  <div id="fxBar" class="mb-3 hidden rounded-xl border border-amber-400/50 bg-amber-500/15 px-3 py-2 text-xs font-semibold leading-relaxed text-amber-200"></div>
   <div id="loading" class="py-20 text-center text-slate-400"><div class="mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent"></div>กำลังโหลดกระดาน...</div>
   <div id="error" class="hidden rounded-2xl border border-rose-500/30 bg-rose-950/20 p-6 text-center"><p class="font-semibold text-rose-400">เชื่อมต่อข้อมูลไม่ได้ในตอนนี้</p><p id="errMsg" class="mt-1 text-xs text-slate-400"></p><button onclick="loadData(false)" class="mt-3 rounded-lg bg-rose-500/20 px-4 py-2 text-sm text-rose-300">ลองใหม่</button></div>
 
@@ -92,8 +93,10 @@
     <div id="mkGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดตัวชี้วัด...</p></div>
     <p id="mkNote" class="text-[11px] leading-relaxed text-slate-500"></p>
     </div>
-    <div id="hs-fx" class="space-y-2 pt-1"><h3 class="font-bold">💱 อัตราแลกเปลี่ยน (เทียบบาท) <span class="text-xs font-normal text-slate-400">แตะการ์ดเพื่อคำนวณ</span></h3>
+    <div id="hs-fx" class="space-y-2 pt-1"><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-bold">💱 อัตราแลกเปลี่ยน (เทียบบาท) <span class="text-xs font-normal text-slate-400">แตะการ์ดเพื่อคำนวณ</span></h3><div id="fxModeBar" class="flex gap-1.5"></div></div>
+      <p id="fxModeNote" class="text-[11px] leading-relaxed text-slate-500"></p>
       <div id="fxGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดอัตราแลกเปลี่ยน...</p></div>
+      <div id="fxExtraWrap" class="hidden space-y-2"><p class="text-xs font-semibold text-slate-400">สกุลอื่นๆ <span class="font-normal text-slate-500">(ไม่มี DR เช่น สำหรับบัญชี FCD)</span></p><div id="fxExtra" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"></div></div>
       <p id="fxNote" class="text-[11px] leading-relaxed text-slate-500"></p></div>
     <div id="hs-idx" class="space-y-2 pt-1"><h3 class="font-bold">📈 ดัชนีตลาดหุ้นโลก</h3>
       <div id="idxGrid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"><p class="col-span-full py-4 text-sm text-slate-400">กำลังโหลดดัชนี...</p></div>
@@ -217,7 +220,7 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.2 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.3 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
@@ -232,13 +235,17 @@
   <div class="max-h-[88vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-5 sm:rounded-2xl" style="padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))">
     <div class="flex items-start justify-between gap-2"><h3 class="text-lg font-bold">💱 เครื่องคิดเลขแลกเงิน</h3><button onclick="fxClose()" class="-m-2 p-2 text-slate-400" aria-label="ปิด">✕</button></div>
     <div class="mt-3 space-y-3 text-sm">
-      <label class="block text-xs text-slate-400">สกุลเงิน<select id="fxCur" onchange="fxCalc('thb')" class="inp mt-1"></select></label>
+      <label class="block text-xs text-slate-400">สกุลเงิน<select id="fxCur" onchange="fxSel()" class="inp mt-1"></select></label>
       <div class="grid grid-cols-2 gap-3">
         <label class="text-xs text-slate-400">บาท (THB)<input id="fxThb" type="number" step="any" inputmode="decimal" oninput="fxCalc('thb')" class="inp mt-1 text-center font-bold" /></label>
         <label class="text-xs text-slate-400"><span id="fxCode">USD</span><input id="fxFor" type="number" step="any" inputmode="decimal" oninput="fxCalc('for')" class="inp mt-1 text-center font-bold text-emerald-300" /></label>
       </div>
       <label class="block text-xs text-slate-400">ส่วนต่าง/ค่าธรรมเนียมการแลก (%) ใส่เองได้ ถ้ารู้จากธนาคารหรือโบรกเกอร์ของคุณ<input id="fxFee" type="number" step="any" min="0" inputmode="decimal" oninput="fxCalc('thb')" class="inp mt-1" /></label>
       <div id="fxRes" class="rounded-lg bg-slate-950 p-3 text-xs text-slate-300"></div>
+      <div id="fxStats" class="space-y-2 rounded-xl border border-slate-800 bg-slate-950/40 p-3 text-xs"></div>
+      <div class="space-y-2 rounded-xl border border-slate-800 p-3 text-xs"><label class="block text-slate-400"><span id="fxShopLbl">เรตที่ร้าน/ธนาคารให้ ใส่เองถ้ามี</span><input id="fxShop" type="number" step="any" min="0" inputmode="decimal" oninput="renderFxShop()" class="inp mt-1" placeholder="เช่น 34.50" /></label><div id="fxShopRes" class="text-slate-300"></div></div>
+      <div id="fxTgtBox" class="space-y-2 rounded-xl border border-amber-500/25 bg-amber-950/10 p-3 text-xs"></div>
+      <div class="rounded-xl border border-slate-800 bg-slate-950/50 p-3 text-[11px] leading-relaxed text-slate-400"><b class="text-slate-200">ส่วนต่างและค่าธรรมเนียมการแลก</b><br>ธนาคารและร้านแลกเงินมักให้เรต "ซื้อ" กับเรต "ขาย" ต่างกัน และบางแห่งคิดค่าธรรมเนียมเพิ่ม ส่วนต่างนี้คือต้นทุนจริงของการแลกทุกครั้ง และมักใหญ่กว่าความต่างของค่าเงินในช่วงไม่กี่วัน เรตในหน้านี้เป็นเรตกลาง ใช้ดูตำแหน่งเทียบกับอดีตเท่านั้น ควรตรวจเรตจริงและค่าธรรมเนียมที่สถานที่ที่จะแลกก่อนทุกครั้ง</div>
       <p class="text-[11px] leading-relaxed text-slate-500">เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ผ่านรอบอัปเดตของ NexDR ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง ผลเป็นค่าประมาณเพื่อการเรียนรู้</p>
     </div>
   </div>
@@ -459,13 +466,13 @@ function marketNow(){
 
 // ---------- สำรอง/กู้คืน ----------
 function exportData(){
-  const b=new Blob([JSON.stringify({app:'NexDR',exportedAt:new Date().toISOString(),watchlist:[...wl],userMeta:meta,portfolio:pf,deepHist:dpHistList(),profile:(prof&&prof.p?{p:prof.p,t:prof.t}:null),quiz:qzLast()},null,2)],{type:'application/json'});
+  const b=new Blob([JSON.stringify({app:'NexDR',exportedAt:new Date().toISOString(),watchlist:[...wl],userMeta:meta,portfolio:pf,deepHist:dpHistList(),profile:(prof&&prof.p?{p:prof.p,t:prof.t}:null),quiz:qzLast(),fx:{mode:fxMode,targets:fxTgt}},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`NexDR_Backup_${new Date().toISOString().slice(0,10)}.json`;a.click();localStorage.setItem(BK_KEY,String(Date.now()));backupReminder();toast('⬇️ ดาวน์โหลดไฟล์สำรองแล้ว');
 }
 function importData(e){
   const f=e.target.files[0];if(!f)return;const r=new FileReader();
   r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(Array.isArray(p.watchlist)){wl=new Set(p.watchlist);localStorage.setItem(WL_KEY,JSON.stringify(p.watchlist))}
-    if(p.userMeta&&typeof p.userMeta==='object'){meta=p.userMeta;localStorage.setItem(META_KEY,JSON.stringify(meta))}if(p.portfolio){pf=pfClean(p.portfolio);pfSave()}if(Array.isArray(p.deepHist))dpHistImport(p.deepHist);if(p.profile&&PROF[p.profile.p])profSave({p:p.profile.p,t:+p.profile.t||Date.now()});if(p.quiz&&Number.isInteger(p.quiz.s)&&Number.isInteger(p.quiz.n)&&p.quiz.n>0&&p.quiz.s>=0&&p.quiz.s<=p.quiz.n)qzSave({t:+p.quiz.t||Date.now(),s:p.quiz.s,n:p.quiz.n});refreshAll();toast('✅ กู้คืนข้อมูลเรียบร้อย')}catch(x){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจาก NexDR')}};
+    if(p.userMeta&&typeof p.userMeta==='object'){meta=p.userMeta;localStorage.setItem(META_KEY,JSON.stringify(meta))}if(p.portfolio){pf=pfClean(p.portfolio);pfSave()}if(Array.isArray(p.deepHist))dpHistImport(p.deepHist);if(p.profile&&PROF[p.profile.p])profSave({p:p.profile.p,t:+p.profile.t||Date.now()});if(p.quiz&&Number.isInteger(p.quiz.s)&&Number.isInteger(p.quiz.n)&&p.quiz.n>0&&p.quiz.s>=0&&p.quiz.s<=p.quiz.n)qzSave({t:+p.quiz.t||Date.now(),s:p.quiz.s,n:p.quiz.n});if(p.fx&&typeof p.fx==='object'){if(p.fx.mode==='sell'||p.fx.mode==='buy'){fxMode=p.fx.mode;try{localStorage.setItem(FXMODE_KEY,fxMode)}catch(e){}}fxTgt=fxTgtClean(p.fx.targets);fxTgtSave()}refreshAll();toast('✅ กู้คืนข้อมูลเรียบร้อย')}catch(x){alert('ไฟล์ไม่ถูกต้อง กรุณาเลือกไฟล์ .json ที่ส่งออกจาก NexDR')}};
   r.readAsText(f);
 }
 function closeWelcome(){localStorage.setItem(WEL_KEY,'1');$('welcome').classList.add('hidden')}
@@ -793,7 +800,7 @@ function loadIndices(force){
 }
 
 // ---------- ป้ายสถานะข้อมูล / ความสดของข้อมูล ----------
-const NEED_BACKEND='V9.4';
+const NEED_BACKEND='V9.5';
 let cfgMain={};
 function chips(i){
   const c=[],cf=cfgMain,f=+i.fetchedMs||0,fb=+i.fb||0;
@@ -905,7 +912,7 @@ function initSkeletons(){
 function refreshApp(){
   const b=$('refreshBtn');b.disabled=true;b.classList.add('animate-spin');setTimeout(()=>{b.disabled=false;b.classList.remove('animate-spin')},2500);
   try{localStorage.removeItem('nexdr_news_v1')}catch(e){}
-  loadData(false);loadMarkets(true);loadIndices(true);loadFx(true);loadNews();toast('🔄 กำลังรีเฟรชข้อมูล');
+  loadData(false);loadMarkets(true);loadIndices(true);loadFx(true);loadFxHist(true);loadNews();toast('🔄 กำลังรีเฟรชข้อมูล');
 }
 if(isStandalone())$('refreshBtn').classList.remove('hidden'); // แอปที่ติดตั้งไม่มีปุ่มรีเฟรชของเบราว์เซอร์ จึงเพิ่มปุ่มให้
 
@@ -1084,33 +1091,132 @@ function loadFx(force){
   try{const c=JSON.parse(localStorage.getItem('nexdr_fx_v1')||'null');if(c&&!force&&fxOk(c.d)&&Date.now()-c.t<1500000){fxData=c.d;renderFx();return}}catch(e){}
   fetch(GAS_API_URL+'?fx=1',{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!fxOk(d))throw 0;fxData=d;try{localStorage.setItem('nexdr_fx_v1',JSON.stringify({t:Date.now(),d}))}catch(e){}renderFx()}).catch(()=>{/* ดึงไม่ได้ ใช้อัตราจากข้อมูลกระดานต่อไป */});
 }
+// ================= V10.3: อัตราแลกเปลี่ยน โหมดแลก/ขาย เทียบย้อนหลัง เรตเป้าหมาย และสกุลอื่นๆ =================
+const FXMODE_KEY='nexdr_fxmode_v1',FXT_KEY='nexdr_fxt_v1',FXH_KEY='nexdr_fxh_v1';
+let fxMode=localStorage.getItem(FXMODE_KEY)==='sell'?'sell':'buy';
+function fxTgtClean(o){const r={};if(o&&typeof o==='object')Object.keys(o).forEach(c=>{if(!/^[A-Z]{3}$/.test(c)||!o[c]||typeof o[c]!=='object')return;const b=+o[c].buy,s=+o[c].sell,x={};if(b>0&&isFinite(b))x.buy=b;if(s>0&&isFinite(s))x.sell=s;if(x.buy||x.sell)r[c]=x});return r}
+let fxTgt={};try{fxTgt=fxTgtClean(JSON.parse(localStorage.getItem(FXT_KEY)||'null'))}catch(e){}
+const fxTgtSave=()=>{try{localStorage.setItem(FXT_KEY,JSON.stringify(fxTgt))}catch(e){toast('บันทึกเรตเป้าหมายไม่สำเร็จ พื้นที่เก็บข้อมูลของเบราว์เซอร์อาจเต็ม')}};
+let fxHist=null;
+const fxhOk=d=>d&&Array.isArray(d.items)&&d.items.length>0&&d.items.every(x=>x&&typeof x.c==='string');
+const fxModalOpen=()=>!$('fxModal').classList.contains('hidden');
+function loadFxHist(force){
+  try{const c=JSON.parse(localStorage.getItem(FXH_KEY)||'null');if(c&&!force&&fxhOk(c.d)&&Date.now()-c.t<3000000){fxHist=c.d;renderFx();return}}catch(e){}
+  fetch(GAS_API_URL+'?fxh=1',{credentials:'omit'}).then(r=>r.json()).then(d=>{if(!fxhOk(d))throw 0;fxHist=d;try{localStorage.setItem(FXH_KEY,JSON.stringify({t:Date.now(),d}))}catch(e){}renderFx();if(fxModalOpen())renderFxStats()}).catch(()=>{/* ไม่มีสถิติย้อนหลัง การ์ดยังแสดงอัตราปกติ */});
+}
+const FXW=[['w3','3 วันที่ตลาดเปิด','เฉลี่ย 3 วัน'],['w7','7 วันที่ตลาดเปิด','เฉลี่ย 7 วัน'],['w30','30 วัน (1 เดือน)','เฉลี่ย 30 วัน']];
+const fxHistOf=c=>(fxHist&&fxHist.items&&fxHist.items.find(x=>x.c===c))||null;
+// เทียบเรตตอนนี้กับค่าเฉลี่ยของช่วง: pct > 0 = เรตสูงกว่าเฉลี่ย | โหมดแลก เรตต่ำ = ดี | โหมดขาย เรตสูง = ดี
+function fxCmp(c,wk){
+  const e=FX[c],h=fxHistOf(c),w=h&&h[wk||'w3'];
+  if(!e||!w||!(w.a>0))return null;
+  const pct=(e.rate/w.a-1)*100,near=Math.abs(pct)<(+cfgMain.fx_near_pct||0.15);
+  return {pct,near,good:near?null:(fxMode==='buy'?pct<0:pct>0),w};
+}
+const fxCmpCls=cmp=>cmp.near?'text-slate-400':cmp.good?'text-emerald-400':'text-rose-400';
+const fxCmpTxt=(cmp,short)=>`${cmp.pct>=0?'▲':'▼'} ${cmp.near?'ใกล้'+short:(cmp.good?'ดีกว่า':'แย่กว่า')+short+' '+Math.abs(cmp.pct).toFixed(2)+'%'}`;
+const fxHits=c=>{const e=FX[c],t=fxTgt[c];if(!e||!t)return {buy:false,sell:false};return {buy:t.buy>0&&e.rate<=t.buy,sell:t.sell>0&&e.rate>=t.sell}};
+function renderFxBar(){
+  const b=$('fxBar');if(!b)return;const m=[];
+  Object.keys(fxTgt).forEach(c=>{const e=FX[c];if(!e)return;const h=fxHits(c),u=unitOf(e.rate);
+    if(h.buy)m.push(`🎯 ${c} ถึงเรตเป้าหมาย (แลก): ${fx2(e.rate*u)} ฿ ต่อ ${u} ${c} เป้า ≤ ${fx2(fxTgt[c].buy*u)}`);
+    if(h.sell)m.push(`🎯 ${c} ถึงเรตเป้าหมาย (ขาย): ${fx2(e.rate*u)} ฿ ต่อ ${u} ${c} เป้า ≥ ${fx2(fxTgt[c].sell*u)}`)});
+  b.classList.toggle('hidden',!m.length);b.innerHTML=m.map(esc).join('<br>');
+}
+function renderFxModeBar(){
+  const b=$('fxModeBar');if(!b)return;
+  b.innerHTML=[['buy','ฉันอยากแลก'],['sell','ฉันอยากขาย']].map(([k,l])=>`<button class="chip ${fxMode===k?'on':''}" onclick="setFxMode('${k}')">${l}</button>`).join('');
+  const n=$('fxModeNote');if(n)n.textContent=fxMode==='buy'?'แลก = เอาบาทไปซื้อเงินต่างประเทศ (เรตต่ำกว่า = ได้เงินต่างประเทศมากกว่า) • การ์ดเทียบเรตตอนนี้กับค่าเฉลี่ยย้อนหลังของเรตกลางเพื่อดูตำแหน่ง ไม่ใช่คำแนะนำให้แลก':'ขาย = เอาเงินต่างประเทศมาแลกเป็นบาท (เรตสูงกว่า = ได้บาทมากกว่า) • การ์ดเทียบเรตตอนนี้กับค่าเฉลี่ยย้อนหลังของเรตกลางเพื่อดูตำแหน่ง ไม่ใช่คำแนะนำให้ขาย';
+}
+function setFxMode(m){
+  fxMode=m==='sell'?'sell':'buy';try{localStorage.setItem(FXMODE_KEY,fxMode)}catch(e){}
+  renderFx();if(fxModalOpen()){fxCalc('thb');renderFxStats();renderFxShop();renderFxTgt()}
+}
+function fxCard(c){
+  const e=FX[c],u=unitOf(e.rate),cmp=fxCmp(c,'w3'),h=fxHits(c),hit=h.buy||h.sell;
+  const line=cmp?`<p class="mt-0.5 text-[10px] font-semibold ${fxCmpCls(cmp)}">${fxCmpTxt(cmp,'เฉลี่ย 3 วัน')}</p>`:'';
+  return `<button onclick="fxOpen('${esc(c)}')" class="rounded-xl border ${hit?'border-amber-400/70 bg-amber-950/20':'border-slate-800 bg-slate-900/60'} p-2.5 text-left transition active:scale-[.98]"><div class="flex items-center justify-between text-[10px] text-slate-400"><span>${hit?'🎯 ':''}${esc(c)}</span><span>${e.n>0?e.n+' DR':''}</span></div><p class="mt-0.5 text-xs font-semibold">${esc(CUR[c]||c)}</p><p class="num text-base font-bold">${fx2(e.rate*u)} ฿</p>${line}<p class="text-[10px] text-slate-500">ต่อ ${u} ${esc(c)} • ${e.t?fmtT(e.t):'-'}</p></button>`;
+}
 function renderFx(){
   const g=$('fxGrid');if(!g)return;
   const m={};
   items.forEach(i=>{const c=i.currency,r=+i.fxRate;if(!c||c==='THB'||!(r>0))return;const t=+i.fxT||+i.fetchedMs||0,e=m[c]||(m[c]={rate:r,t:0,n:0});e.n++;if(t>=e.t){e.t=t;e.rate=r}});
-  if(fxData&&Array.isArray(fxData.items))fxData.items.forEach(x=>{const e=m[x.c],r=+x.rate,t=+x.t||+fxData.fetchedMs||0;if(e&&r>0&&t>=e.t){e.rate=r;e.t=t}});
-  FX=m;const codes=fxCodes();
-  if(!codes.length){g.innerHTML='<p class="col-span-full py-4 text-sm text-slate-400">อัตราแลกเปลี่ยนจะแสดงหลังโหลดข้อมูลกระดาน</p>';$('fxNote').textContent='';return}
-  g.innerHTML=codes.map(c=>{const e=m[c],u=unitOf(e.rate);return `<button onclick="fxOpen('${esc(c)}')" class="rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left transition active:scale-[.98]"><div class="flex items-center justify-between text-[10px] text-slate-400"><span>${esc(c)}</span><span>${e.n} DR</span></div><p class="mt-0.5 text-xs font-semibold">${esc(CUR[c]||c)}</p><p class="num text-base font-bold">${fx2(e.rate*u)} ฿</p><p class="text-[10px] text-slate-500">ต่อ ${u} ${esc(c)} • ${e.t?fmtT(e.t):'-'}</p></button>`}).join('');
-  $('fxNote').textContent=(fxData&&Array.isArray(fxData.items)&&fxData.items.length)?`🕒 อัตราอัปเดตทุกราว 30 นาที (ดึงเมื่อ ${fmtT(fxData.fetchedMs)}${fxData.stale?' • ดึงใหม่ไม่สำเร็จ ใช้ชุดล่าสุดที่เก็บไว้':''}) • Fair Value ของ DR ยังคำนวณจากอัตราในรอบดึงกระดาน (วันละ 3 รอบ) หรือรอบดึงสด ดูเวลาแต่ละราคาในกล่อง "ความสดของข้อมูล" • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน`:'🕒 อัตราจากรอบอัปเดตกระดานหรือรอบดึงสดล่าสุด • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
+  if(fxData&&Array.isArray(fxData.items))fxData.items.forEach(x=>{const r=+x.rate,t=+x.t||+fxData.fetchedMs||0;if(typeof x.c!=='string'||!(r>0))return;const e=m[x.c];if(e){if(t>=e.t){e.rate=r;e.t=t}}else m[x.c]={rate:r,t,n:0}});
+  FX=m;renderFxModeBar();const codes=fxCodes();
+  if(!codes.length){g.innerHTML='<p class="col-span-full py-4 text-sm text-slate-400">อัตราแลกเปลี่ยนจะแสดงหลังโหลดข้อมูลกระดาน</p>';$('fxNote').textContent='';const w0=$('fxExtraWrap');if(w0)w0.classList.add('hidden');renderFxBar();return}
+  g.innerHTML=codes.filter(c=>m[c].n>0).map(fxCard).join('');
+  const ex=codes.filter(c=>!(m[c].n>0)),w=$('fxExtraWrap');
+  if(w){w.classList.toggle('hidden',!ex.length);$('fxExtra').innerHTML=ex.map(fxCard).join('')}
+  const live=fxData&&Array.isArray(fxData.items)&&fxData.items.length;
+  $('fxNote').textContent=(live?`🕒 อัตราอัปเดตทุกราว 30 นาที (ดึงเมื่อ ${fmtT(fxData.fetchedMs)}${fxData.stale?' • ดึงใหม่ไม่สำเร็จ ใช้ชุดล่าสุดที่เก็บไว้':''}) • Fair Value ของ DR ยังคำนวณจากอัตราในรอบดึงกระดาน (วันละ 3 รอบ) หรือรอบดึงสด ดูเวลาแต่ละราคาในกล่อง "ความสดของข้อมูล"`:'🕒 อัตราจากรอบอัปเดตกระดานหรือรอบดึงสดล่าสุด')+(fxHist?` • สถิติย้อนหลังจากแท่งรายชั่วโมง อัปเดตทุกราว 60 นาที (ดึงเมื่อ ${fmtT(fxHist.fetchedMs)}) "3 วัน" นับเฉพาะวันที่ตลาดค่าเงินเปิด`:'')+' • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
+  renderFxBar();
 }
 function fxOpen(c){
   if(!FX[c])return;
   $('fxCur').innerHTML=fxCodes().map(x=>`<option value="${esc(x)}"${x===c?' selected':''}>${esc(x)} — ${esc(CUR[x]||x)}</option>`).join('');
-  $('fxThb').value=1000;$('fxFee').value=fxFee||'';fxCalc('thb');
+  $('fxShop').value='';$('fxFee').value=fxFee||'';fxSel();
   $('fxModal').classList.remove('hidden');$('fxModal').classList.add('flex');document.body.style.overflow='hidden';
+}
+function fxSel(){ // เปลี่ยนสกุล: ตั้งค่าตั้งต้นของช่องกรอกตามโหมด (แลก: กรอกบาท / ขาย: กรอกจำนวนเงินต่างประเทศ)
+  const code=$('fxCur').value,F=FX[code];if(!F)return;const u1=unitOf(F.rate);
+  if(fxMode==='sell'){$('fxFor').value=u1*100;fxCalc('for')}else{$('fxThb').value=1000;fxCalc('thb')}
+  renderFxStats();renderFxShop();renderFxTgt();
 }
 function fxClose(){$('fxModal').classList.add('hidden');$('fxModal').classList.remove('flex');document.body.style.overflow=''}
 function fxCalc(src){
   const code=$('fxCur').value,F=FX[code];if(!F)return;
   const fee=Math.max(0,+$('fxFee').value||0);fxFee=fee;
-  const f=fee/100,buy=F.rate*(1+f),sell=F.rate*(1-f),dec=x=>String(+x.toFixed(x>=100?2:4)),d=x=>x>=100?2:4;
+  const f=fee/100,buy=F.rate*(1+f),sell=F.rate*(1-f),dec=x=>String(+x.toFixed(x>=100?2:4)),d=x=>x>=100?2:4,rate=fxMode==='sell'?sell:buy;
   $('fxCode').textContent=code;
-  if(src==='for'){const u=+$('fxFor').value||0;$('fxThb').value=u>0?(u*buy).toFixed(2):''}
-  else{const b=+$('fxThb').value||0;$('fxFor').value=b>0?dec(b/buy):''}
+  if(src==='for'){const u=+$('fxFor').value||0;$('fxThb').value=u>0?(u*rate).toFixed(2):''}
+  else{const b=+$('fxThb').value||0;$('fxFor').value=b>0?dec(b/rate):''}
   const b=+$('fxThb').value||0,u=+$('fxFor').value||0,u1=unitOf(F.rate);
-  $('fxRes').innerHTML=`<p>อัตรากลาง <b>${u1} ${esc(code)} = ${fx2(F.rate*u1)} บาท</b> <span class="text-slate-500">(ณ ${F.t?fmtT(F.t):'-'})</span></p>`+(b>0&&u>0?`<p class="mt-1">ใช้ <b>${nf(b,2)} บาท</b> ได้ <b class="text-emerald-300">${nf(u,d(u))} ${esc(code)}</b>${f?` (คิดที่ ${fx2(buy)} บาทต่อ 1 ${esc(code)} รวมส่วนต่าง ${fee}%)`:''}</p><p class="mt-1 text-slate-400">ถ้านำ ${nf(u,d(u))} ${esc(code)} มาแลกกลับ ≈ ${nf(u*sell,2)} บาท${f?` (ต่างจากที่ใช้ไป ${nf(b-u*sell,2)} บาท)`:''}</p>`:'<p class="mt-1 text-slate-400">ใส่จำนวนเงินเพื่อดูผล</p>');
+  let h=`<p>อัตรากลาง <b>${u1} ${esc(code)} = ${fx2(F.rate*u1)} บาท</b> <span class="text-slate-500">(ณ ${F.t?fmtT(F.t):'-'})</span></p>`;
+  if(b>0&&u>0){
+    if(fxMode==='sell')h+=`<p class="mt-1">ขาย <b>${nf(u,d(u))} ${esc(code)}</b> ได้ <b class="text-emerald-300">${nf(b,2)} บาท</b>${f?` (คิดที่ ${fx2(sell)} บาทต่อ 1 ${esc(code)} หักส่วนต่าง ${fee}%)`:''}</p><p class="mt-1 text-slate-400">ถ้านำ ${nf(b,2)} บาทไปซื้อกลับ ≈ ${nf(b/buy,d(u))} ${esc(code)}${f?` (ต่างจากที่ขายไป ${nf(u-b/buy,d(u))} ${esc(code)})`:''}</p>`;
+    else h+=`<p class="mt-1">ใช้ <b>${nf(b,2)} บาท</b> ได้ <b class="text-emerald-300">${nf(u,d(u))} ${esc(code)}</b>${f?` (คิดที่ ${fx2(buy)} บาทต่อ 1 ${esc(code)} รวมส่วนต่าง ${fee}%)`:''}</p><p class="mt-1 text-slate-400">ถ้านำ ${nf(u,d(u))} ${esc(code)} มาแลกกลับ ≈ ${nf(u*sell,2)} บาท${f?` (ต่างจากที่ใช้ไป ${nf(b-u*sell,2)} บาท)`:''}</p>`;
+  }else h+='<p class="mt-1 text-slate-400">ใส่จำนวนเงินเพื่อดูผล</p>';
+  $('fxRes').innerHTML=h;
 }
+function renderFxStats(){
+  const el=$('fxStats');if(!el)return;const code=$('fxCur').value,F=FX[code];if(!F){el.innerHTML='';return}
+  const u1=unitOf(F.rate),V=v=>fx2(v*u1),h=fxHistOf(code);
+  const head=`<div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm text-slate-200">📊 เทียบย้อนหลัง (${esc(code)})</b><div class="flex gap-1.5">${[['buy','อยากแลก'],['sell','อยากขาย']].map(([k,l])=>`<button class="chip ${fxMode===k?'on':''}" onclick="setFxMode('${k}')">${l}</button>`).join('')}</div></div>`;
+  if(!h){el.innerHTML=head+'<p class="text-slate-400">ยังไม่มีสถิติย้อนหลังของสกุลนี้ (ข้อมูลไม่พอ หรือหลังบ้านยังเป็นเวอร์ชันเก่า ต้อง V9.5)</p>';return}
+  const best=fxMode==='buy'?['lo','loT']:['hi','hiT'],worst=fxMode==='buy'?['hi','hiT']:['lo','loT'];
+  const blocks=FXW.map(([k,label,short])=>{const cmp=fxCmp(code,k);
+    if(!cmp)return `<div class="rounded-lg bg-slate-950 p-2.5"><p class="font-semibold">${label}</p><p class="text-slate-500">ข้อมูลไม่พอสำหรับช่วงนี้</p></div>`;
+    const w=cmp.w;
+    return `<div class="rounded-lg bg-slate-950 p-2.5"><div class="flex items-center justify-between gap-2"><p class="font-semibold">${label}</p><p class="font-semibold ${fxCmpCls(cmp)}">${fxCmpTxt(cmp,short)}</p></div><p class="num mt-1 text-slate-300">เฉลี่ย ${V(w.a)} • ดีที่สุด ${V(w[best[0]])} (${fmtT(w[best[1]])}) • แย่ที่สุด ${V(w[worst[0]])} (${fmtT(w[worst[1]])})</p></div>`}).join('');
+  let pos='';const w30=h.w30;
+  if(w30&&w30.hi>w30.lo){const raw=(F.rate-w30.lo)/(w30.hi-w30.lo)*100,p=Math.max(0,Math.min(100,fxMode==='buy'?raw:100-raw));
+    pos=`<div><p class="text-slate-300">ตำแหน่งตอนนี้ในช่วง 30 วัน: <b class="num">${p.toFixed(0)}%</b> <span class="text-slate-500">(0% = ดีที่สุดสำหรับ${fxMode==='buy'?'การแลก':'การขาย'}ในช่วงนั้น • 100% = แย่ที่สุด)</span></p><div class="relative mt-1.5 h-2 rounded bg-gradient-to-r from-emerald-500/60 via-slate-600 to-rose-500/60"><i class="absolute -top-0.5 h-3 w-1 rounded bg-white" style="left:calc(${p.toFixed(1)}% - 2px)"></i></div></div>`}
+  let spark='';if(Array.isArray(h.s)&&h.s.length>1){const S=h.s,mn=Math.min(...S),mx=Math.max(...S),r=(mx-mn)||1,W=300,H=44;spark=`<div><p class="text-slate-500">เรตกลางย้อนหลังราว 7 วันที่ตลาดเปิด</p><svg viewBox="0 0 ${W} ${H}" class="mt-1 h-11 w-full"><polyline fill="none" stroke="#38bdf8" stroke-width="1.6" points="${S.map((v,i)=>(i/(S.length-1)*W).toFixed(1)+','+(H-3-(v-mn)/r*(H-6)).toFixed(1)).join(' ')}"/></svg></div>`}
+  el.innerHTML=head+blocks+pos+spark+`<p class="text-[11px] leading-relaxed text-slate-500">ข้อมูลจากแท่งรายชั่วโมง ตลาดค่าเงินปิดเสาร์–อาทิตย์จึงไม่มีแท่ง "วัน" ในที่นี้หมายถึงวันที่ตลาดเปิด (ดึงเมื่อ ${fmtT(h.lastT||fxHist.fetchedMs)}) • เทียบเรตกลางกับอดีตเพื่อดูตำแหน่ง ไม่ได้ทำนายอนาคตและไม่ใช่คำแนะนำให้แลกหรือขาย</p>`;
+}
+function renderFxShop(){
+  const code=$('fxCur').value,F=FX[code];if(!F)return;const u1=unitOf(F.rate);
+  $('fxShopLbl').textContent=`เรตที่ร้าน/ธนาคารให้ (บาทต่อ ${u1} ${code}) ใส่เองถ้ามี`;
+  const v=+$('fxShop').value||0,el=$('fxShopRes');
+  if(!(v>0)){el.innerHTML='<span class="text-slate-500">ใส่เรตที่เห็นจริงที่ร้านหรือแอปธนาคาร ระบบจะบอกว่าห่างจากเรตกลางกี่ % และเทียบกับช่วงขึ้นลงที่ผ่านมา</span>';return}
+  const mid=F.rate*u1,prem=(v/mid-1)*100,cost=fxMode==='buy'?prem:-prem;
+  let h=cost>=0?`ร้านนี้ให้เรต${fxMode==='buy'?'แพง':'ต่ำ'}กว่าเรตกลาง <b class="text-amber-300">${cost.toFixed(2)}%</b> (เรตกลาง ${fx2(mid)} บาทต่อ ${u1} ${esc(code)})`:`เรตที่ร้านดีกว่าเรตกลาง <b class="text-emerald-300">${Math.abs(cost).toFixed(2)}%</b> ลองตรวจว่าเป็นเรตจริงและไม่มีค่าธรรมเนียมแยกเพิ่ม`;
+  const w=(fxHistOf(code)||{}).w3;
+  if(w&&w.a>0){const rp=(w.hi-w.lo)/w.a*100;h+=`<br>ช่วงขึ้นลงของเรตกลางใน 3 วันที่ตลาดเปิดกว้าง ${rp.toFixed(2)}% ${cost>rp?'— ส่วนต่างของร้านนี้ใหญ่กว่าช่วงนั้น':'— ส่วนต่างของร้านนี้เล็กกว่าช่วงนั้น'}`}
+  el.innerHTML=h;
+}
+function renderFxTgt(){
+  const el=$('fxTgtBox'),code=$('fxCur').value,F=FX[code];if(!el||!F)return;
+  const u1=unitOf(F.rate),cur=(fxTgt[code]||{})[fxMode]||0,hit=cur>0&&(fxMode==='buy'?F.rate<=cur:F.rate>=cur);
+  el.innerHTML=`<label class="block text-slate-300"><b>🎯 เรตเป้าหมาย</b> (บาทต่อ ${u1} ${esc(code)}) <span class="text-slate-500">${fxMode==='buy'?'โหมดแลก: ถึงเป้าเมื่อเรต ≤ เป้า':'โหมดขาย: ถึงเป้าเมื่อเรต ≥ เป้า'}</span><input id="fxTgtIn" type="number" step="any" min="0" inputmode="decimal" value="${cur>0?+(cur*u1).toFixed(6):''}" class="inp mt-1" placeholder="เว้นว่างเพื่อลบเป้า" onchange="fxSaveTgt()" /></label>${cur>0?`<p class="${hit?'font-semibold text-amber-300':'text-slate-400'}">${hit?'🎯 ถึงเป้าแล้ว':'ยังไม่ถึงเป้า'} • ตอนนี้ ${fx2(F.rate*u1)} ฿ (ห่างจากเป้า ${(Math.abs(F.rate/cur-1)*100).toFixed(2)}%)</p>`:''}<p class="text-[11px] text-slate-500">เช็กเฉพาะตอนเปิดหน้าเว็บ (รีเฟรชอัตโนมัติทุก ~30 นาที) ไม่มีแจ้งเตือนเด้งเข้ามือถือ เป้าเก็บในเครื่องนี้และรวมในไฟล์สำรอง</p>`;
+}
+function fxSaveTgt(){
+  const code=$('fxCur').value,F=FX[code];if(!F)return;const u1=unitOf(F.rate),v=+$('fxTgtIn').value;
+  if(v>0&&isFinite(v)){(fxTgt[code]=fxTgt[code]||{})[fxMode]=v/u1;toast(`🎯 ตั้งเรตเป้าหมาย ${code} (${fxMode==='buy'?'แลก':'ขาย'}) แล้ว`)}
+  else if(fxTgt[code]){delete fxTgt[code][fxMode];if(!fxTgt[code].buy&&!fxTgt[code].sell)delete fxTgt[code];toast('ลบเรตเป้าหมายแล้ว')}
+  fxTgtSave();renderFxTgt();renderFx();
+}
+
 
 // ================= V10.0: พลังงานดึงสดรายผู้ใช้ (ตัวนับเก็บในเครื่อง ไม่ใช่ตัวกันจริง ตัวกันจริงคืองบรวมในหลังบ้าน) =================
 const EN_KEY='nexdr_energy_v1',EN_MAX=500;
@@ -1369,7 +1475,7 @@ function liveOne(){
 
 
 window.addEventListener('DOMContentLoaded',()=>{
-  initSkeletons(); renderQuota(); liveSet('idle'); renderHero(); renderHolBar(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); loadFx(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home'))loadFx(true)},1800000); if(!localStorage.getItem(WEL_KEY)&&!profId())$('welcome').classList.remove('hidden'); if(!prof)setTimeout(obOpen,1300);
+  initSkeletons(); renderQuota(); liveSet('idle'); renderHero(); renderHolBar(); route(); showInstall(); loadNews(); loadMarkets(); loadIndices(); loadFx(); loadFxHist(); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadMarkets(true);loadIndices(true)}},900000); setInterval(()=>{if(!document.hidden&&(location.hash===''||location.hash==='#home')){loadFx(true);loadFxHist(false)}},1800000); if(!localStorage.getItem(WEL_KEY)&&!profId())$('welcome').classList.remove('hidden'); if(!prof)setTimeout(obOpen,1300);
   try{const c=JSON.parse(localStorage.getItem(CACHE_KEY)||'null');if(c&&c.items&&c.items.length)applyPayload(c,true)}catch(e){} // โชว์ข้อมูลเก่าทันทีระหว่างรอของใหม่
   loadData(false);
 });
