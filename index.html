@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="NexDR" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>NexDR V10.3 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
+<title>NexDR V10.4 — เครื่องมือเช็คราคา DR | By. NakinMuni</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -220,7 +220,7 @@
       <input id="gq" oninput="renderGloss()" class="inp" placeholder="🔍 ค้นหาคำศัพท์ เช่น ปันผล, DCA, P/E" />
       <div id="gloss" class="space-y-2"></div>
     </div>
-    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.3 • Designed & Engineered By. NakinMuni</p>
+    <p class="pt-4 text-center text-xs text-slate-500">NexDR V10.4 • Designed & Engineered By. NakinMuni</p>
   </section>
 </main>
 <p class="mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-[11px] leading-relaxed text-slate-500">ข้อมูลเพื่อการศึกษาและประกอบการตัดสินใจ ไม่ใช่คำแนะนำลงทุน การลงทุนมีความเสี่ยง อาจขาดทุนเงินต้น ราคาอาจล่าช้าหรือคลาดเคลื่อน โปรดตรวจสอบกับโบรกเกอร์ก่อนตัดสินใจ</p>
@@ -412,7 +412,7 @@ function applyPayload(res,fromLocal){
   const live=res.syncMode==='STARRED_LIVE';
   if(!fromLocal)renderQuota(res.quota); fullMs=res.fullSyncMs||0; const fresh=fullMs&&Date.now()-fullMs<43200000;
   $('status').innerHTML=`<span class="inline-block h-2 w-2 rounded-full ${fresh?'bg-emerald-400':'bg-amber-400'}"></span> ${fullMs?'ราคากระดาน: '+fmtT(fullMs):'ข้อมูลล่าสุด '+esc(res.updatedAt||'')}`;
-  $('boardNote').textContent=fullMs?`🕒 ราคาในกระดานดึงเมื่อ ${fmtT(fullMs)} (อัปเดตอัตโนมัติวันละ 3 รอบ) • การ์ดที่มี ⚡ คืออัปเดตสดใหม่กว่านั้น • ดูเวลาที่ท้ายแต่ละการ์ด`:'🕒 เวลาของแต่ละรายการจะแสดงหลังรอบอัปเดตอัตโนมัติถัดไป';
+  $('boardNote').textContent=fullMs?`🕒 ราคาในกระดานดึงเมื่อ ${fmtT(fullMs)} (อัปเดตอัตโนมัติวันละ 4 รอบ) • การ์ดที่มี ⚡ คืออัปเดตสดใหม่กว่านั้น • ดูเวลาที่ท้ายแต่ละการ์ด`:'🕒 เวลาของแต่ละรายการจะแสดงหลังรอบอัปเดตอัตโนมัติถัดไป';
   $('aTime').textContent=live?`⚡ อัปเดตสดล่าสุดเวลา ${res.updatedAt} น.`:`📦 แสดงราคาจากรอบอัปเดตอัตโนมัติ (${res.updatedAt||'-'} น.) — กดปุ่มเพื่อดึงราคาสด`;
   fillFilters(); refreshAll(); route();
   if(!fromLocal&&res.syncMode!=='INIT_SKELETON')try{localStorage.setItem(CACHE_KEY,JSON.stringify(res))}catch(e){}
@@ -800,7 +800,7 @@ function loadIndices(force){
 }
 
 // ---------- ป้ายสถานะข้อมูล / ความสดของข้อมูล ----------
-const NEED_BACKEND='V9.5';
+const NEED_BACKEND='V9.6';
 let cfgMain={};
 function chips(i){
   const c=[],cf=cfgMain,f=+i.fetchedMs||0,fb=+i.fb||0;
@@ -1148,7 +1148,7 @@ function renderFx(){
   const ex=codes.filter(c=>!(m[c].n>0)),w=$('fxExtraWrap');
   if(w){w.classList.toggle('hidden',!ex.length);$('fxExtra').innerHTML=ex.map(fxCard).join('')}
   const live=fxData&&Array.isArray(fxData.items)&&fxData.items.length;
-  $('fxNote').textContent=(live?`🕒 อัตราอัปเดตทุกราว 30 นาที (ดึงเมื่อ ${fmtT(fxData.fetchedMs)}${fxData.stale?' • ดึงใหม่ไม่สำเร็จ ใช้ชุดล่าสุดที่เก็บไว้':''}) • Fair Value ของ DR ยังคำนวณจากอัตราในรอบดึงกระดาน (วันละ 3 รอบ) หรือรอบดึงสด ดูเวลาแต่ละราคาในกล่อง "ความสดของข้อมูล"`:'🕒 อัตราจากรอบอัปเดตกระดานหรือรอบดึงสดล่าสุด')+(fxHist?` • สถิติย้อนหลังจากแท่งรายชั่วโมง อัปเดตทุกราว 60 นาที (ดึงเมื่อ ${fmtT(fxHist.fetchedMs)}) "3 วัน" นับเฉพาะวันที่ตลาดค่าเงินเปิด`:'')+' • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
+  $('fxNote').textContent=(live?`🕒 อัตราอัปเดตทุกราว 30 นาที (ดึงเมื่อ ${fmtT(fxData.fetchedMs)}${fxData.stale?' • ดึงใหม่ไม่สำเร็จ ใช้ชุดล่าสุดที่เก็บไว้':''}) • Fair Value ของ DR ยังคำนวณจากอัตราในรอบดึงกระดาน (วันละ 4 รอบ) หรือรอบดึงสด ดูเวลาแต่ละราคาในกล่อง "ความสดของข้อมูล"`:'🕒 อัตราจากรอบอัปเดตกระดานหรือรอบดึงสดล่าสุด')+(fxHist?` • สถิติย้อนหลังจากแท่งรายชั่วโมง อัปเดตทุกราว 60 นาที (ดึงเมื่อ ${fmtT(fxHist.fetchedMs)}) "3 วัน" นับเฉพาะวันที่ตลาดค่าเงินเปิด`:'')+' • เป็นอัตรากลางโดยประมาณจาก Yahoo Finance ไม่ใช่อัตราที่ธนาคาร ร้านแลกเงิน หรือโบรกเกอร์ใช้จริง • แตะการ์ดเพื่อเปิดเครื่องคิดเลขแลกเงิน';
   renderFxBar();
 }
 function fxOpen(c){
